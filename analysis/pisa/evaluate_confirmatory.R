@@ -1,11 +1,16 @@
 # PISA confirmatory stage: applies the criteria fixed in analysis/pisa/confirmatory_claims.md, exactly as written,
 # to the aggregates of analysis/pisa/ses_reanalysis.R. The same code is applied to the exploratory stage for
 # comparison. Usage (from the repository root): Rscript analysis/pisa/evaluate_confirmatory.R
+# The sensitivity analysis without Spain (see analysis/pisa/ses_reanalysis.R) applies the same criteria to its stages:
+#   Rscript analysis/pisa/evaluate_confirmatory.R --results-dir=analysis/pisa/results/ses_reanalysis/without_spain
+# (reads <results-dir>/{exploratory,confirmatory}/ and writes the confirmatory_*.csv tables to <results-dir>).
 
 suppressPackageStartupMessages(library(data.table))
+results_dir = sub("^--results-dir=", "", grep("^--results-dir=", commandArgs(trailingOnly = TRUE), value = TRUE))
+results_dir = if (length(results_dir)) results_dir[[1L]] else "analysis/pisa/results/ses_reanalysis"
 
 evaluate = function(stage) {
-  dir = file.path("analysis/pisa/results/ses_reanalysis", stage)
+  dir = file.path(results_dir, stage)
   pfi = fread(file.path(dir, "pfi_summary.csv"))
   pooled = fread(file.path(dir, "pooled_rmse.csv"))[design == "full"]
   ale = unique(fread(file.path(dir, "ale.csv"))[, .(learner, outcome_id, fold, feature, q10_to_q90)])
@@ -73,7 +78,7 @@ evaluate = function(stage) {
 out = lapply(c("exploratory", "confirmatory"), evaluate)
 assessment = rbindlist(lapply(out, `[[`, "assessment"))
 admission = rbindlist(lapply(out, `[[`, "admission"))
-dir = "analysis/pisa/results/ses_reanalysis"
+dir = results_dir
 fwrite(assessment, file.path(dir, "confirmatory_assessment.csv"))
 fwrite(admission, file.path(dir, "confirmatory_admission.csv"))
 for (name in c("c2", "c3", "c4", "c5")) {

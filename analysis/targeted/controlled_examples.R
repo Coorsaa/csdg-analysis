@@ -90,6 +90,7 @@ run_controlled_examples = function(project_root = getwd(), n = 200000L, seed = 2
     interpretation = "Finite empirical permutation is not required to equal its population expectation")
   fwrite(finite, file.path(output, "finite_permutation_example.csv"))
   if (render) {
+    source(file.path(project_root, "analysis/shared/study_helpers.R"), local = TRUE)
     for (model_id in 1:2) {
       plot_data = copy(table[model_form == "identity" & model_index == model_id & model_used_feature])
       plot_data[, scenario_label := sprintf("%s\nr1 = %.1f; r2 = %.1f", scenario, r1, r2)]
@@ -105,7 +106,7 @@ run_controlled_examples = function(project_root = getwd(), n = 200000L, seed = 2
         theme_minimal(base_size = 11, base_family = "Arial") +
         theme(panel.grid.minor = element_blank(), legend.position = "bottom", plot.margin = margin(8, 12, 8, 8))
       ggsave(file.path(output, paste0("controlled_pfi_model_", model_id, ".pdf")), p,
-        width = 7.4, height = 3.5, device = cairo_pdf, bg = "white")
+        width = 7.4, height = 3.5, device = .analysis_pdf, bg = "white")
       ggsave(file.path(output, paste0("controlled_pfi_model_", model_id, ".png")), p,
         width = 7.4, height = 3.5, dpi = 300, bg = "white")
     }

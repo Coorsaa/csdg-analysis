@@ -1,0 +1,44 @@
+Claim: XGBoost relies mainly on self-rated health and neuroticism (six items, permuted jointly).
+
+                    field                status
+                   <char>                <char>
+ 1:                 claim
+ 2:                 scope
+ 3:                origin
+ 4:                   G0a             supported
+ 5:               G0b (a)             supported
+ 6:               G0b (b)             supported
+ 7:              G0b (c1)             supported
+ 8:              G0b (c2)             supported
+ 9:              G0b (c3)          contradicted
+10:               G0b (d)             supported
+11:               G0b (e)             supported
+12:                   G0b          contradicted
+13:                    G1               context
+14:            G2 content             supported
+15: G2 minimum importance             supported
+16:          G2 procedure             supported
+17:                    G5             supported
+18:               context               context
+19:            assessment not met (exploratory)
+                                                                                                                                                                                                                                                                                                                                         observation
+                                                                                                                                                                                                                                                                                                                                              <char>
+ 1:
+ 2:
+ 3:
+ 4:                                                                                                                                                                                                                                                                                                                                          Stated.
+ 5:                                                                                                                                                                                                                                                     Table S14 and the recoding tables; items scored so that higher values mean more neuroticism.
+ 6:                                                                                                                                                                                                                                       Satisfied versus dissatisfied, neutral and nonsubstantive answers excluded (16,971 of 18,957); unweighted.
+ 7:                                                                                                                                                           D1-D17 match the conscientiousness and neuroticism items of the Big Five Inventory in content, order, and keying; frequency format; six of the eight neuroticism items are predictors.
+ 8:                                                                                                                                                                      One-factor model: CFI 0.988, SRMR 0.025, RMSEA 0.069 [0.065, 0.073]; with D4 ~~ D10: CFI 0.996, SRMR 0.014, RMSEA 0.043 [0.039, 0.048]; standardized loadings 0.40 to 0.75.
+ 9:                                                                                                                                  Median changes over 100 subsamples: thresholds -0.0179 and 0.0018; metric 0.0108 and -0.0199; scalar -0.0269 and 0.0219; largest intercept shift beyond the factor: D2, 0.60 SD (factor-implied shift 0.92 SD).
+10:                                                                                                                                                                                                                                                                                                            0.783 [0.777, 0.789] (neuroticism_6).
+11:                                                                                                                                                                                                            Sex: thresholds -0.0005 and -0.0153; metric 0.0030 and -0.0098. Age groups: thresholds 0.0000 and -0.0184; metric 0.0007 and -0.0056.
+12:
+13:                                                                                                                                                                                                                                                                                         Held-out log loss 0.122 versus 0.229 without predictors.
+14:                                                                                                         A2 0.0463, neuroticism 0.0517, largest other item 0.0056; weakest margins: A2 0.0351 [0.0210, 0.0493] (versus M8), neuroticism 0.0404 [0.0291, 0.0517] (versus M8); smallest relevant difference 0.0011; largest Monte Carlo ratio 0.64.
+15:                                                                                                                                                                                                                                                                                                  A2 0.0463 and neuroticism 0.0517 versus 0.0011.
+16:                                                                                                                                                                                                                                                                  Largest R^2: A2 0.19 on the other 26; members 0.25 on the 21 outside the group.
+17:                                                                                                                                                                                                                                                        10 of 10 folds; smallest ratios to the largest other item 5.1 (A2) and 5.9 (neuroticism).
+18: Depressiveness alone has 0.70 of the joint PFI of the six items (20 permutations); the five other neuroticism items, permuted jointly, 0.0044; the neuroticism items minus self-rated health 0.0051 [-0.0147, 0.0248]; the three conscientiousness items among the predictors: PFI 0.0001, categorical omega 0.47, one-factor model with df = 0.
+19:                                                                                                                                                                                                                                                                                                                            not met (exploratory)

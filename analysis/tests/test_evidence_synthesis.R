@@ -282,12 +282,12 @@ stopifnot(
   identical(pisa_c1$revision_relation, "narrower"),
   identical(
     unname(unlist(pisa_c1[, .(
-      target_relation,
-      model_scope_relation,
-      semantics_relation,
-      analytic_distribution_relation,
-      scientific_use_relation,
-      explanation_design_relation
+      quantity_relation,
+      model_relation,
+      meaning_relation,
+      data_relation,
+      use_relation,
+      procedure_relation
     )])),
     c("narrower", "same", "narrower", "same", "narrower", "same")
   ),

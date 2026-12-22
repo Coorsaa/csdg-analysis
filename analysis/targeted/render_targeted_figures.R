@@ -2,6 +2,7 @@
 
 render_targeted_figures = function(project_root = getwd()) {
   suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
+  source(file.path(project_root, "analysis/shared/study_helpers.R"), local = TRUE)
   output = file.path(project_root, "analysis/targeted/results/shild")
   rows = new.env(parent = emptyenv())
   rows$values = list()
@@ -11,7 +12,7 @@ render_targeted_figures = function(project_root = getwd()) {
     axis.title.x = element_text(margin = margin(t = 7)))
   export = function(plot, id, title, caption, source, width = 4, height = 3.2) {
     ggsave(file.path(output, paste0(id, ".pdf")), plot, width = width, height = height,
-      device = cairo_pdf, bg = "white")
+      device = .analysis_pdf, bg = "white")
     ggsave(file.path(output, paste0(id, ".png")), plot, width = width, height = height,
       dpi = 400, bg = "white")
     rows$values[[length(rows$values) + 1L]] = data.table(figure_id = id, title = title, caption = caption,

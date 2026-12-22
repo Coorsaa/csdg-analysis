@@ -1,0 +1,15 @@
+check,value,tolerance,passed,note
+fold assignment of the article reproduced (rows differing),0,0,TRUE,""
+"mean PFI per item, repetition 0 versus package_check.R (max abs difference)",4.16333634234434e-17,1e-12,TRUE,same fits and permutation seeds
+"Statement (a) comparisons of csdg_check(), repetition 0 versus package_check.R (max abs difference)",5.55111512312578e-17,1e-12,TRUE,50 comparisons
+own corrected intervals with the standard error not doubled versus csdg_check() (max abs difference),4.85722573273506e-17,1e-12,TRUE,""
+"stronger claim, primary run: mean difference A2 - D2 versus claim_extensions.R (abs difference)",0,1e-12,TRUE,""
+"stronger claim, primary run: undoubled lower limit versus claim_extensions.R (abs difference)",1.0842021724855e-19,1e-12,TRUE,""
+"stronger claim, 500 permutations: undoubled interval versus package_check.R (lower limit 0.001389)",1.81642749781923e-07,1e-06,TRUE,""
+LOCO fold losses of xgboost versus claim_extensions.R (max abs difference),8.60422844084496e-16,1e-10,TRUE,280 design-fold pairs
+LOCO fold losses of ridge_logistic versus claim_extensions.R (max abs difference),7.35522753814166e-16,1e-10,TRUE,280 design-fold pairs
+fixed XGBoost fold losses versus tuning_check.R (max abs difference),4.71844785465692e-16,1e-12,TRUE,""
+"fixed XGBoost fold losses, repetition 0 versus the LOCO fits (max abs difference)",0,1e-12,TRUE,""
+tuned XGBoost refit with the recorded configuration versus tuning_check.R (max abs fold difference),0.000561303393132331,,,configurations recorded to 3 significant digits; random row and column subsampling
+tuned random forest refit with the recorded configuration versus tuning_check.R (max abs fold difference),0.0136657413337554,,,sampling fraction recorded to 3 significant digits
+stacking weights nonnegative and summing to one (max deviation),2.22044604925031e-16,1e-08,TRUE,""

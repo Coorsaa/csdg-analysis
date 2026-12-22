@@ -1,4 +1,4 @@
-SHILD claim assessments with mlr3autoiml 0.3.0 (analysis/shild/package_check.R)
+SHILD claim assessments with mlr3autoiml 0.4.0 (analysis/shild/package_check.R)
 
 == Fits ==
 <CSDGFits> shild_life_satisfaction: binary classification, 16,971 rows, 27 predictors, outcome life_satisfaction (positive class discontent)
@@ -40,8 +40,8 @@ XGBoost: held-out log loss 0.122; model without predictors 0.229
   G1            0.0014         [0.0004, 0.0024]             0/10
   ... 19 more predictors
 Folds in top 2: folds in which the predictor has one of the 2 largest PFI values (print(x, k = )).
-Intervals are reported descriptively. The minimum importance, the default criterion of csdg_check(), is given in log loss units, because PFI values
-are not parts of the improvement.
+Intervals are reported descriptively; csdg_check() doubles their standard errors before it decides a property. The minimum importance, the default
+criterion of csdg_check(), is given in log loss units, because PFI values are not parts of the improvement.
 
 Mean PFI over folds compared with the primary run (20 permutations per item and fold in both; z: fold
 difference divided by its Monte Carlo standard error):
@@ -59,49 +59,79 @@ Largest |z| over all 27 items and 10 folds: 3.51; 2 item-fold pairs without perm
 
 == Statement (a) ==
 <CSDG claim> relies_mainly_A2_D2_xgboost
-  XGBoost relies mainly on self-rated health (A2) and depressed mood (D2).
-  Origin: exploratory. Formulated after inspecting the held-out PFI of XGBoost; self-rated health (A2) and depressed mood (D2) are its two leading
+  XGBoost relies mainly on self-rated health (A2) and depressiveness (D2).
+  Origin: exploratory. Formulated after inspecting the held-out PFI of XGBoost; self-rated health (A2) and depressiveness (D2) are its two leading
   predictors on average.
 
-<CSDG check> XGBoost relies mainly on self-rated health (A2) and depressed mood (D2).
-Criteria (defaults, see ?csdg_check): minimum importance 1% of the improvement; at least 9 of 10 folds; Monte Carlo rule; corrected 95% interval must
-clear the smallest relevant difference.
-gate  check               status        observation
-G0a   specification       supported     Generated from the analysis: quantity, model, procedure, data, meaning (model description), and use.
-G0b   measurement         supported     Judged by the researcher: Single survey items coded as in the codebook; claims name items, not constructs.
-G1    performance         context       Held-out log loss 0.122 versus 0.229 for the model without predictors (improvement 0.106, a reduction by
-                                        47%); 10 of 10 folds improve.
-G2    dependence          context       R^2 on the other 26 predictors: self-rated health (A2) .19 and depressed mood (D2) .29; no named predictor
-                                        reaches .50.
-G2    content             supported     self-rated health (A2) 0.0463 and depressed mood (D2) 0.0358 versus 0.0056 for M8, the largest other
-                                        predictor (8.25 and 6.37 times); margin (PFI minus 2 x PFI of M8) 0.0351 [0.0280, 0.0422] and 0.0246 [0.0204,
-                                        0.0287]; weakest of the 50 comparisons with other predictors: depressed mood (D2) minus 2 x M8, 0.0246
-                                        [0.0204, 0.0287]. Against the largest other predictor of each fold, which can differ between folds: 0.0346
-                                        [0.0277, 0.0415] and 0.0241 [0.0201, 0.0281].
-G2    minimum importance  supported     self-rated health (A2) 0.0463 and depressed mood (D2) 0.0358 versus the minimum importance 0.0011 (1% of the
-                                        improvement of 0.106, from 0.229 to 0.122).
-G2    procedure           supported     Held-out marginal PFI with log loss, 20 permutations per fold in 10 folds, as the scope names. No grouped or
-                                        conditional comparison was requested.
-G5    stability           supported     Selected anew in each fold: 10 of 10 folds reproduce the result (cutoff 1: 0 of 10; cutoff 3: 1 of 10).
+<CSDG check> XGBoost relies mainly on self-rated health (A2) and depressiveness (D2).
+Criteria (defaults, see ?csdg_check): minimum importance 1% of the improvement; at least 9 of 10 folds; differences beyond Monte Carlo error; Monte
+Carlo rule; corrected 95% interval with doubled (tripled for dependent pairs) standard error must clear the smallest relevant difference.
+Standard error tripled (R^2 of at least .16): self-rated health (A2) versus F15 (R^2 = .26) and self-rated health (A2) versus C1 (R^2 = .21).
+gate  check                 status        observation
+G0a   specification         supported     Generated from the analysis: quantity, model, procedure, data, meaning (model description), and use.
+G0b   measurement           supported     Judged by the researcher: Single survey items coded as in the codebook; claims name items, not constructs.
+G1    performance           context       Held-out log loss 0.122 versus 0.229 for the model without predictors (improvement 0.106, a reduction by
+                                          47%); 10 of 10 folds improve.
+G2    extrapolation screen  context       R^2 on the other 26 predictors: self-rated health (A2) .19 and depressiveness (D2) .29; no named predictor
+                                          reaches .50.
+G2    content               open          self-rated health (A2) 0.0463 and depressiveness (D2) 0.0358 versus 0.0056 for M8, the largest other
+                                          predictor (8.25 and 6.37 times); margin (PFI minus 2 x PFI of M8) 0.0351 [0.0210, 0.0493] and 0.0246
+                                          [0.0163, 0.0328]; weakest of the 50 comparisons with other predictors (2 open): depressiveness (D2) minus 2
+                                          x E17, 0.0274 [0.0212, 0.0336]. Against the largest other predictor of each fold, which can differ between
+                                          folds: 0.0346 [0.0208, 0.0484] and 0.0241 [0.0160, 0.0322]. Corrected 95% intervals, with the standard
+                                          errors doubled (tripled for 2 comparisons of predictors with R^2 of at least .16 on each other); weakest
+                                          comparison: standard error doubled to 0.0027, Monte Carlo standard error 0.00029. The margin of
+                                          depressiveness (D2) over E17 is open under the Monte Carlo rule: its Monte Carlo standard error 0.00029
+                                          exceeds 0.1 times its doubled standard error, 0.0027; it stays open until PFI with 500 permutations per
+                                          fold is computed.
+G2    minimum importance    supported     self-rated health (A2) 0.0463 and depressiveness (D2) 0.0358 versus the minimum importance 0.0011 (1% of
+                                          the improvement of 0.106, from 0.229 to 0.122).
+G2    procedure             supported     Held-out marginal PFI with log loss, 20 permutations per fold in 10 folds, as the scope names. No grouped
+                                          or conditional comparison was requested.
+G5    stability             supported     Selected anew in each fold: 10 of 10 folds reproduce the result (cutoff 1: 0 of 10; cutoff 3: 1 of 10).
 
-<CSDG assessment> XGBoost relies mainly on self-rated health (A2) and depressed mood (D2).
+<CSDG assessment> XGBoost relies mainly on self-rated health (A2) and depressiveness (D2).
+  Unresolved (exploratory)
+  Specification (G0a) supported | Measurement and data (G0b) supported | Content (G2) open | Minimum importance (G2) supported | Procedure (G2)
+  supported | Stability (G5) supported
+  Content (G2) is open: on average, self-rated health (A2) and depressiveness (D2) have 8.25 and 6.37 times the PFI of the largest other predictor,
+  M8; criterion: at least 2 times every other predictor; the margin of depressiveness (D2) over E17: Monte Carlo standard error 0.00029 above 0.1
+  times the doubled standard error 0.0027; compute PFI with 500 permutations per fold. Withhold the claim or supply the missing evidence, for example
+  new data; where the claim matters, report it as unresolved.
+  Standard error tripled (R^2 of at least .16): self-rated health (A2) versus F15 (R^2 = .26) and self-rated health (A2) versus C1 (R^2 = .21).
+  Options on these results (exploratory; check before reporting): on average, self-rated health (A2) and depressiveness (D2) have at least 6.37 times
+  the PFI of the largest other predictor (claimed: 2); 'the two predictors it relies on most' (claim_top_k(k = 2)) holds on average and reproduces in
+  10 of 10 folds.
+  Decision options: revise or withhold
+
+Content (G2): the comparisons of A2 and D2 with each other item (PFI of the named item minus twice that of
+the other item), the five with the smallest lower limits of the corrected 95% interval with the standard error
+doubled (se: corrected standard error before doubling; mc_ratio: Monte Carlo SE over the doubled SE):
+   predictor versus estimate   lower   upper       se     mc_se mc_ratio mc_threshold    status
+      <char> <char>    <num>   <num>   <num>    <num>     <num>    <num>        <num>    <char>
+1:        D2     M8  0.02456 0.01627 0.03285 0.001832 0.0002913  0.07951    0.0006098 supported
+2:        D2     M2  0.03084 0.01931 0.04237 0.002548 0.0002684  0.05268    0.0005618 supported
+3:        A2     M8  0.03511 0.02096 0.04926 0.003127 0.0003039  0.04858    0.0006360 supported
+4:        D2    E17  0.02739 0.02122 0.03357 0.001365 0.0002941  0.10778    0.0006157      open
+5:        D2     D8  0.02800 0.02252 0.03348 0.001212 0.0002839  0.11714    0.0005942      open
+Status of the 50 comparisons: 2 open, 48 supported with the default criteria; 50 supported with the interval rule alone.
+
+Statement (a) with the interval rule alone (mc_precision = NULL):
+<CSDG assessment> XGBoost relies mainly on self-rated health (A2) and depressiveness (D2).
   Met (exploratory)
   Specification (G0a) supported | Measurement and data (G0b) supported | Content (G2) supported | Minimum importance (G2) supported | Procedure (G2)
   supported | Stability (G5) supported
-  On average, self-rated health (A2) and depressed mood (D2) have 8.25 and 6.37 times the PFI of the largest other predictor, M8; the result recurs
+  On average, self-rated health (A2) and depressiveness (D2) have 8.25 and 6.37 times the PFI of the largest other predictor, M8; the result recurs
   in 10 of 10 folds. The claim was formulated after the explanation was inspected; it is established only after a test on new data (csdg_confirm()).
+  Comparisons of two predictors with pairwise R^2 of at least .16 (self-rated health (A2) versus C1 and self-rated health (A2) versus F15) decide
+  this claim with n = 16,971 (holding factors 8.61 and 8.81). The defaults are calibrated for such comparisons up to about 1,000 cases. If a holding
+  factor falls below the factor needed in a comparable simulation, treat that comparison as open. If no simulation is comparable, report that the
+  comparison falls outside the calibrated range (Supplement C of the article). Comparisons of two predictors entered as categories (depressiveness
+  (D2) versus D16, depressiveness (D2) versus D4, depressiveness (D2) versus D8, and 27 more; pairwise R^2 .13, .156, and .157, the three largest,
+  below .16) decide this claim; for ordered items, the pairwise R^2 can run well below the squared correlation of their codes, and the cutoff was
+  calibrated with continuous predictors. Entered as numeric scores, items correlated .40 or more fall under the tie rule and the factor 3.
+  Standard error tripled (R^2 of at least .16): self-rated health (A2) versus F15 (R^2 = .26) and self-rated health (A2) versus C1 (R^2 = .21).
   Decision options: retain
-
-Content (G2): the comparisons of A2 and D2 with each other item (PFI of the named item minus twice that of
-the other item), the five with the smallest lower limits of the corrected 95% interval:
-   predictor versus estimate   lower   upper mc_threshold    status
-      <char> <char>    <num>   <num>   <num>        <num>    <char>
-1:        D2     M8  0.02456 0.02042 0.02870    0.0006098 supported
-2:        D2    E17  0.02739 0.02431 0.03048    0.0006157 supported
-3:        D2     M2  0.03084 0.02507 0.03660    0.0005618 supported
-4:        D2     D8  0.02800 0.02526 0.03074    0.0005942 supported
-5:        D2    age  0.03259 0.02759 0.03758    0.0005607 supported
-All 50 comparisons supported: TRUE.
 
 Per fold: PFI of A2 and D2 divided by the largest other item of the fold, and A2 minus D2:
      fold ratio_A2 ratio_D2 difference_A2_minus_D2
@@ -119,36 +149,38 @@ Per fold: PFI of A2 and D2 divided by the largest other item of the fold, and A2
 
 == Stronger claim ==
 <CSDG claim> order_A2_D2_xgboost
-  XGBoost relies more on self-rated health (A2) than on depressed mood (D2).
+  XGBoost relies more on self-rated health (A2) than on depressiveness (D2).
   Origin: exploratory. Formulated after inspecting the held-out PFI of XGBoost; self-rated health (A2) has the larger average PFI of the two.
 
-<CSDG check> XGBoost relies more on self-rated health (A2) than on depressed mood (D2).
-Criteria (defaults, see ?csdg_check): minimum importance 1% of the improvement; at least 9 of 10 folds; Monte Carlo rule; corrected 95% interval must
-clear the smallest relevant difference.
-gate  check               status        observation
-G0a   specification       supported     Generated from the analysis: quantity, model, procedure, data, meaning (model description), and use.
-G0b   measurement         supported     Judged by the researcher: Single survey items coded as in the codebook; claims name items, not constructs.
-G1    performance         context       Held-out log loss 0.122 versus 0.229 for the model without predictors (improvement 0.106, a reduction by
-                                        47%); 10 of 10 folds improve.
-G2    dependence          context       R^2 on the other 26 predictors: self-rated health (A2) .19 and depressed mood (D2) .29; no named predictor
-                                        reaches .50.
-G2    content             supported     self-rated health (A2) 0.0463 versus depressed mood (D2) 0.0358; difference (PFI of self-rated health (A2)
-                                        minus PFI of depressed mood (D2)) 0.0105 [0.0016, 0.0195].
-G2    minimum importance  supported     self-rated health (A2) 0.0463 versus the minimum importance 0.0011 (1% of the improvement of 0.106, from
-                                        0.229 to 0.122).
-G2    procedure           supported     Held-out marginal PFI with log loss, 20 permutations per fold in 10 folds, as the scope names. No grouped or
-                                        conditional comparison was requested.
-G5    stability           supported     self-rated health (A2) exceeds depressed mood (D2) in 9 of 10 folds; 1 other is within Monte Carlo error or
-                                        below the smallest relevant difference.
+<CSDG check> XGBoost relies more on self-rated health (A2) than on depressiveness (D2).
+Criteria (defaults, see ?csdg_check): minimum importance 1% of the improvement; at least 9 of 10 folds; differences beyond Monte Carlo error; Monte
+Carlo rule; corrected 95% interval with doubled (tripled for dependent pairs) standard error must clear the smallest relevant difference.
+gate  check                 status        observation
+G0a   specification         supported     Generated from the analysis: quantity, model, procedure, data, meaning (model description), and use.
+G0b   measurement           supported     Judged by the researcher: Single survey items coded as in the codebook; claims name items, not constructs.
+G1    performance           context       Held-out log loss 0.122 versus 0.229 for the model without predictors (improvement 0.106, a reduction by
+                                          47%); 10 of 10 folds improve.
+G2    extrapolation screen  context       R^2 on the other 26 predictors: self-rated health (A2) .19 and depressiveness (D2) .29; no named predictor
+                                          reaches .50.
+G2    content               open          self-rated health (A2) 0.0463 versus depressiveness (D2) 0.0358; difference (PFI of self-rated health (A2)
+                                          minus PFI of depressiveness (D2)) 0.0105 [-0.0074, 0.0285]. Corrected 95% interval, with the standard error
+                                          doubled to 0.0079; Monte Carlo standard error 0.00034. The difference is inconclusive: the lower bound
+                                          -0.0074 of its corrected interval is below the smallest relevant difference 0.0011.
+G2    minimum importance    supported     self-rated health (A2) 0.0463 versus the minimum importance 0.0011 (1% of the improvement of 0.106, from
+                                          0.229 to 0.122).
+G2    procedure             supported     Held-out marginal PFI with log loss, 20 permutations per fold in 10 folds, as the scope names. No grouped
+                                          or conditional comparison was requested.
+G5    stability             supported     self-rated health (A2) exceeds depressiveness (D2) in 9 of 10 folds; 1 other is within Monte Carlo error or
+                                          below the smallest relevant difference.
 
-<CSDG assessment> XGBoost relies more on self-rated health (A2) than on depressed mood (D2).
-  Met (exploratory)
-  Specification (G0a) supported | Measurement and data (G0b) supported | Content (G2) supported | Minimum importance (G2) supported | Procedure (G2)
+<CSDG assessment> XGBoost relies more on self-rated health (A2) than on depressiveness (D2).
+  Unresolved (exploratory)
+  Specification (G0a) supported | Measurement and data (G0b) supported | Content (G2) open | Minimum importance (G2) supported | Procedure (G2)
   supported | Stability (G5) supported
-  On average, self-rated health (A2) 0.0463 versus depressed mood (D2) 0.0358 (difference 0.0105 [0.0016, 0.0195]); self-rated health (A2) exceeds
-  depressed mood (D2) in 9 of 10 folds; 1 other is within Monte Carlo error or below the smallest relevant difference. The claim was formulated after
-  the explanation was inspected; it is established only after a test on new data (csdg_confirm()).
-  Decision options: retain
+  Content (G2) is open: on average, self-rated health (A2) 0.0463 versus depressiveness (D2) 0.0358 (difference 0.0105 [-0.0074, 0.0285]); criterion:
+  a positive difference; the lower bound -0.0074 of the corrected interval is below 0.0011. Withhold the claim or supply the missing evidence, for
+  example new data; where the claim matters, report it as unresolved.
+  Decision options: revise or withhold
 
 Per fold: A2 minus D2, Monte Carlo threshold, and class of the fold (stability, G5):
      fold difference     mc_se threshold     class
@@ -165,61 +197,87 @@ Per fold: A2 minus D2, Monte Carlo threshold, and class of the fold (stability, 
 10:    10  0.0033223 0.0010100  0.002114     holds
 
 == Stronger claim on other permutations of the same fold models ==
-Rule of csdg_check() (smallest relevant difference 0.001064, minimum importance 0.001064, at least 9 of 10 folds) applied to the
-primary run's stored permutations and to 20 further sets of 20 permutations per fold:
-                                    permutations n_permutations mean_A2 mean_D2 difference     lower   upper mc_threshold sd_fold_differences
-                                          <char>          <int>   <num>   <num>      <num>     <num>   <num>        <num>               <num>
- 1: primary run (article), two stored runs of 10             20 0.04584 0.03619   0.009657 0.0004920 0.01882    0.0007256            0.008817
- 2:             csdg_importance(), seed 20260714             20 0.04635 0.03580   0.010546 0.0015837 0.01951    0.0007219            0.008623
- 3:               csdg_fold_pfi(), seed 30260714             20 0.04583 0.03610   0.009731 0.0008738 0.01859    0.0007853            0.008522
- 4:               csdg_fold_pfi(), seed 40260714             20 0.04630 0.03628   0.010017 0.0012908 0.01874    0.0007296            0.008395
- 5:               csdg_fold_pfi(), seed 50260714             20 0.04606 0.03565   0.010401 0.0021884 0.01861    0.0007067            0.007902
- 6:               csdg_fold_pfi(), seed 60260714             20 0.04648 0.03634   0.010138 0.0006113 0.01966    0.0007259            0.009166
- 7:               csdg_fold_pfi(), seed 70260714             20 0.04656 0.03574   0.010817 0.0020271 0.01961    0.0007337            0.008457
- 8:               csdg_fold_pfi(), seed 80260714             20 0.04580 0.03599   0.009810 0.0014468 0.01817    0.0007297            0.008046
- 9:               csdg_fold_pfi(), seed 90260714             20 0.04605 0.03586   0.010193 0.0019542 0.01843    0.0007643            0.007927
-10:              csdg_fold_pfi(), seed 100260714             20 0.04627 0.03566   0.010610 0.0017331 0.01949    0.0007725            0.008540
-11:              csdg_fold_pfi(), seed 110260714             20 0.04594 0.03597   0.009967 0.0004202 0.01951    0.0007321            0.009185
-12:              csdg_fold_pfi(), seed 120260714             20 0.04641 0.03622   0.010191 0.0014901 0.01889    0.0007149            0.008371
-13:              csdg_fold_pfi(), seed 130260714             20 0.04608 0.03573   0.010349 0.0013056 0.01939    0.0007579            0.008701
-14:              csdg_fold_pfi(), seed 140260714             20 0.04633 0.03574   0.010591 0.0020178 0.01916    0.0007604            0.008248
-15:              csdg_fold_pfi(), seed 150260714             20 0.04629 0.03582   0.010471 0.0013732 0.01957    0.0007211            0.008753
-16:              csdg_fold_pfi(), seed 160260714             20 0.04631 0.03570   0.010613 0.0016178 0.01961    0.0007701            0.008654
-17:              csdg_fold_pfi(), seed 170260714             20 0.04614 0.03603   0.010107 0.0010061 0.01921    0.0007195            0.008756
-18:              csdg_fold_pfi(), seed 180260714             20 0.04607 0.03557   0.010500 0.0017143 0.01928    0.0007272            0.008452
-19:              csdg_fold_pfi(), seed 190260714             20 0.04646 0.03599   0.010470 0.0015384 0.01940    0.0007059            0.008593
-20:              csdg_fold_pfi(), seed 200260714             20 0.04628 0.03578   0.010502 0.0015689 0.01944    0.0007623            0.008595
-21:              csdg_fold_pfi(), seed 210260714             20 0.04666 0.03610   0.010562 0.0014790 0.01964    0.0007491            0.008739
-22:              csdg_fold_pfi(), seed 220260714             20 0.04625 0.03581   0.010435 0.0019580 0.01891    0.0007128            0.008156
-                                    permutations n_permutations mean_A2 mean_D2 difference     lower   upper mc_threshold sd_fold_differences
-                                          <char>          <int>   <num>   <num>      <num>     <num>   <num>        <num>               <num>
-    folds_A2_larger folds_failing folds_undecided   content minimum_importance stability assessment
-              <int>         <int>           <int>    <char>             <char>    <char>     <char>
- 1:               9             1               0      open          supported supported unresolved
- 2:               9             0               1 supported          supported supported        met
- 3:               9             0               1      open          supported supported unresolved
- 4:               9             1               0 supported          supported supported        met
- 5:               9             1               0 supported          supported supported        met
- 6:               9             1               0      open          supported supported unresolved
- 7:               9             0               1 supported          supported supported        met
- 8:               9             1               0 supported          supported supported        met
- 9:               9             0               1 supported          supported supported        met
-10:               9             1               0 supported          supported supported        met
-11:               9             1               0      open          supported supported unresolved
-12:               9             0               1 supported          supported supported        met
-13:               9             1               0 supported          supported supported        met
-14:               9             0               1 supported          supported supported        met
-15:               9             1               0 supported          supported supported        met
-16:               9             0               1 supported          supported supported        met
-17:               9             1               0      open          supported supported unresolved
-18:               9             1               0 supported          supported supported        met
-19:               9             1               0 supported          supported supported        met
-20:               9             0               1 supported          supported supported        met
-21:               9             0               1 supported          supported supported        met
-22:               9             0               1 supported          supported supported        met
-    folds_A2_larger folds_failing folds_undecided   content minimum_importance stability assessment
-              <int>         <int>           <int>    <char>             <char>    <char>     <char>
-Further sets: met in 16 of 20, unresolved in 4.
+Rule of csdg_check() (smallest relevant difference 0.001064, minimum importance 0.001064, at least 9 of 10 folds, standard error doubled) applied to
+the primary run's stored permutations and to 20 further sets of 20 permutations per fold:
+                                    permutations n_permutations mean_A2 mean_D2 difference     lower   upper       se se_factor     mc_se mc_ratio
+                                          <char>          <int>   <num>   <num>      <num>     <num>   <num>    <num>     <num>     <num>    <num>
+ 1: primary run (article), two stored runs of 10             20 0.04584 0.03619   0.009657 -0.008673 0.02799 0.004051         2 0.0003467  0.04279
+ 2:             csdg_importance(), seed 20260714             20 0.04635 0.03580   0.010546 -0.007379 0.02847 0.003962         2 0.0003449  0.04353
+ 3:               csdg_fold_pfi(), seed 30260714             20 0.04583 0.03610   0.009731 -0.007984 0.02745 0.003916         2 0.0003752  0.04791
+ 4:               csdg_fold_pfi(), seed 40260714             20 0.04630 0.03628   0.010017 -0.007435 0.02747 0.003857         2 0.0003486  0.04518
+ 5:               csdg_fold_pfi(), seed 50260714             20 0.04606 0.03565   0.010401 -0.006025 0.02683 0.003631         2 0.0003377  0.04650
+ 6:               csdg_fold_pfi(), seed 60260714             20 0.04648 0.03634   0.010138 -0.008915 0.02919 0.004211         2 0.0003468  0.04118
+ 7:               csdg_fold_pfi(), seed 70260714             20 0.04656 0.03574   0.010817 -0.006763 0.02840 0.003886         2 0.0003505  0.04511
+ 8:               csdg_fold_pfi(), seed 80260714             20 0.04580 0.03599   0.009810 -0.006916 0.02654 0.003697         2 0.0003486  0.04715
+ 9:               csdg_fold_pfi(), seed 90260714             20 0.04605 0.03586   0.010193 -0.006285 0.02667 0.003642         2 0.0003652  0.05013
+10:              csdg_fold_pfi(), seed 100260714             20 0.04627 0.03566   0.010610 -0.007144 0.02836 0.003924         2 0.0003691  0.04703
+11:              csdg_fold_pfi(), seed 110260714             20 0.04594 0.03597   0.009967 -0.009126 0.02906 0.004220         2 0.0003498  0.04144
+12:              csdg_fold_pfi(), seed 120260714             20 0.04641 0.03622   0.010191 -0.007211 0.02759 0.003846         2 0.0003415  0.04440
+13:              csdg_fold_pfi(), seed 130260714             20 0.04608 0.03573   0.010349 -0.007738 0.02844 0.003998         2 0.0003621  0.04529
+14:              csdg_fold_pfi(), seed 140260714             20 0.04633 0.03574   0.010591 -0.006555 0.02774 0.003790         2 0.0003633  0.04793
+15:              csdg_fold_pfi(), seed 150260714             20 0.04629 0.03582   0.010471 -0.007725 0.02867 0.004022         2 0.0003445  0.04283
+16:              csdg_fold_pfi(), seed 160260714             20 0.04631 0.03570   0.010613 -0.007377 0.02860 0.003976         2 0.0003679  0.04627
+17:              csdg_fold_pfi(), seed 170260714             20 0.04614 0.03603   0.010107 -0.008095 0.02831 0.004023         2 0.0003438  0.04273
+18:              csdg_fold_pfi(), seed 180260714             20 0.04607 0.03557   0.010500 -0.007071 0.02807 0.003884         2 0.0003474  0.04473
+19:              csdg_fold_pfi(), seed 190260714             20 0.04646 0.03599   0.010470 -0.007393 0.02833 0.003948         2 0.0003373  0.04271
+20:              csdg_fold_pfi(), seed 200260714             20 0.04628 0.03578   0.010502 -0.007365 0.02837 0.003949         2 0.0003642  0.04611
+21:              csdg_fold_pfi(), seed 210260714             20 0.04666 0.03610   0.010562 -0.007604 0.02873 0.004015         2 0.0003579  0.04457
+22:              csdg_fold_pfi(), seed 220260714             20 0.04625 0.03581   0.010435 -0.006519 0.02739 0.003747         2 0.0003406  0.04544
+                                    permutations n_permutations mean_A2 mean_D2 difference     lower   upper       se se_factor     mc_se mc_ratio
+                                          <char>          <int>   <num>   <num>      <num>     <num>   <num>    <num>     <num>     <num>    <num>
+    mc_threshold sd_fold_differences folds_A2_larger folds_failing folds_undecided content minimum_importance stability assessment pair_r2
+           <num>               <num>           <int>         <int>           <int>  <char>             <char>    <char>     <char>   <num>
+ 1:    0.0007256            0.008817               9             1               0    open          supported supported unresolved 0.06675
+ 2:    0.0007219            0.008623               9             0               1    open          supported supported unresolved 0.06675
+ 3:    0.0007853            0.008522               9             0               1    open          supported supported unresolved 0.06675
+ 4:    0.0007296            0.008395               9             1               0    open          supported supported unresolved 0.06675
+ 5:    0.0007067            0.007902               9             1               0    open          supported supported unresolved 0.06675
+ 6:    0.0007259            0.009166               9             1               0    open          supported supported unresolved 0.06675
+ 7:    0.0007337            0.008457               9             0               1    open          supported supported unresolved 0.06675
+ 8:    0.0007297            0.008046               9             1               0    open          supported supported unresolved 0.06675
+ 9:    0.0007643            0.007927               9             0               1    open          supported supported unresolved 0.06675
+10:    0.0007725            0.008540               9             1               0    open          supported supported unresolved 0.06675
+11:    0.0007321            0.009185               9             1               0    open          supported supported unresolved 0.06675
+12:    0.0007149            0.008371               9             0               1    open          supported supported unresolved 0.06675
+13:    0.0007579            0.008701               9             1               0    open          supported supported unresolved 0.06675
+14:    0.0007604            0.008248               9             0               1    open          supported supported unresolved 0.06675
+15:    0.0007211            0.008753               9             1               0    open          supported supported unresolved 0.06675
+16:    0.0007701            0.008654               9             0               1    open          supported supported unresolved 0.06675
+17:    0.0007195            0.008756               9             1               0    open          supported supported unresolved 0.06675
+18:    0.0007272            0.008452               9             1               0    open          supported supported unresolved 0.06675
+19:    0.0007059            0.008593               9             1               0    open          supported supported unresolved 0.06675
+20:    0.0007623            0.008595               9             0               1    open          supported supported unresolved 0.06675
+21:    0.0007491            0.008739               9             0               1    open          supported supported unresolved 0.06675
+22:    0.0007128            0.008156               9             0               1    open          supported supported unresolved 0.06675
+    mc_threshold sd_fold_differences folds_A2_larger folds_failing folds_undecided content minimum_importance stability assessment pair_r2
+           <num>               <num>           <int>         <int>           <int>  <char>             <char>    <char>     <char>   <num>
+    comparison_se_factor
+                   <num>
+ 1:                    2
+ 2:                    2
+ 3:                    2
+ 4:                    2
+ 5:                    2
+ 6:                    2
+ 7:                    2
+ 8:                    2
+ 9:                    2
+10:                    2
+11:                    2
+12:                    2
+13:                    2
+14:                    2
+15:                    2
+16:                    2
+17:                    2
+18:                    2
+19:                    2
+20:                    2
+21:                    2
+22:                    2
+    comparison_se_factor
+                   <num>
+Further sets: met in 0 of 20, unresolved in 20.
 
 == Stronger claim with 500 permutations per item and fold ==
 500 permutations per fold (csdg_fold_pfi(), seed 230260714); cross-check: 440 permutations per fold (the 22 sets of 20 pooled).
@@ -252,34 +310,54 @@ the rule of csdg_check() for the largest reversal when every fold is required; c
 Fold 9, 500 permutations: difference -0.002388, SE 0.0002245, per-fold threshold 0.0004411, Holm threshold 0.0006330.
 
 Assessment under the default and neighboring criteria (one criterion varied at a time):
-    n_permutations                                                                    criterion smallest_relevant_difference folds_required
-             <int>                                                                       <char>                        <num>          <int>
- 1:            500 defaults (smallest relevant difference 1% of the improvement, 9 of 10 folds)                    0.0010636              9
- 2:            500                                               smallest relevant difference 0                    0.0000000              9
- 3:            500                         smallest relevant difference 0.5% of the improvement                    0.0005318              9
- 4:            500                           smallest relevant difference 2% of the improvement                    0.0021271              9
- 5:            500                                                                8 of 10 folds                    0.0010636              8
- 6:            500                                                               10 of 10 folds                    0.0010636             10
- 7:            440 defaults (smallest relevant difference 1% of the improvement, 9 of 10 folds)                    0.0010636              9
- 8:            440                                               smallest relevant difference 0                    0.0000000              9
- 9:            440                         smallest relevant difference 0.5% of the improvement                    0.0005318              9
-10:            440                           smallest relevant difference 2% of the improvement                    0.0021271              9
-11:            440                                                                8 of 10 folds                    0.0010636              8
-12:            440                                                               10 of 10 folds                    0.0010636             10
-    difference    lower   upper sd_fold_differences folds_A2_larger folds_failing   content minimum_importance    stability assessment
-         <num>    <num>   <num>               <num>           <int>         <int>    <char>             <char>       <char>     <char>
- 1:    0.01032 0.001389 0.01925            0.008591               9             1 supported          supported    supported        met
- 2:    0.01032 0.001389 0.01925            0.008591               9             1 supported          supported    supported        met
- 3:    0.01032 0.001389 0.01925            0.008591               9             1 supported          supported    supported        met
- 4:    0.01032 0.001389 0.01925            0.008591               9             1      open          supported    supported unresolved
- 5:    0.01032 0.001389 0.01925            0.008591               9             1 supported          supported    supported        met
- 6:    0.01032 0.001389 0.01925            0.008591               9             1 supported          supported contradicted    not met
- 7:    0.01030 0.001508 0.01910            0.008462               9             1 supported          supported    supported        met
- 8:    0.01030 0.001508 0.01910            0.008462               9             1 supported          supported    supported        met
- 9:    0.01030 0.001508 0.01910            0.008462               9             1 supported          supported    supported        met
-10:    0.01030 0.001508 0.01910            0.008462               9             1      open          supported    supported unresolved
-11:    0.01030 0.001508 0.01910            0.008462               9             1 supported          supported    supported        met
-12:    0.01030 0.001508 0.01910            0.008462               9             1 supported          supported contradicted    not met
+    n_permutations                                                                                            criterion smallest_relevant_difference
+             <int>                                                                                               <char>                        <num>
+ 1:            500 defaults (smallest relevant difference 1% of the improvement, 9 of 10 folds, standard error doubled)                    0.0010636
+ 2:            500                                                                       smallest relevant difference 0                    0.0000000
+ 3:            500                                                 smallest relevant difference 0.5% of the improvement                    0.0005318
+ 4:            500                                                   smallest relevant difference 2% of the improvement                    0.0021271
+ 5:            500                                                                                        8 of 10 folds                    0.0010636
+ 6:            500                                                                                       10 of 10 folds                    0.0010636
+ 7:            500                                                             standard error not doubled (se_factor 1)                    0.0010636
+ 8:            440 defaults (smallest relevant difference 1% of the improvement, 9 of 10 folds, standard error doubled)                    0.0010636
+ 9:            440                                                                       smallest relevant difference 0                    0.0000000
+10:            440                                                 smallest relevant difference 0.5% of the improvement                    0.0005318
+11:            440                                                   smallest relevant difference 2% of the improvement                    0.0021271
+12:            440                                                                                        8 of 10 folds                    0.0010636
+13:            440                                                                                       10 of 10 folds                    0.0010636
+14:            440                                                             standard error not doubled (se_factor 1)                    0.0010636
+    folds_required difference     lower   upper sd_fold_differences folds_A2_larger folds_failing   content minimum_importance    stability
+             <int>      <num>     <num>   <num>               <num>           <int>         <int>    <char>             <char>       <char>
+ 1:              9    0.01032 -0.007540 0.02818            0.008591               9             1      open          supported    supported
+ 2:              9    0.01032 -0.007540 0.02818            0.008591               9             1      open          supported    supported
+ 3:              9    0.01032 -0.007540 0.02818            0.008591               9             1      open          supported    supported
+ 4:              9    0.01032 -0.007540 0.02818            0.008591               9             1      open          supported    supported
+ 5:              8    0.01032 -0.007540 0.02818            0.008591               9             1      open          supported    supported
+ 6:             10    0.01032 -0.007540 0.02818            0.008591               9             1      open          supported contradicted
+ 7:              9    0.01032  0.001389 0.01925            0.008591               9             1 supported          supported    supported
+ 8:              9    0.01030 -0.007287 0.02789            0.008462               9             1      open          supported    supported
+ 9:              9    0.01030 -0.007287 0.02789            0.008462               9             1      open          supported    supported
+10:              9    0.01030 -0.007287 0.02789            0.008462               9             1      open          supported    supported
+11:              9    0.01030 -0.007287 0.02789            0.008462               9             1      open          supported    supported
+12:              8    0.01030 -0.007287 0.02789            0.008462               9             1      open          supported    supported
+13:             10    0.01030 -0.007287 0.02789            0.008462               9             1      open          supported contradicted
+14:              9    0.01030  0.001508 0.01910            0.008462               9             1 supported          supported    supported
+    assessment
+        <char>
+ 1: unresolved
+ 2: unresolved
+ 3: unresolved
+ 4: unresolved
+ 5: unresolved
+ 6:    not met
+ 7:        met
+ 8: unresolved
+ 9: unresolved
+10: unresolved
+11: unresolved
+12: unresolved
+13:    not met
+14:        met
 
 == Held-out sampling uncertainty of the fold differences (fold models held fixed) ==
 Stratified bootstrap of each fold's held-out respondents (B = 200), PFI difference A2 - D2 with 50 permutations per item
@@ -314,29 +392,110 @@ Fold 9: difference -0.002388 (500 permutations), bootstrap SE 0.007484 (0.007452
 95% percentile interval [-0.01662, 0.01116]; the reversal is 0.319 bootstrap SEs, below 1.96 and below 2.81.
 SD of the fold differences (500 permutations): 0.008591.
 
-== Comparison with the article ==
-quantity                                                                                     article                                                                  mlr3autoiml 0.3.0
-respondents (rows of the task)                                                               16,971                                                                   16,971
-items                                                                                        27                                                                       27
-held-out log loss, XGBoost                                                                   0.122                                                                    0.1222
-held-out log loss, model without predictors                                                  0.229                                                                    0.2285
-minimum importance and smallest relevant difference (1% of the improvement)                  0.001                                                                    0.001064
-statement (a): mean PFI of self-rated health (A2)                                            0.046                                                                    0.04635
-statement (a): mean PFI of depressed mood (D2)                                               0.036                                                                    0.03580
-statement (a): mean PFI of the largest other item                                            0.0055 (M8)                                                              0.005621 (M8)
-statement (a): weakest comparison A2 - 2 x other item (of 25), corrected 95% interval        [0.027, 0.043] (M8)                                                      [0.02803, 0.04218] (M8)
-statement (a): weakest comparison D2 - 2 x other item (of 25), corrected 95% interval        [0.021, 0.030] (M8)                                                      [0.02042, 0.02870] (M8)
-statement (a): smallest ratio to the largest other item of the fold, A2                      5.0                                                                      5.120
-statement (a): smallest ratio to the largest other item of the fold, D2                      4.0                                                                      4.097
-statement (a): folds that reproduce the claim (stability, G5)                                10 of 10 (supported)                                                     10 of 10 (supported)
-statement (a): assessment                                                                    met (exploratory)                                                        met (exploratory)
-stronger claim: mean difference A2 - D2, corrected 95% interval                              0.0097 [0.0005, 0.0188]                                                  0.01055 [0.001584, 0.01951]
-stronger claim: content (G2)                                                                 depends on the permutation draw (lower bound 0.0005 in the stored draw)  supported (lower bound 0.001584, above 0.001064)
-stronger claim: folds with A2 > D2 (stability, G5)                                           9 of 10 (supported)                                                      9 of 10 (supported)
-stronger claim: assessment                                                                   with 20 permutations, depends on the draw                                met (exploratory)
-stronger claim: assessment by the same rule from the stored permutations of the primary run  unresolved (exploratory)                                                 unresolved; difference 0.009657 [0.0004920, 0.01882]; 9 of 10 folds
-stronger claim: further sets of 20 permutations per fold with the claim met                  17 of 21 (lower bound 0.0004 to 0.0022)                                  16 of 20 (lower bound from 0.0004202 to 0.002188)
-stronger claim, 500 permutations per fold: mean difference A2 - D2, corrected 95% interval   0.0103 [0.0014, 0.0192]                                                  0.01032 [0.001389, 0.01925]
-stronger claim, 500 permutations per fold: folds with A2 > D2; failing folds                 9 of 10; fold 9 fails                                                    9 of 10; 1 failing
-stronger claim, 500 permutations per fold: assessment                                        met (exploratory)                                                        met (content supported, stability supported)
-stronger claim, every fitted model: uncertainty of the reversal in fold 9                    0.0024, 0.32 bootstrap standard errors (SE 0.0075)                       0.002388 (500 permutations) versus a held-out bootstrap SE of 0.007484: 0.319 SEs
+== Monte Carlo precision rule (default of csdg_check(), mc_precision = 0.1) ==
+Statement (a) and the stronger claim with the 20 permutations of csdg_importance(), then the next step: 500 permutations per fold
+of the items of the comparisons above the bound (csdg_fold_pfi(), seed 250260714, 5.3 minutes; for the stronger claim, the 500 permutations of A2
+and D2 above); mc_ratio: Monte Carlo SE of a comparison over its doubled SE:
+            claim                                                step comparisons comparisons_above_precision largest_mc_ratio   content
+           <char>                                              <char>       <int>                       <int>            <num>    <char>
+1:  statement (a)                   20 permutations per item and fold          50                           2         0.117143      open
+2:  statement (a) next step: 500 permutations per fold of D2, D8, E17           2                           0         0.021174 supported
+3: stronger claim                   20 permutations per item and fold           1                           0         0.043529      open
+4: stronger claim   next step: 500 permutations per fold of A2 and D2           1                           0         0.008919      open
+                 assessment
+                     <char>
+1: unresolved (exploratory)
+2:        met (exploratory)
+3: unresolved (exploratory)
+4: unresolved (exploratory)
+
+Statement (a), 20 permutations: the comparisons with the largest mc_ratio:
+   predictor versus estimate   lower   upper       se     mc_se mc_ratio    status       reason
+      <char> <char>    <num>   <num>   <num>    <num>     <num>    <num>    <char>       <char>
+1:        D2     D8  0.02800 0.02252 0.03348 0.001212 0.0002839  0.11714      open mc_precision
+2:        D2    E17  0.02739 0.02122 0.03357 0.001365 0.0002941  0.10778      open mc_precision
+3:        D2     M8  0.02456 0.01627 0.03285 0.001832 0.0002913  0.07951 supported
+4:        D2     G1  0.03303 0.02425 0.04180 0.001940 0.0002594  0.06685 supported
+5:        D2    D10  0.03533 0.02694 0.04373 0.001855 0.0002429  0.06547 supported
+
+Statement (a), next step: the comparisons above the bound with 500 permutations per fold of their items:
+     comparison estimate_20 lower_20 upper_20 mc_ratio_20 n_permutations estimate   lower   upper       se     mc_se mc_threshold mc_ratio    status
+         <char>       <num>    <num>    <num>       <num>          <int>    <num>   <num>   <num>    <num>     <num>        <num>    <num>    <char>
+1:  D2 - 2 x D8     0.02800  0.02252  0.03348      0.1171            500  0.02820 0.02208 0.03431 0.001351 5.627e-05    0.0001106  0.02082 supported
+2: D2 - 2 x E17     0.02739  0.02122  0.03357      0.1078            500  0.02714 0.02096 0.03331 0.001366 5.783e-05    0.0001136  0.02117 supported
+   pair_r2 se_factor
+     <num>     <num>
+1: 0.15707         2
+2: 0.01674         2
+
+== Summary of this run ==
+                                                                                                              quantity
+                                                                                                                <char>
+ 1:                                                                                     respondents (rows of the task)
+ 2:                                                                                                              items
+ 3:                                                                                         held-out log loss, XGBoost
+ 4:                                                                        held-out log loss, model without predictors
+ 5:                                        minimum importance and smallest relevant difference (1% of the improvement)
+ 6:                                                                  statement (a): mean PFI of self-rated health (A2)
+ 7:                                                                     statement (a): mean PFI of depressiveness (D2)
+ 8:                                                                  statement (a): mean PFI of the largest other item
+ 9:                 statement (a): weakest comparison A2 - 2 x other item (of 25), corrected 95% interval (SE doubled)
+10:                 statement (a): weakest comparison D2 - 2 x other item (of 25), corrected 95% interval (SE doubled)
+11:                                            statement (a): smallest ratio to the largest other item of the fold, A2
+12:                                            statement (a): smallest ratio to the largest other item of the fold, D2
+13:                                                      statement (a): folds that reproduce the claim (stability, G5)
+14:                                               statement (a), interval rule alone (mc_precision = NULL): assessment
+15:             statement (a), precision rule, 20 permutations: comparisons with Monte Carlo SE above 0.1 x doubled SE
+16:                         statement (a), default criteria (interval and precision rule), 20 permutations: assessment
+17:             statement (a), precision rule, next step (500 permutations per fold of their items): these comparisons
+18:                                                      statement (a), precision rule after the next step: assessment
+19:                                       stronger claim: mean difference A2 - D2, corrected 95% interval (SE doubled)
+20:                                                                                       stronger claim: content (G2)
+21:                                                                 stronger claim: folds with A2 > D2 (stability, G5)
+22:                                                                                         stronger claim: assessment
+23:                        stronger claim: assessment by the same rule from the stored permutations of the primary run
+24:                                        stronger claim: further sets of 20 permutations per fold with the claim met
+25:            stronger claim, 500 permutations per fold: mean difference A2 - D2, corrected 95% interval (SE doubled)
+26:                                       stronger claim, 500 permutations per fold: folds with A2 > D2; failing folds
+27:                                                              stronger claim, 500 permutations per fold: assessment
+28:                                              stronger claim, 500 permutations per fold, SE not doubled: assessment
+29:                        stronger claim, precision rule, 20 permutations: Monte Carlo SE over doubled SE; assessment
+30: stronger claim, precision rule, 500 permutations per fold of A2 and D2: Monte Carlo SE over doubled SE; assessment
+31:                                          stronger claim, every fitted model: uncertainty of the reversal in fold 9
+                                                                                                              quantity
+                                                                                                                <char>
+                                                                                                                               result
+                                                                                                                               <char>
+ 1:                                                                                                                            16,971
+ 2:                                                                                                                                27
+ 3:                                                                                                                            0.1222
+ 4:                                                                                                                            0.2285
+ 5:                                                                                                                          0.001064
+ 6:                                                                                                                           0.04635
+ 7:                                                                                                                           0.03580
+ 8:                                                                                                                     0.005621 (M8)
+ 9:                                                                                                           [0.02096, 0.04926] (M8)
+10:                                                                                                           [0.01627, 0.03285] (M8)
+11:                                                                                                                             5.120
+12:                                                                                                                             4.097
+13:                                                                                                              10 of 10 (supported)
+14:                                                                                                                 met (exploratory)
+15:                                                                                        2 of 50 (largest ratio 0.117, D2 - 2 x D8)
+16:                                                                                           unresolved (exploratory) (content open)
+17: D2 - 2 x D8 0.02820 [0.02208, 0.03431], ratio 0.0208, supported; D2 - 2 x E17 0.02714 [0.02096, 0.03331], ratio 0.0212, supported
+18:                                                                                             met (exploratory) (content supported)
+19:                                                                                                      0.01055 [-0.007379, 0.02847]
+20:                                                                                      open (lower bound -0.007379, below 0.001064)
+21:                                                                                                               9 of 10 (supported)
+22:                                                                                                          unresolved (exploratory)
+23:                                                               unresolved; difference 0.009657 [-0.008673, 0.02799]; 9 of 10 folds
+24:                                                                                 0 of 20 (lower bound from -0.009126 to -0.006025)
+25:                                                                                                      0.01032 [-0.007540, 0.02818]
+26:                                                                                                                9 of 10; 1 failing
+27:                                                                                    unresolved (content open, stability supported)
+28:                                                                                     met (content supported, lower bound 0.001389)
+29:                                                                                   0.0435; unresolved (exploratory) (content open)
+30:                                                                                  0.00892; unresolved (exploratory) (content open)
+31:                                                 0.002388 (500 permutations) versus a held-out bootstrap SE of 0.007484: 0.319 SEs
+                                                                                                                               result
+                                                                                                                               <char>

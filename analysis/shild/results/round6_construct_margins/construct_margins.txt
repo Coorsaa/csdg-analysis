@@ -1,0 +1,128 @@
+Construct claim, measurement and data (G0b): follow-up checks (analysis/shild/construct_margins.R)
+
+Reproduction of the subsamples of construct_claim.R: max abs difference 5.6e-16 over 100 configural fits.
+
+Outcome classes, balanced subsamples (medians):
+        model grouping              sample       step n_subsamples n_per_subsample median_cfi median_srmr median_rmsea median_rmsea_lower median_rmsea_upper
+       <char>   <char>              <char>     <char>        <int>           <int>      <num>       <num>        <num>              <num>              <num>
+1: one_factor  outcome balanced subsamples configural          100            2044     0.9757     0.03629      0.09761            0.08543            0.11029
+2: one_factor  outcome balanced subsamples thresholds          100            2044     0.9571          NA      0.10131                 NA                 NA
+3: one_factor  outcome balanced subsamples     metric          100            2044     0.9680          NA      0.08094                 NA                 NA
+4: one_factor  outcome balanced subsamples     scalar          100            2044     0.9407          NA      0.10253                 NA                 NA
+5:     keying  outcome balanced subsamples configural          100            2044     0.9917     0.02211      0.06114            0.04785            0.07516
+6:     keying  outcome balanced subsamples thresholds          100            2044     0.9722          NA      0.08422                 NA                 NA
+7:     keying  outcome balanced subsamples     metric          100            2044     0.9790          NA      0.06635                 NA                 NA
+8:     keying  outcome balanced subsamples     scalar          100            2044     0.9509          NA      0.09579                 NA                 NA
+   min_rmsea max_rmsea share_structure_supported share_structure_contradicted delta_cfi delta_rmsea share_steps_meeting_criteria share_steps_violating_both
+       <num>     <num>                     <num>                        <num>     <num>       <num>                        <num>                      <num>
+1:   0.08460   0.11826                      0.00                         0.82        NA          NA                           NA                         NA
+2:        NA        NA                        NA                           NA -0.017898    0.001836                         0.03                       0.03
+3:        NA        NA                        NA                           NA  0.010798   -0.019854                         1.00                       0.00
+4:        NA        NA                        NA                           NA -0.026910    0.021926                         0.00                       0.95
+5:   0.04666   0.07997                      0.83                         0.00        NA          NA                           NA                         NA
+6:        NA        NA                        NA                           NA -0.019136    0.023340                         0.02                       0.88
+7:        NA        NA                        NA                           NA  0.007274   -0.017536                         1.00                       0.00
+8:        NA        NA                        NA                           NA -0.028452    0.029423                         0.00                       1.00
+    step_status
+         <char>
+1:         <NA>
+2:         open
+3:    supported
+4: contradicted
+5:         <NA>
+6: contradicted
+7:    supported
+8: contradicted
+
+Outcome classes, full analytic sample:
+        model       step     n    cfi    srmr   rmsea rmsea_lower rmsea_upper delta_cfi delta_rmsea step_status structure_status
+       <char>     <char> <int>  <num>   <num>   <num>       <num>       <num>     <num>       <num>      <char>           <char>
+1: one_factor configural 16935 0.9856 0.02591 0.06927     0.06507     0.07355        NA          NA        <NA>        supported
+2: one_factor thresholds 16935 0.9792 0.02591 0.06453     0.06127     0.06784 -0.006412   -0.004740   supported             <NA>
+3: one_factor     metric 16935 0.9840 0.02604 0.05240     0.04938     0.05548  0.004793   -0.012127   supported             <NA>
+4: one_factor     scalar 16935 0.9759 0.02645 0.06012     0.05730     0.06299 -0.008067    0.007723   supported             <NA>
+5:     keying configural 16935 0.9948 0.01468 0.04411     0.03966     0.04873        NA          NA        <NA>        supported
+6:     keying thresholds 16935 0.9879 0.01468 0.05090     0.04753     0.05436 -0.006890    0.006790   supported             <NA>
+7:     keying     metric 16935 0.9910 0.01490 0.04047     0.03734     0.04367  0.003080   -0.010436   supported             <NA>
+8:     keying     scalar 16935 0.9821 0.01568 0.05321     0.05031     0.05617 -0.008909    0.012743   supported             <NA>
+
+Intercept shifts beyond the factor (SD of the latent response among the satisfied), margin 0.20:
+         model   item shift_sd  se_sd   lower   upper shift_factor_sd factor_mean_dissatisfied
+        <char> <char>    <num>  <num>   <num>   <num>           <num>                    <num>
+ 1: one_factor     D2   0.6003 0.0359  0.5299  0.6707           0.922                     1.36
+ 2: one_factor     D4  -0.0860 0.0360 -0.1566 -0.0154           1.007                     1.53
+ 3: one_factor     D6  -0.1146 0.0353 -0.1837 -0.0454           1.033                     1.54
+ 4: one_factor     D8   0.0595 0.0355 -0.0100  0.1291           1.077                     1.49
+ 5: one_factor    D10   0.0276 0.0308 -0.0327  0.0880           0.550                     1.50
+ 6: one_factor    D16  -0.4162 0.0347 -0.4842 -0.3482           1.139                     1.63
+ 7:     keying     D2   0.5888 0.0359  0.5184  0.6592           0.933                     1.37
+ 8:     keying     D4  -0.0620 0.0363 -0.1332  0.0091           0.983                     1.53
+ 9:     keying     D6  -0.1346 0.0353 -0.2038 -0.0654           1.052                     1.55
+10:     keying     D8   0.0380 0.0355 -0.0317  0.1077           1.097                     1.50
+11:     keying    D10   0.0793 0.0309  0.0188  0.1398           0.498                     1.50
+12:     keying    D16  -0.4382 0.0347 -0.5063 -0.3701           1.161                     1.65
+Index: <beyond_margin__model>
+        model round anchors_freed_before   item shift_sd  se_sd   lower   upper shift_factor_sd factor_mean_dissatisfied beyond_margin
+       <char> <int>               <char> <char>    <num>  <num>   <num>   <num>           <num>                    <num>        <lgcl>
+1: one_factor     1                          D2    0.600 0.0359  0.5299  0.6707           0.922                     1.36          TRUE
+2: one_factor     2                   D2    D16   -0.300 0.0337 -0.3662 -0.2339           1.023                     1.46          TRUE
+3: one_factor     3               D2 D16     D8    0.102 0.0385  0.0265  0.1776           1.027                     1.42         FALSE
+4:     keying     1                          D2    0.589 0.0359  0.5184  0.6592           0.933                     1.37          TRUE
+5:     keying     2                   D2    D16   -0.319 0.0338 -0.3851 -0.2527           1.042                     1.48          TRUE
+6:     keying     3               D2 D16     D6   -0.124 0.0377 -0.1979 -0.0502           1.038                     1.53         FALSE
+         model freed_items   item shift_sd  se_sd    lower   upper shift_factor_sd factor_mean_dissatisfied            status
+        <char>      <char> <char>    <num>  <num>    <num>   <num>           <num>                    <num>            <char>
+ 1: one_factor      D2 D16     D2   0.5301 0.0365  0.45845  0.6017           0.992                     1.46 beyond the margin
+ 2: one_factor      D2 D16     D4  -0.0593 0.0373 -0.13237  0.0138           0.981                     1.49 within the margin
+ 3: one_factor      D2 D16     D6  -0.0938 0.0374 -0.16710 -0.0205           1.009                     1.50 within the margin
+ 4: one_factor      D2 D16     D8   0.1020 0.0385  0.02651  0.1776           1.027                     1.42 within the margin
+ 5: one_factor      D2 D16    D10   0.0474 0.0302 -0.01176  0.1067           0.531                     1.44 within the margin
+ 6: one_factor      D2 D16    D16  -0.3000 0.0337 -0.36617 -0.2339           1.023                     1.46 beyond the margin
+ 7:     keying      D2 D16     D2   0.5105 0.0366  0.43877  0.5822           1.011                     1.48 beyond the margin
+ 8:     keying      D2 D16     D4  -0.0401 0.0377 -0.11397  0.0338           0.962                     1.50 within the margin
+ 9:     keying      D2 D16     D6  -0.1240 0.0377 -0.19786 -0.0502           1.038                     1.53 within the margin
+10:     keying      D2 D16     D8   0.0715 0.0389 -0.00477  0.1478           1.055                     1.45 within the margin
+11:     keying      D2 D16    D10   0.0955 0.0304  0.03583  0.1551           0.482                     1.45 within the margin
+12:     keying      D2 D16    D16  -0.3189 0.0338 -0.38511 -0.2527           1.042                     1.48 beyond the margin
+        model margin_sd items_beyond_margin items_open    c3_status
+       <char>     <num>              <char>     <char>       <char>
+1: one_factor       0.2              D2 D16            contradicted
+2:     keying       0.2              D2 D16            contradicted
+
+Modes of data collection:
+         model               sample       step     n    cfi    srmr   rmsea rmsea_upper delta_cfi delta_rmsea step_status structure_status
+        <char>               <char>     <char> <int>  <num>   <num>   <num>       <num>     <num>       <num>      <char>           <char>
+ 1: one_factor full analytic sample configural 16935 0.9885 0.02560 0.06937     0.07366        NA          NA        <NA>        supported
+ 2: one_factor full analytic sample thresholds 16935 0.9871 0.02560 0.05680     0.06012 -0.001352  -0.0125759   supported             <NA>
+ 3: one_factor full analytic sample     metric 16935 0.9901 0.02631 0.04619     0.04929  0.002944  -0.0106057   supported             <NA>
+ 4: one_factor full analytic sample     scalar 16935 0.9879 0.02626 0.04764     0.05053 -0.002146   0.0014491   supported             <NA>
+ 5:     keying full analytic sample configural 16935 0.9962 0.01446 0.04248     0.04710        NA          NA        <NA>        supported
+ 6:     keying full analytic sample thresholds 16935 0.9945 0.01446 0.03837     0.04186 -0.001645  -0.0041121   supported             <NA>
+ 7:     keying full analytic sample     metric 16935 0.9955 0.01539 0.03194     0.03519  0.001007  -0.0064310   supported             <NA>
+ 8:     keying full analytic sample     scalar 16935 0.9929 0.01538 0.03757     0.04057 -0.002661   0.0056295   supported             <NA>
+ 9:     keying  balanced subsamples configural    NA     NA      NA      NA          NA        NA          NA        <NA>             <NA>
+10:     keying  balanced subsamples thresholds    NA     NA      NA      NA          NA -0.003689  -0.0001527   supported             <NA>
+11:     keying  balanced subsamples     metric    NA     NA      NA      NA          NA  0.001146  -0.0061963   supported             <NA>
+12:     keying  balanced subsamples     scalar    NA     NA      NA      NA          NA -0.005972   0.0091271   supported             <NA>
+    share_structure_supported
+                        <num>
+ 1:                        NA
+ 2:                        NA
+ 3:                        NA
+ 4:                        NA
+ 5:                        NA
+ 6:                        NA
+ 7:                        NA
+ 8:                        NA
+ 9:                         1
+10:                        NA
+11:                        NA
+12:                        NA
+        group grouping     n
+       <char>   <char> <int>
+1:    content  outcome 15913
+2: discontent  outcome  1022
+3:     code 2     mode 13624
+4:     code 1     mode  3311
+
+Runtime 7.7 minutes.

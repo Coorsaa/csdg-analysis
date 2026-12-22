@@ -1,0 +1,9 @@
+model,grouping,sample,step,n_subsamples,n_per_subsample,median_cfi,median_srmr,median_rmsea,median_rmsea_lower,median_rmsea_upper,min_rmsea,max_rmsea,share_structure_supported,share_structure_contradicted,delta_cfi,delta_rmsea,share_steps_meeting_criteria,share_steps_violating_both,step_status
+one_factor,outcome,balanced subsamples,configural,100,2044,0.975653845713635,0.0362920326587496,0.0976117379768161,0.0854347068530617,0.110286573466024,0.0846049976532926,0.118263057418204,0,0.82,,,,,
+one_factor,outcome,balanced subsamples,thresholds,100,2044,0.957141845588037,,0.101307572527375,,,,,,,-0.0178984286297191,0.00183622942909894,0.03,0.03,open
+one_factor,outcome,balanced subsamples,metric,100,2044,0.968021756943461,,0.0809448588955422,,,,,,,0.0107981631708993,-0.0198540237991302,1,0,supported
+one_factor,outcome,balanced subsamples,scalar,100,2044,0.940736171110211,,0.10253326604198,,,,,,,-0.0269100969887667,0.021926077190881,0,0.95,contradicted
+keying,outcome,balanced subsamples,configural,100,2044,0.991719192701009,0.0221130417778284,0.0611429856736277,0.0478514341749817,0.0751557344553826,0.0466609734326037,0.0799696082697961,0.83,0,,,,,
+keying,outcome,balanced subsamples,thresholds,100,2044,0.972230820118738,,0.0842207974856108,,,,,,,-0.0191359681982203,0.0233399694256943,0.02,0.88,contradicted
+keying,outcome,balanced subsamples,metric,100,2044,0.979042937858397,,0.0663454925718343,,,,,,,0.00727395391156605,-0.0175358978178338,1,0,supported
+keying,outcome,balanced subsamples,scalar,100,2044,0.950931504815283,,0.0957891562766055,,,,,,,-0.0284518640184596,0.029423181311699,0,1,contradicted

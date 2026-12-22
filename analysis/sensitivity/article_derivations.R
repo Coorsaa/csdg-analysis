@@ -257,7 +257,8 @@ say("  fold-to-fold SD %.4f = %.1f times the SE in %s (%.1f times the mean SE ov
 # folds (20 permutations per fold). PISA exploratory: RMSE pooled within each plausible value and averaged over the 10
 # values, and the XGBoost PFI averaged over plausible values (single predictors, as for the top K above).
 
-shild_tables = file.path(root, "baseline_evidence", "STUDY_RESULTS", "SHILD", "tables")
+shild_tables = file.path(root, "paper_artifacts/current/shild/upload/tables")
+if (!dir.exists(shild_tables)) shild_tables = file.path(root, "baseline_evidence/STUDY_RESULTS/SHILD/tables")
 benchmark = fread(file.path(shild_tables, "shild_g1_benchmark_summary.csv"))[measure_id == "classif.logloss"]
 admission = fread(file.path(shild_tables, "shild_near_equivalence_tolerance_sensitivity.csv"))
 stopifnot(all(abs(admission$mean_score - benchmark$mean[match(admission$learner_name, benchmark$learner_id)]) < 1e-12))

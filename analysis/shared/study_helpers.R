@@ -10,8 +10,8 @@
   missing = packages[!vapply(packages, requireNamespace, logical(1L), quietly = TRUE)]
   if (length(missing)) {
     stop(
-      "Install the required analysis packages: ",
-      paste(missing, collapse = ", "),
+      "Missing analysis packages include ", paste(missing, collapse = ", "),
+      ". Run Rscript setup.R from the compendium root.",
       call. = FALSE
     )
   }
@@ -139,7 +139,7 @@
     claim_version = paste0("C", 0:3),
     parent_claim_id = c(NA_character_, "SHILD-C0", "SHILD-C0", "SHILD-C0"),
     revision_relation = c(
-      "original", "alternative_or_incomparable", "narrower", "alternative_or_incomparable"
+      "original", "incomparable", "narrower", "incomparable"
     ),
     statement = c(
       paste(
@@ -161,31 +161,31 @@
         "predictors."
       )
     ),
-    target = c(
+    quantity = c(
       "Reliable person-specific local explanations and related follow-up interpretation",
       "Observed fidelity, error, locality-sensitivity, and encoded-term-stability distributions",
       "Accuracy and stability sufficient for a specified individual-level use",
       "Feature-wise held-out log-loss increase under marginal permutation"
     ),
-    model_scope = c(
+    model_description = c(
       "Selected SHILD workflow",
       "Frozen held-out-fold XGBoost models and cross-fitted additive ridge surrogates",
       "Evaluated cross-fitted additive ridge-surrogate procedure",
       "Selected XGBoost model"
     ),
-    semantics = c(
+    meaning_description = c(
       "Person-specific explanation reliability and use adequacy",
       "Descriptive evaluated-procedure result",
       "Use-adequacy judgment",
       "Global associational selected-model permutation importance"
     ),
-    analytic_distribution = c(
+    data = c(
       "Supplied unweighted Danish two-extremes analytic sample, ages 16-64",
       "Coverage-oriented 300-case sample from the same analytic distribution",
       "Same analytic distribution and evaluated local neighborhoods",
       "Supplied unweighted Danish two-extremes analytic sample, ages 16-64"
     ),
-    scientific_use = c(
+    use = c(
       paste(
         "Non-diagnostic person-level follow-up interpretation; no diagnosis, causal effect, or autonomous action"
       ),
@@ -193,7 +193,7 @@
       "Specified individual-level use requiring a defensible use-linked error criterion",
       "Global selected-model description only; no causal or person-specific interpretation"
     ),
-    explanation_design = c(
+    procedure = c(
       "Broad person-specific explanation class and follow-up interpretation",
       paste(
         "Additive ridge surrogate; declared synthetic and empirical neighborhoods, weights, response/link scales,",
@@ -202,13 +202,13 @@
       "The evaluated additive ridge-surrogate design with an explicit use-linked adequacy criterion",
       "Held-out fold-specific marginal permutation importance with log loss and ten repetitions"
     ),
-    target_relation = c("same", "alternative_or_incomparable", "narrower", "alternative_or_incomparable"),
-    model_scope_relation = c("same", "narrower", "narrower", "narrower"),
-    semantics_relation = c("same", "alternative_or_incomparable", "narrower", "alternative_or_incomparable"),
-    analytic_distribution_relation = c("same", "narrower", "narrower", "same"),
-    scientific_use_relation = c("same", "narrower", "narrower", "alternative_or_incomparable"),
-    explanation_design_relation = c(
-      "same", "alternative_or_incomparable", "narrower", "alternative_or_incomparable"
+    quantity_relation = c("same", "incomparable", "narrower", "incomparable"),
+    model_relation = c("same", "narrower", "narrower", "narrower"),
+    meaning_relation = c("same", "incomparable", "narrower", "incomparable"),
+    data_relation = c("same", "narrower", "narrower", "same"),
+    use_relation = c("same", "narrower", "narrower", "incomparable"),
+    procedure_relation = c(
+      "same", "incomparable", "narrower", "incomparable"
     ),
     decision = c("not_met", "met", "unresolved", "met"),
     decision_scope = c(
@@ -219,10 +219,10 @@
     ),
     relation_rationale = c(
       "Original claim.",
-      "The target and semantics change from use adequacy to a descriptive evaluated-procedure result.",
+      "The quantity and meaning change from use adequacy to a descriptive evaluated-procedure result.",
       "This restricts the broad claim to the evaluated procedure and a specified use.",
       paste(
-        "The target, semantics, scientific use, and explanation design change from person-specific local",
+        "The quantity, meaning, scientific use, and explanation design change from person-specific local",
         "interpretation to global selected-model marginal PFI."
       )
     ),
@@ -281,20 +281,20 @@
         "values were aggregated on the RMSE-increase scale for the selected-model summary."
       )
     ),
-    target = c(
+    quantity = c(
       "Observed held-out RMSE contrast and selected-model PFI recurrence plus calibration adequacy",
       "Observed per-value held-out RMSE contrast and selected-model top-five PFI-set recurrence"
     ),
-    model_scope = rep("Selected XGBoost regression pipeline", 2L),
-    semantics = c(
+    model_description = rep("Selected XGBoost regression pipeline", 2L),
+    meaning_description = c(
       "Descriptive held-out prediction and selected-model PFI plus calibration-adequacy judgment",
       "Descriptive held-out prediction and global associational selected-model permutation importance"
     ),
-    analytic_distribution = rep(
+    data = rep(
       "Seeded, unweighted equal-country PISA 2018 analytic sample from 32 observed countries",
       2L
     ),
-    scientific_use = c(
+    use = c(
       paste(
         "Calibration adequacy and global fitted-model description within the constructed distribution; no causal,",
         "individual, design-weighted population, future-cycle, or new-country interpretation"
@@ -304,7 +304,7 @@
         "future-cycle, or new-country interpretation"
       )
     ),
-    explanation_design = c(
+    procedure = c(
       paste(
         "Within-country, school-aware held-out marginal PFI computed separately by plausible value and aggregated",
         "on the RMSE-increase scale; the overlapping socioeconomic block is reported separately"
@@ -314,12 +314,12 @@
         "on the RMSE-increase scale; the overlapping socioeconomic block is reported separately"
       )
     ),
-    target_relation = c("same", "narrower"),
-    model_scope_relation = c("same", "same"),
-    semantics_relation = c("same", "narrower"),
-    analytic_distribution_relation = c("same", "same"),
-    scientific_use_relation = c("same", "narrower"),
-    explanation_design_relation = c("same", "same"),
+    quantity_relation = c("same", "narrower"),
+    model_relation = c("same", "same"),
+    meaning_relation = c("same", "narrower"),
+    data_relation = c("same", "same"),
+    use_relation = c("same", "narrower"),
+    procedure_relation = c("same", "same"),
     decision = c("unresolved", "met"),
     decision_scope = c(
       "No claim-specific calibration-adequacy criterion available",
@@ -1161,7 +1161,7 @@
     component_dpi = ceiling(max(300, 1500 / component_width, 1500 / component_height))
     ggsave(
       pdf_path, plot = component$plot, width = component_width, height = component_height,
-      units = "in", device = grDevices::cairo_pdf, bg = "white"
+      units = "in", device = .analysis_pdf, bg = "white"
     )
     ggsave(
       png_path, plot = component$plot, width = component_width, height = component_height,
@@ -1296,6 +1296,15 @@
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
   fwrite(metadata, path)
   normalizePath(path, winslash = "/", mustWork = TRUE)
+}
+
+# Use the native PDF device on macOS when the CRAN build of Cairo cannot load XQuartz.
+.analysis_pdf = function(filename, width, height, bg = "white", ...) {
+  if (isTRUE(capabilities("aqua")) && !file.exists("/opt/X11/lib/libX11.6.dylib")) {
+    grDevices::quartz(type = "pdf", file = filename, width = width, height = height, bg = bg, ...)
+  } else {
+    grDevices::cairo_pdf(filename = filename, width = width, height = height, bg = bg, ...)
+  }
 }
 
 .analysis_palette = function() {
@@ -1822,17 +1831,22 @@
   result
 }
 
-.stratified_resampling = function(task, strata, folds, seed) {
-  if (length(strata) != task$nrow || anyNA(strata)) {
+.stratified_assignment = function(n, strata, folds, seed) {
+  if (length(strata) != n || anyNA(strata)) {
     stop("Strata must be complete and row-aligned.", call. = FALSE)
   }
-  assignment = integer(task$nrow)
+  assignment = integer(n)
   set.seed(seed)
   for (level in levels(factor(strata))) {
     rows = which(as.character(strata) == level)
     rows = sample(rows, length(rows), replace = FALSE)
     assignment[rows] = rep(seq_len(folds), length.out = length(rows))
   }
+  assignment
+}
+
+.stratified_resampling = function(task, strata, folds, seed) {
+  assignment = .stratified_assignment(task$nrow, strata, folds, seed)
   list(
     resampling = .resampling_from_fold(task, assignment),
     assignment = data.table(
@@ -2157,7 +2171,7 @@
 .package_source_manifest = function(project_root) {
   project_root = normalizePath(project_root, winslash = "/", mustWork = TRUE)
   roots = c("R", "inst", "tests/testthat", "analysis")
-  files = c("DESCRIPTION", "NAMESPACE", "_pkgdown.yml")
+  files = c("DESCRIPTION", "setup.R", "NAMESPACE", "_pkgdown.yml")
   for (root in roots) {
     directory = file.path(project_root, root)
     if (dir.exists(directory)) {
@@ -2172,8 +2186,27 @@
     }
   }
   files = unique(files)
-  files = files[!basename(files) %in% c(".DS_Store", "Rplots.pdf")]
+  # The analysis sources include the protocol, data dictionaries and original PISA plan. Outputs from
+  # earlier runs, including machine-specific session reports, must never become inputs to this snapshot.
+  files = files[!basename(files) %in% c(".DS_Store", "Rplots.pdf") &
+    !grepl("(^|/)results(/|$)", files) & !grepl("(^|/)\\.", files)]
+  allowed = tolower(tools::file_ext(files)) %in% c("r", "md", "yml", "yaml", "example", "py") |
+    grepl("^analysis/(sensitivity/inputs|shild/(inputs|recode_tables)|targeted/resources)/[^/]+\\.csv$", files) |
+    files %in% c("analysis/pisa/pisa2018_reading_compactv2_manifest.csv", "analysis/pisa/prespecification_push_log.json")
+  files = files[!startsWith(files, "analysis/") | allowed]
   absolute = file.path(project_root, files)
+  # This project installs mlr3autoiml as a package. Fingerprint its loaded code separately from the
+  # analysis sources. The manifest contains portable names and checksums only, never a binary copy.
+  if (file.exists(file.path(project_root, "analysis/shared/study_helpers.R"))) {
+    if (!requireNamespace("mlr3autoiml", quietly = TRUE) || packageVersion("mlr3autoiml") != "0.4.0") {
+      stop("These analyses require mlr3autoiml 0.4.0. Run Rscript setup.R from the compendium root.")
+    }
+    installed = find.package("mlr3autoiml")
+    code = c("DESCRIPTION", "NAMESPACE", "R/mlr3autoiml.rdb", "R/mlr3autoiml.rdx")
+    .require_files(file.path(installed, code))
+    files = c(files, file.path("installed/mlr3autoiml", code))
+    absolute = c(absolute, file.path(installed, code))
+  }
   keep = file.exists(absolute) & !file.info(absolute)$isdir
   files = files[keep]
   absolute = absolute[keep]
@@ -2250,7 +2283,7 @@
     sha256 = vapply(input_files, digest::digest, character(1L), file = TRUE, algo = "sha256")
   )
   runtime_packages = c(
-    "data.table", "digest", "mlr3", "mlr3learners", "mlr3measures", "mlr3misc", "mlr3pipelines",
+    "data.table", "digest", "mlr3autoiml", "mlr3", "mlr3learners", "mlr3measures", "mlr3misc", "mlr3pipelines",
     "ranger", "rpart", "xgboost"
   )
   runtime_versions = vapply(runtime_packages, function(package) {

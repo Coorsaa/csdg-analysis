@@ -1,7 +1,7 @@
 Type: Project
 Package: csdganalysis
 Title: Analyses for "Which Conclusions Does an Explanation Support?" (CSDG)
-Version: 1.0.5
+Version: 1.1.0
 Authors@R: c(
     person("Stefan", "Coors", role = c("aut", "cre")),
     person("Clara S.", "Vetter", role = "aut"),
@@ -16,7 +16,10 @@ Description: Research compendium with the SHILD and PISA analyses, public
     released under CC BY 4.0 (file LICENSE-CC-BY-4.0.txt).
 License: LGPL-3 + file LICENSE
 Depends: R (>= 4.5.0)
-Imports: mlr3autoiml, mlr3, mlr3learners, mlr3misc, mlr3pipelines, mlr3tuning,
-    data.table, ggplot2 (>= 4.0.0), digest, jsonlite, glmnet, ranger, xgboost
-Remotes: coorsaa/mlr3autoiml
+Imports: mlr3autoiml (== 0.4.0), mlr3, mlr3learners, mlr3fselect, mlr3measures, mlr3misc,
+    mlr3pipelines, mlr3tuning, data.table, ggplot2 (>= 4.0.0), patchwork,
+    ragg, digest, jsonlite, glmnet, ranger, xgboost, lavaan, semTools, yaml,
+    checkmate, lgr, paradox, pbivnorm, png, R6, rpart, scales, zip
+Suggests: xplainfi (== 1.2.0), haven, dplyr, readr, stringr, tibble, vctrs,
+    pdftools, testthat, withr
 Encoding: UTF-8

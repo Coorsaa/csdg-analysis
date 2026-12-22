@@ -19,7 +19,7 @@
       width = 4.7,
       height = 8.7,
       units = "in",
-      device = grDevices::cairo_pdf,
+      device = .analysis_pdf,
       bg = "white"
     )
     ggplot2::ggsave(

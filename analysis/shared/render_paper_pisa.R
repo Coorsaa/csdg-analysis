@@ -71,6 +71,7 @@
 }
 
 .render_pisa_save_component = function(plot, metadata_row, figures_dir) {
+  source(file.path(.render_pisa_project_root(), "analysis/shared/study_helpers.R"), local = TRUE)
   figure_id = metadata_row$figure_id[[1L]]
   width = as.numeric(metadata_row$width_in[[1L]])
   height = as.numeric(metadata_row$height_in[[1L]])
@@ -87,7 +88,7 @@
     width = width,
     height = height,
     units = "in",
-    device = grDevices::cairo_pdf,
+    device = .analysis_pdf,
     bg = "white"
   )
   ggplot2::ggsave(
@@ -218,9 +219,6 @@ render_paper_pisa = function(parent_dir, output_dir) {
   }
 
   project_root = .render_pisa_project_root()
-  if (!requireNamespace("devtools", quietly = TRUE)) {
-    stop("Package `devtools` is required to render the PISA paper figures.", call. = FALSE)
-  }
   source(file.path(project_root, "analysis", "shared", "study_helpers.R"), local = TRUE)
   source(file.path(project_root, "analysis", "pisa", "prepare_data.R"), local = TRUE)
   library(mlr3autoiml)

@@ -1,0 +1,69 @@
+scenario,n,design,variance,role,claim,truth,position,false_claims,point_explore,point_both,interval_doubled_explore,interval_doubled_both,select_then_test_both,csdg_explore,csdg_both,csdg_undoubled_explore,csdg_undoubled_both
+B0.8,1000,K10,nadeau_bengio,main,O,false,.50 to .75,15,15,0,0,0,0,0,0,0,0
+B0.8,1000,K10,nadeau_bengio,main,O,false,.75 to .90,116,116,38,0,0,0,0,0,9,1
+B0.9,1000,K10,nadeau_bengio,main,O,false,< .50,6,6,0,0,0,0,0,0,0,0
+B0.9,1000,K10,nadeau_bengio,main,O,false,.50 to .75,3,3,0,0,0,0,0,0,0,0
+B0.9,1000,K10,nadeau_bengio,main,O,false,.90 to .97,163,163,63,1,0,0,1,0,10,0
+B0.9,5000,K10,nadeau_bengio,main,O,false,.75 to .90,33,33,5,1,0,0,1,0,6,0
+B1.0,1000,K10,nadeau_bengio,main,O,false,< .50,4,4,0,0,0,0,0,0,0,0
+B1.0,1000,K10,nadeau_bengio,main,O,false,.97 to 1.03 (boundary),458,458,244,1,0,8,1,0,48,2
+B1.0,1000,K5,nadeau_bengio,main,O,false,< .50,5,5,0,0,0,0,0,0,0,0
+B1.0,1000,K5,nadeau_bengio,main,O,false,.97 to 1.03 (boundary),457,457,237,9,0,6,9,0,77,9
+B1.0,1000,R10xK10,bouckaert_frank,sensitivity,O,false,< .50,3,3,0,0,0,0,0,0,0,0
+B1.0,1000,R10xK10,bouckaert_frank,sensitivity,O,false,.97 to 1.03 (boundary),178,178,86,4,0,0,4,0,10,0
+B1.0,1000,R10xK10_rcv_k,rcv_k,main,O,false,< .50,3,3,0,0,0,0,0,0,0,0
+B1.0,1000,R10xK10_rcv_k,rcv_k,main,O,false,.97 to 1.03 (boundary),178,178,86,0,0,0,0,0,10,0
+B1.0,5000,K10,nadeau_bengio,main,O,false,.97 to 1.03 (boundary),249,249,124,2,0,0,2,0,30,2
+S1,300,K10,nadeau_bengio,main,O,false,< .50,16,16,1,0,0,0,0,0,0,0
+S1,300,K10,nadeau_bengio,main,O,false,.75 to .90,143,143,60,0,0,1,0,0,10,1
+S1,1000,K10,nadeau_bengio,main,O,false,.75 to .90,121,121,36,1,0,0,1,0,11,0
+S1,1000,K5,nadeau_bengio,main,O,false,.75 to .90,111,111,35,2,0,0,2,0,14,1
+S1,1000,R10xK10,bouckaert_frank,sensitivity,O,false,.75 to .90,45,45,17,1,0,1,1,0,2,0
+S1,1000,R10xK10_rcv_k,rcv_k,main,O,false,.75 to .90,45,45,17,0,0,0,0,0,2,0
+S1,5000,K10,nadeau_bengio,main,O,false,.75 to .90,33,33,4,0,0,0,0,0,1,0
+S1+S2,0,K10,nadeau_bengio,main,O,false,< .50,188,188,28,0,0,0,0,0,4,0
+S1+S2,0,K10,nadeau_bengio,main,O,false,.50 to .75,8,8,3,0,0,0,0,0,0,0
+S1+S2,0,K10,nadeau_bengio,main,O,false,.75 to .90,297,297,100,1,0,1,1,0,22,1
+S1+S2,0,K10,nadeau_bengio,main,O,false,.97 to 1.03 (boundary),17,17,9,0,0,0,0,0,0,0
+S2,300,K10,nadeau_bengio,main,O,false,< .50,122,122,24,0,0,0,0,0,2,0
+S2,300,K10,nadeau_bengio,main,O,false,.50 to .75,7,7,2,0,0,0,0,0,0,0
+S2,300,K10,nadeau_bengio,main,O,false,.97 to 1.03 (boundary),17,17,9,0,0,0,0,0,0,0
+S2,1000,K10,nadeau_bengio,main,O,false,< .50,50,50,3,0,0,0,0,0,2,0
+S2,1000,K10,nadeau_bengio,main,O,false,.50 to .75,1,1,1,0,0,0,0,0,0,0
+S3,300,K10,nadeau_bengio,main,O,false,< .50,1,1,0,0,0,0,0,0,0,0
+S3,300,K10,nadeau_bengio,main,O,false,.75 to .90,151,151,45,0,0,0,0,0,12,0
+S3,500,K10,nadeau_bengio,main,O,false,.75 to .90,140,140,45,1,0,0,1,0,6,0
+S3,500,K5,nadeau_bengio,main,O,false,.75 to .90,138,138,40,1,0,0,1,0,14,0
+S3,500,R10xK10,bouckaert_frank,sensitivity,O,false,.75 to .90,22,22,6,0,0,0,0,0,1,0
+S3,500,R10xK10_rcv_k,rcv_k,main,O,false,.75 to .90,22,22,6,0,0,0,0,0,1,0
+B0.8,1000,K10,nadeau_bengio,main,R,false,< .50,96,4,0,0,0,0,0,0,0,0
+B0.8,1000,K10,nadeau_bengio,main,R,false,.75 to .90,404,133,38,0,0,0,0,0,2,0
+B0.9,1000,K10,nadeau_bengio,main,R,false,< .50,71,5,0,0,0,0,0,0,0,0
+B0.9,1000,K10,nadeau_bengio,main,R,false,.90 to .97,429,168,58,0,0,0,0,0,2,0
+B0.9,5000,K10,nadeau_bengio,main,R,false,.90 to .97,100,36,5,0,0,0,0,0,2,0
+B1.0,1000,K10,nadeau_bengio,main,R,boundary,.97 to 1.03 (boundary),458,194,81,0,0,0,0,0,4,0
+B1.0,1000,K10,nadeau_bengio,main,R,false,< .50,42,0,0,0,0,0,0,0,0,0
+B1.0,1000,K5,nadeau_bengio,main,R,boundary,.97 to 1.03 (boundary),457,200,86,1,0,0,1,0,9,0
+B1.0,1000,K5,nadeau_bengio,main,R,false,< .50,43,0,0,0,0,0,0,0,0,0
+B1.0,1000,R10xK10,bouckaert_frank,sensitivity,R,boundary,.97 to 1.03 (boundary),178,79,37,0,0,0,0,0,0,0
+B1.0,1000,R10xK10,bouckaert_frank,sensitivity,R,false,< .50,22,0,0,0,0,0,0,0,0,0
+B1.0,1000,R10xK10_rcv_k,rcv_k,main,R,boundary,.97 to 1.03 (boundary),178,79,37,0,0,0,0,0,0,0
+B1.0,1000,R10xK10_rcv_k,rcv_k,main,R,false,< .50,22,0,0,0,0,0,0,0,0,0
+B1.0,5000,K10,nadeau_bengio,main,R,boundary,.97 to 1.03 (boundary),249,89,34,0,0,0,0,0,6,1
+B1.0,5000,K10,nadeau_bengio,main,R,false,< .50,1,0,0,0,0,0,0,0,0,0
+S1,300,K10,nadeau_bengio,main,R,false,< .50,130,31,0,0,0,0,0,0,0,0
+S1,1000,K10,nadeau_bengio,main,R,false,< .50,3,0,0,0,0,0,0,0,0,0
+S1,1000,K5,nadeau_bengio,main,R,false,< .50,4,0,0,0,0,0,0,0,0,0
+S1,1000,R10xK10,bouckaert_frank,sensitivity,R,false,< .50,2,0,0,0,0,0,0,0,0,0
+S1,1000,R10xK10_rcv_k,rcv_k,main,R,false,< .50,2,0,0,0,0,0,0,0,0,0
+S1+S2,0,K10,nadeau_bengio,main,R,false,< .50,424,65,0,0,0,0,0,0,0,0
+S1+S2,0,K10,nadeau_bengio,main,R,false,.50 to .75,1209,322,47,0,0,0,0,0,3,0
+S2,300,K10,nadeau_bengio,main,R,false,< .50,191,32,0,0,0,0,0,0,0,0
+S2,300,K10,nadeau_bengio,main,R,false,.50 to .75,309,133,26,0,0,0,0,0,0,0
+S2,1000,K10,nadeau_bengio,main,R,false,< .50,61,2,0,0,0,0,0,0,0,0
+S2,1000,K10,nadeau_bengio,main,R,false,.50 to .75,439,153,21,0,0,0,0,0,0,0
+S2,5000,K10,nadeau_bengio,main,R,false,< .50,39,0,0,0,0,0,0,0,0,0
+S2,5000,K10,nadeau_bengio,main,R,false,.50 to .75,461,36,0,0,0,0,0,0,3,0
+S3,300,K10,nadeau_bengio,main,R,false,< .50,13,0,0,0,0,0,0,0,0,0
+S3,500,K10,nadeau_bengio,main,R,false,< .50,1,0,0,0,0,0,0,0,0,0
+S3,500,K5,nadeau_bengio,main,R,false,< .50,1,0,0,0,0,0,0,0,0,0

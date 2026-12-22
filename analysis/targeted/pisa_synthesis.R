@@ -121,8 +121,9 @@ pisa_content_synthesis = function(root = ".", additional_aggregate = NULL) {
       plot.margin = ggplot2::margin(8, 16, 8, 8)
     ) +
     ggplot2::geom_point(position = dodge, size = 2.05, stroke = 0.5, fill = "white")
+  source(file.path(root, "analysis/shared/study_helpers.R"), local = TRUE)
   ggplot2::ggsave(file.path(result_dir, "pisa_model_pv_content.pdf"), plot,
-    device = grDevices::cairo_pdf, width = 7.8, height = 6.2, units = "in", bg = "white")
+    device = .analysis_pdf, width = 7.8, height = 6.2, units = "in", bg = "white")
   ggplot2::ggsave(file.path(result_dir, "pisa_model_pv_content.png"), plot,
     width = 7.8, height = 6.2, units = "in", dpi = 240, bg = "white")
   data.table::fwrite(summary, file.path(result_dir, "pisa_model_pv_content_summary.csv"))

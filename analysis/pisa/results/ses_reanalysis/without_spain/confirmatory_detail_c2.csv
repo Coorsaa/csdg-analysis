@@ -1,0 +1,9 @@
+stage,learner,largest_on_average,gap_on_average,n_pv_largest
+exploratory,random_forest,TRUE,2.51494526825406,10
+exploratory,xgboost,TRUE,4.16009449906191,10
+exploratory,ridge_fixed,TRUE,0.195816538894189,9
+exploratory,ridge_cv,TRUE,3.20898689472486,10
+confirmatory,random_forest,TRUE,2.3655142382608,10
+confirmatory,xgboost,TRUE,3.65753913336886,10
+confirmatory,ridge_fixed,TRUE,0.435309937756437,9
+confirmatory,ridge_cv,TRUE,2.91537709268942,10

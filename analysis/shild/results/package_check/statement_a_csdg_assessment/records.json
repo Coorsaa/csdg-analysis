@@ -24,6 +24,7 @@
     "observation": "Generated from the analysis: quantity, model, procedure, data, meaning (model description), and use.",
     "relevance_to_proposition": "They fix which quantity, learner, and procedure the claim refers to.",
     "status": "supported",
+    "bears_on_contrary_evidence": null,
     "legacy_role": null,
     "variation_status": "not_recorded",
     "proposition_linkage": "documented_not_verified"
@@ -50,6 +51,7 @@
     "observation": "Judged by the researcher: Single survey items coded as in the codebook; claims name items, not constructs.",
     "relevance_to_proposition": "Recorded by the researcher with csdg_judge().",
     "status": "supported",
+    "bears_on_contrary_evidence": null,
     "legacy_role": null,
     "variation_status": "not_recorded",
     "proposition_linkage": "documented_not_verified"
@@ -76,6 +78,7 @@
     "observation": null,
     "relevance_to_proposition": null,
     "status": null,
+    "bears_on_contrary_evidence": null,
     "legacy_role": null,
     "variation_status": "not_recorded",
     "proposition_linkage": "not_recorded"
@@ -92,7 +95,7 @@
     "materiality": "not_applicable",
     "adjudication_basis": null,
     "claim_consequence": "none",
-    "rationale": "R^2 on the other 26 predictors: self-rated health (A2) .19 and depressed mood (D2) .29; no named predictor reaches .50.",
+    "rationale": "R^2 on the other 26 predictors: self-rated health (A2) .19 and depressiveness (D2) .29; no named predictor reaches .50.",
     "varied_component": null,
     "held_constant": null,
     "same_estimand": null,
@@ -102,6 +105,7 @@
     "observation": null,
     "relevance_to_proposition": null,
     "status": null,
+    "bears_on_contrary_evidence": null,
     "legacy_role": null,
     "variation_status": "not_recorded",
     "proposition_linkage": "not_recorded"
@@ -111,26 +115,27 @@
     "applicable": true,
     "role": "required_property",
     "availability": "complete",
-    "result_direction": "supports",
+    "result_direction": "not_evaluated",
     "criterion": {
-      "value": "Average over 10 folds: each of self-rated health (A2) and depressed mood (D2) has at least 2 times the PFI of every other predictor, that is, a margin (PFI minus 2 x PFI of the other predictor) of at least 0 beyond Monte Carlo error in each of the 50 comparisons with other predictors; the lower bounds of their corrected 95% intervals are at least 0.0011 (the smallest relevant difference); a reversal counts only if the upper bound is at most -0.0011.",
+      "value": "Average over 10 folds: each of self-rated health (A2) and depressiveness (D2) has at least 2 times the PFI of every other predictor, that is, a margin (PFI minus 2 x PFI of the other predictor) of at least 0 beyond Monte Carlo error in each of the 50 comparisons with other predictors; the lower bounds of their corrected 95% intervals with doubled standard errors are at least 0.0011 (the smallest relevant difference); a reversal counts only if the upper bound is at most -0.0011. For two predictors that predict each other with R^2 of at least .16, the standard error is tripled. With fewer than 500 permutations per fold, the Monte Carlo standard error of each comparison is at most 0.1 times its standard error after the factor 2 (Monte Carlo rule).",
       "direction": "qualitative"
     },
-    "criterion_source": "factor 2: article convention; corrected interval rule: article recommendation; smallest relevant difference: article recommendation (equal to the minimum importance)",
+    "criterion_source": "factor 2: article convention; corrected interval rule: article recommendation; standard error factor 2: article recommendation; standard error factor 3 from R^2 .16 between two predictors: article recommendation; Monte Carlo rule 0.1 up to 500 permutations per fold: article recommendation; tie rule (R^2 .16, scope no_ratio): article recommendation; tie rule decided by the ratio criterion (ratio 2, as a relies-mainly comparison): article recommendation; smallest relevant difference: article recommendation (equal to the minimum importance)",
     "criterion_rationale": "Translates the claim's words into a margin on the learner average, as the article recommends.",
     "materiality": "not_applicable",
     "adjudication_basis": null,
     "claim_consequence": "none",
-    "rationale": "self-rated health (A2) 0.0463 and depressed mood (D2) 0.0358 versus 0.0056 for M8, the largest other predictor (8.25 and 6.37 times); margin (PFI minus 2 x PFI of M8) 0.0351 [0.0280, 0.0422] and 0.0246 [0.0204, 0.0287]; weakest of the 50 comparisons with other predictors: depressed mood (D2) minus 2 x M8, 0.0246 [0.0204, 0.0287]. Against the largest other predictor of each fold, which can differ between folds: 0.0346 [0.0277, 0.0415] and 0.0241 [0.0201, 0.0281].",
+    "rationale": "self-rated health (A2) 0.0463 and depressiveness (D2) 0.0358 versus 0.0056 for M8, the largest other predictor (8.25 and 6.37 times); margin (PFI minus 2 x PFI of M8) 0.0351 [0.0210, 0.0493] and 0.0246 [0.0163, 0.0328]; weakest of the 50 comparisons with other predictors (2 open): depressiveness (D2) minus 2 x E17, 0.0274 [0.0212, 0.0336]. Against the largest other predictor of each fold, which can differ between folds: 0.0346 [0.0208, 0.0484] and 0.0241 [0.0160, 0.0322]. Corrected 95% intervals, with the standard errors doubled (tripled for 2 comparisons of predictors with R^2 of at least .16 on each other); weakest comparison: standard error doubled to 0.0027, Monte Carlo standard error 0.00029. The margin of depressiveness (D2) over E17 is open under the Monte Carlo rule: its Monte Carlo standard error 0.00029 exceeds 0.1 times its doubled standard error, 0.0027; it stays open until PFI with 500 permutations per fold is computed.",
     "varied_component": null,
     "held_constant": null,
     "same_estimand": null,
     "same_estimand_rationale": null,
     "invariance_claimed": null,
-    "required_property": "On average over refits, XGBoost relies mainly on self-rated health (A2) and depressed mood (D2): each has at least 2 times the PFI of every other predictor.",
-    "observation": "self-rated health (A2) 0.0463 and depressed mood (D2) 0.0358 versus 0.0056 for M8, the largest other predictor (8.25 and 6.37 times); margin (PFI minus 2 x PFI of M8) 0.0351 [0.0280, 0.0422] and 0.0246 [0.0204, 0.0287]; weakest of the 50 comparisons with other predictors: depressed mood (D2) minus 2 x M8, 0.0246 [0.0204, 0.0287]. Against the largest other predictor of each fold, which can differ between folds: 0.0346 [0.0277, 0.0415] and 0.0241 [0.0201, 0.0281].",
+    "required_property": "On average over refits, XGBoost relies mainly on self-rated health (A2) and depressiveness (D2): each has at least 2 times the PFI of every other predictor.",
+    "observation": "self-rated health (A2) 0.0463 and depressiveness (D2) 0.0358 versus 0.0056 for M8, the largest other predictor (8.25 and 6.37 times); margin (PFI minus 2 x PFI of M8) 0.0351 [0.0210, 0.0493] and 0.0246 [0.0163, 0.0328]; weakest of the 50 comparisons with other predictors (2 open): depressiveness (D2) minus 2 x E17, 0.0274 [0.0212, 0.0336]. Against the largest other predictor of each fold, which can differ between folds: 0.0346 [0.0208, 0.0484] and 0.0241 [0.0160, 0.0322]. Corrected 95% intervals, with the standard errors doubled (tripled for 2 comparisons of predictors with R^2 of at least .16 on each other); weakest comparison: standard error doubled to 0.0027, Monte Carlo standard error 0.00029. The margin of depressiveness (D2) over E17 is open under the Monte Carlo rule: its Monte Carlo standard error 0.00029 exceeds 0.1 times its doubled standard error, 0.0027; it stays open until PFI with 500 permutations per fold is computed.",
     "relevance_to_proposition": "The learner average over refits on 10 training sets of 15,274 rows is the quantity the claim names; selected from this average, the estimates are optimistic (winner's curse).",
-    "status": "supported",
+    "status": "open",
+    "bears_on_contrary_evidence": null,
     "legacy_role": null,
     "variation_status": "not_recorded",
     "proposition_linkage": "documented_not_verified"
@@ -142,7 +147,7 @@
     "availability": "complete",
     "result_direction": "supports",
     "criterion": {
-      "value": "Each of self-rated health (A2) and depressed mood (D2) has a mean PFI of at least 1% of the improvement of XGBoost over the model without predictors (0.0011 log-loss units), beyond Monte Carlo error; a shortfall counts only if the upper bound of the corrected interval is below it.",
+      "value": "Each of self-rated health (A2) and depressiveness (D2) has a mean PFI of at least 1% of the improvement of XGBoost over the model without predictors (0.0011 log-loss units), beyond Monte Carlo error; a shortfall counts only if the upper bound of the corrected interval with doubled standard error is below it.",
       "direction": "qualitative"
     },
     "criterion_source": "minimum importance 1%: article convention",
@@ -150,16 +155,17 @@
     "materiality": "not_applicable",
     "adjudication_basis": null,
     "claim_consequence": "none",
-    "rationale": "self-rated health (A2) 0.0463 and depressed mood (D2) 0.0358 versus the minimum importance 0.0011 (1% of the improvement of 0.106, from 0.229 to 0.122).",
+    "rationale": "self-rated health (A2) 0.0463 and depressiveness (D2) 0.0358 versus the minimum importance 0.0011 (1% of the improvement of 0.106, from 0.229 to 0.122).",
     "varied_component": null,
     "held_constant": null,
     "same_estimand": null,
     "same_estimand_rationale": null,
     "invariance_claimed": null,
-    "required_property": "Each of self-rated health (A2) and depressed mood (D2) matters relative to the accuracy of XGBoost.",
-    "observation": "self-rated health (A2) 0.0463 and depressed mood (D2) 0.0358 versus the minimum importance 0.0011 (1% of the improvement of 0.106, from 0.229 to 0.122).",
+    "required_property": "Each of self-rated health (A2) and depressiveness (D2) matters relative to the accuracy of XGBoost.",
+    "observation": "self-rated health (A2) 0.0463 and depressiveness (D2) 0.0358 versus the minimum importance 0.0011 (1% of the improvement of 0.106, from 0.229 to 0.122).",
     "relevance_to_proposition": "Ratios and ranks are scale-free; the minimum importance excludes negligible predictors.",
     "status": "supported",
+    "bears_on_contrary_evidence": null,
     "legacy_role": null,
     "variation_status": "not_recorded",
     "proposition_linkage": "documented_not_verified"
@@ -171,7 +177,7 @@
     "availability": "complete",
     "result_direction": "supports",
     "criterion": {
-      "value": "Held-out marginal PFI as named in the scope; if grouped or conditional PFI reverses the result (beyond Monte Carlo error and the corrected interval), the wording names the marginal permutation.",
+      "value": "Held-out marginal PFI as named in the scope; if grouped or conditional PFI reverses the result (beyond Monte Carlo error and the corrected interval with doubled standard error), the wording names the marginal permutation.",
       "direction": "qualitative"
     },
     "criterion_source": "the scope of the claim (article recommendation)",
@@ -189,6 +195,7 @@
     "observation": "Held-out marginal PFI with log loss, 20 permutations per fold in 10 folds, as the scope names. No grouped or conditional comparison was requested.",
     "relevance_to_proposition": "Marginal permutation includes input combinations absent from the data; conditional and grouped PFI measure reliance on information a predictor does not share and on a group.",
     "status": "supported",
+    "bears_on_contrary_evidence": null,
     "legacy_role": null,
     "variation_status": "not_recorded",
     "proposition_linkage": "documented_not_verified"
@@ -200,7 +207,7 @@
     "availability": "complete",
     "result_direction": "supports",
     "criterion": {
-      "value": "Selected anew in each fold, self-rated health (A2) and depressed mood (D2) are the two leading predictors with at least 2 times the PFI of every other predictor in at least 9 of 10 folds; a failing fold counts only beyond Monte Carlo error and by at least the smallest relevant difference (0.0011).",
+      "value": "Selected anew in each fold, self-rated health (A2) and depressiveness (D2) are the two leading predictors with at least 2 times the PFI of every other predictor in at least 9 of 10 folds. Fewer folds leave the property open, because the fold results also carry the sampling error of the held-out folds. A failing fold is reported as failing if it fails beyond Monte Carlo error and by at least the smallest relevant difference (0.0011), and as undecided otherwise.",
       "direction": "qualitative"
     },
     "criterion_source": "share of folds: article convention",
@@ -218,6 +225,7 @@
     "observation": "Selected anew in each fold: 10 of 10 folds reproduce the result (cutoff 1: 0 of 10; cutoff 3: 1 of 10).",
     "relevance_to_proposition": "Refits on other folds and new permutations estimate the same learner PFI again; on the data that suggested the claim, this share remains optimistic.",
     "status": "supported",
+    "bears_on_contrary_evidence": null,
     "legacy_role": null,
     "variation_status": "documented_not_verified",
     "proposition_linkage": "documented_not_verified"

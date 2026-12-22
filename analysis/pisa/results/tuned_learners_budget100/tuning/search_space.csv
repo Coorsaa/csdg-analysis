@@ -1,0 +1,10 @@
+learner,name,lower,upper,scale,evaluations,inner_resampling
+xgboost,nrounds,1,5000,early stopping,100,school-grouped threefold cross-validation
+xgboost,eta,0.01,0.3,log,100,school-grouped threefold cross-validation
+xgboost,max_depth,2,10,linear,100,school-grouped threefold cross-validation
+xgboost,min_child_weight,0.1,100,log,100,school-grouped threefold cross-validation
+xgboost,subsample,0.5,1,linear,100,school-grouped threefold cross-validation
+xgboost,colsample_bytree,0.3,1,linear,100,school-grouped threefold cross-validation
+random_forest,mtry,3,100,linear,100,school-grouped threefold cross-validation
+random_forest,size,1,50,log,100,school-grouped threefold cross-validation
+random_forest,fraction,0.5,1,linear,100,school-grouped threefold cross-validation

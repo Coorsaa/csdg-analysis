@@ -1,0 +1,8 @@
+grouping,parameter,margin_sd,n_effects,largest_abs_effect,effects_beyond_margin,effects_open,status
+sex,intercept,0.2,6,0.22740435576823,,D6 Man,open
+sex,loading,0.2,6,0.0981870090008142,,,supported
+age_group,intercept,0.2,12,0.286343766712927,D16 16-34,,contradicted
+age_group,loading,0.2,12,0.100965137694624,,,supported
+mode,intercept,0.2,6,0.278024052196988,D2 code 1,,contradicted
+mode,loading,0.2,6,0.0884973805341597,,,supported
+outcome,loading,0.2,6,0.0806439159264257,,,supported

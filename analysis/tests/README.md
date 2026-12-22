@@ -13,6 +13,7 @@ Rscript analysis/targeted/test_targeted_extensions.R
 | `test_diagnostics.R` | Study-specific diagnostic helpers |
 | `test_evidence_synthesis.R` | Evidence synthesis on synthetic inputs |
 | `test_output.R`, `test_output_audit.R` | Output writing and the privacy audit of shareable outputs |
+| `test_pisa_matched_controls.R` | Country summaries, repetition counts and training sizes in the PISA matched controls |
 | `test_shild_preprocessing.R` | SHILD recoding rules on synthetic rows |
 | `test_targeted_controller.R` | Modes and safeguards of `analysis/targeted/run.R` |
 | `test_study_plots.R` | Study plot helpers |

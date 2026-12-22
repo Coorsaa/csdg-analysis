@@ -1,0 +1,4 @@
+learner,top5,largest,n_pv_metaspam_largest,c5_min_difference,c5_max_difference,admitted_set,same_top5_as_all,c3_ratio_average,c3_n_pv_at_most_2,c3_ratio_min,c3_ratio_max
+random_forest_tuned,"JOYREAD,METASPAM,METASUM,SCREADCOMP,UNDREM",METASPAM,10,52.6769301323854,53.3662609261618,"xgboost_tuned,random_forest_tuned,ridge_fixed",FALSE,1.57975516581145,10,1.5525171196544,1.64909731689523
+ridge_fixed,"ESCS,HOMEPOS,METASPAM,ST001D01T,WEALTH",METASPAM,9,60.1444466075023,61.4327974736581,"xgboost_tuned,random_forest_tuned,ridge_fixed",FALSE,1.57975516581145,10,1.5525171196544,1.64909731689523
+xgboost_tuned,"HOMEPOS,METASPAM,METASUM,SCREADCOMP,WEALTH",METASPAM,10,50.3492016559943,51.7381473069935,"xgboost_tuned,random_forest_tuned,ridge_fixed",FALSE,1.57975516581145,10,1.5525171196544,1.64909731689523

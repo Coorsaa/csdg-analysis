@@ -14,6 +14,24 @@
 #   Rscript analysis/pisa/ses_reanalysis.R --stage=exploratory --workers=12
 #   Rscript analysis/pisa/ses_reanalysis.R --stage=confirmatory --workers=12
 #   Rscript analysis/pisa/ses_reanalysis.R --stage=exploratory --quick   # smoke test
+#
+# Sensitivity analysis without Spain, whose PISA 2018 reading results the OECD did not publish
+# (--exclude-country=ESP; other codes, comma-separated, work the same way). Both samples are drawn and the
+# school-grouped folds are built exactly as above; the students of the named countries are then removed from the data
+# and from every training and test set, so that the students of the other countries and their folds are those of the
+# original stage. The option requires --output-dir. C1-C5 need the four learners on the full design (with the model
+# without predictors for the admission table):
+#   Rscript analysis/pisa/ses_reanalysis.R --stage=exploratory --exclude-country=ESP \
+#     --learners=xgboost,random_forest,ridge_fixed,ridge_cv,featureless --designs=full \
+#     --output-dir=analysis/pisa/results/ses_reanalysis/without_spain/exploratory --workers=5
+#   (the same with --stage=confirmatory and .../without_spain/confirmatory), then
+#   Rscript analysis/pisa/evaluate_confirmatory.R --results-dir=analysis/pisa/results/ses_reanalysis/without_spain
+#   Rscript analysis/pisa/compare_without_spain.R
+# --checkpoint-dir=<existing directory outside the repository> saves every finished job, including its row-level
+# held-out predictions, and reuses it when the run is restarted; the outputs equal those of an uninterrupted run.
+#
+# Runtime: about 2.5 hours per stage with 12 workers; the sensitivity analysis without Spain about 1.5 hours per stage
+# with 5 workers (each random forest job about 40 minutes on one core).
 
 suppressPackageStartupMessages({
   library(data.table)
@@ -21,6 +39,7 @@ suppressPackageStartupMessages({
   library(mlr3learners)
   library(mlr3pipelines)
   library(mlr3autoiml)
+  stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
 })
 lgr::get_logger("mlr3")$set_threshold("warn")
 
@@ -34,9 +53,21 @@ stopifnot(stage %in% c("exploratory", "confirmatory"))
 quick = "--quick" %in% args
 workers = as.integer(arg_value("workers", "1"))
 root = normalizePath(arg_value("root", "."), mustWork = TRUE)
+exclude_countries = strsplit(arg_value("exclude-country", ""), ",")[[1L]]
+if (length(exclude_countries) && is.null(arg_value("output-dir", NULL))) {
+  stop("--exclude-country requires --output-dir, so that the results of the original stages are kept.", call. = FALSE)
+}
 output_dir = arg_value("output-dir", file.path(root, "analysis/pisa/results/ses_reanalysis", stage))
 if (quick) output_dir = paste0(output_dir, "_quick")
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+checkpoint_dir = arg_value("checkpoint-dir", NULL)
+if (!is.null(checkpoint_dir)) {
+  if (!dir.exists(checkpoint_dir)) stop("--checkpoint-dir must be an existing directory.", call. = FALSE)
+  checkpoint_dir = normalizePath(checkpoint_dir, mustWork = TRUE)
+  if (checkpoint_dir == root || startsWith(checkpoint_dir, paste0(root, "/"))) {
+    stop("--checkpoint-dir must lie outside the repository: checkpoints hold row-level predictions.", call. = FALSE)
+  }
+}
 
 settings = list(
   exploratory_seed = 20260714L,
@@ -84,14 +115,6 @@ dt[, audit_country := factor(CNT)]
 dt[, audit_school := paste(CNT, CNTSCHID, sep = "::")]
 school_level = intersect(predictors, manifest[level == "School", variable_out])
 stopifnot(identical(sort(school_level), sort(grep("^SCH_", predictors, value = TRUE))))
-
-sample_description = data.table(
-  stage = stage, n_students = nrow(dt), n_countries = uniqueN(dt$CNT), n_schools = uniqueN(dt$audit_school),
-  n_schools_shared_with_exploratory = if (stage == "exploratory") NA_integer_ else
-    length(intersect(unique(dt$audit_school), unique(paste(exploratory$CNT, exploratory$CNTSCHID, sep = "::")))),
-  seed = seed
-)
-fwrite(sample_description, file.path(output_dir, "sample_description.csv"))
 
 # ---- Predictor blocks and designs ----
 
@@ -174,6 +197,44 @@ grouped = csdg_grouped_resampling(reference_task, group = dt$audit_school, folds
 split_source = grouped$resampling
 train_sets = lapply(seq_len(split_source$iters), split_source$train_set)
 test_sets = lapply(seq_len(split_source$iters), split_source$test_set)
+
+# ---- Optional exclusion of countries (--exclude-country) ----
+# The folds above are built on the complete sample. Removing the excluded students from the data and from every
+# training and test set keeps the fold of every other student; building the folds anew would change the folds of the
+# countries ordered after an excluded one, because the fold assignment draws one random-number stream across all
+# countries. Factor levels that only the excluded students had are dropped.
+if (length(exclude_countries)) {
+  stopifnot(all(exclude_countries %in% source_data$CNT), identical(reference_task$row_ids, seq_len(nrow(dt))))
+  keep = !dt$CNT %in% exclude_countries
+  position = cumsum(keep)
+  student = paste(dt$CNT, dt$CNTSTUID)
+  kept_test_students = lapply(test_sets, function(rows) student[rows[keep[rows]]])
+  train_sets = lapply(train_sets, function(rows) position[rows[keep[rows]]])
+  test_sets = lapply(test_sets, function(rows) position[rows[keep[rows]]])
+  dt = dt[keep]
+  for (column in c(intersect(categorical, predictors), "audit_country")) {
+    set(dt, j = column, value = droplevels(dt[[column]]))
+  }
+  reference_task = make_task(settings$pvs[[1L]], predictors)
+  stopifnot(
+    uniqueN(dt$CNT) == uniqueN(source_data$CNT) - length(exclude_countries),
+    identical(sort(unlist(test_sets)), seq_len(nrow(dt))),
+    all(mapply(function(rows, students) identical(paste(dt$CNT, dt$CNTSTUID)[rows], students), test_sets,
+      kept_test_students)),
+    all(mapply(function(train, test) setequal(c(train, test), seq_len(nrow(dt))) && !length(intersect(train, test)),
+      train_sets, test_sets))
+  )
+}
+
+sample_description = data.table(
+  stage = stage, n_students = nrow(dt), n_countries = uniqueN(dt$CNT), n_schools = uniqueN(dt$audit_school),
+  n_schools_shared_with_exploratory = if (stage == "exploratory") NA_integer_ else
+    length(intersect(unique(dt$audit_school), unique(paste(exploratory$CNT, exploratory$CNTSCHID, sep = "::")))),
+  seed = seed
+)
+if (length(exclude_countries)) sample_description[, excluded_countries := paste(exclude_countries, collapse = ",")]
+fwrite(sample_description, file.path(output_dir, "sample_description.csv"))
+
 copy_splits = function(task) {
   resampling = rsmp("custom")
   resampling$instantiate(task, train_sets = train_sets, test_sets = test_sets)
@@ -290,10 +351,19 @@ jobs[, cost := fifelse(learner == "random_forest", 3, fifelse(learner == "xgboos
 setorder(jobs, -cost)
 message(sprintf("PISA %s stage: %d students, %d jobs, %d workers", stage, nrow(dt), nrow(jobs), workers))
 started = Sys.time()
+run_label = paste0(stage, if (length(exclude_countries)) paste0("_without_", paste(exclude_countries, collapse = "_")),
+  if (quick) "_quick")
 results = parallel::mclapply(seq_len(nrow(jobs)), function(index) {
   job = jobs[index]
+  checkpoint = if (is.null(checkpoint_dir)) NULL else
+    file.path(checkpoint_dir, paste0(paste(run_label, job$learner, job$outcome_id, job$design, sep = "__"), ".rds"))
+  if (!is.null(checkpoint) && file.exists(checkpoint)) return(readRDS(checkpoint))
   value = tryCatch(run_job(job$learner, job$outcome_id, job$design), error = function(error) error)
   if (inherits(value, "error")) message("FAILED ", paste(job[, 1:3], collapse = "/"), ": ", conditionMessage(value))
+  if (!is.null(checkpoint) && !inherits(value, "error")) {
+    saveRDS(value, paste0(checkpoint, ".partial"))
+    file.rename(paste0(checkpoint, ".partial"), checkpoint)
+  }
   value
 }, mc.cores = workers, mc.preschedule = FALSE)
 failed = vapply(results, function(value) inherits(value, "error") || is.null(value), logical(1L))
@@ -314,7 +384,7 @@ private_dir = Sys.getenv("CSDG_PRIVATE_DIR", unset = "")
 if (nzchar(private_dir)) {
   dir.create(private_dir, recursive = TRUE, showWarnings = FALSE)
   saveRDS(list(predictions = predictions, row_ids = reference_task$row_ids, student = dt[, .(CNT, CNTSTUID)]),
-    file.path(private_dir, paste0("pisa_ses_reanalysis_", stage, if (quick) "_quick", "_predictions.rds")))
+    file.path(private_dir, paste0("pisa_ses_reanalysis_", run_label, "_predictions.rds")))
 }
 writeLines(capture.output(sessionInfo()), file.path(output_dir, "sessionInfo.txt"))
 message("Aggregate tables written to ", output_dir)

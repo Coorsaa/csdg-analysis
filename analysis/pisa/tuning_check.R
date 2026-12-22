@@ -13,6 +13,7 @@ suppressPackageStartupMessages({
   library(mlr3tuning)
   library(paradox)
   library(mlr3autoiml)
+  stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
 })
 lgr::get_logger("mlr3")$set_threshold("warn")
 lgr::get_logger("bbotk")$set_threshold("warn")

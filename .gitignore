@@ -23,3 +23,6 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.xdv
+# Session metadata and console transcripts are generated during study runs.
+analysis/**/*sessionInfo*.txt
+analysis/shild/results/round6/round6_checks.txt

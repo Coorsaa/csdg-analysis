@@ -1,0 +1,11 @@
+learner,fold,nrounds,eta,max_depth,min_child_weight,subsample,colsample_bytree,num.trees,mtry,min.node.size,sample.fraction
+xgboost_tuned,1,965,0.0301,5,8.54,0.72,0.607,,,,
+xgboost_tuned,2,856,0.035,5,34.9,0.773,0.646,,,,
+xgboost_tuned,3,771,0.103,3,29.4,0.713,0.902,,,,
+xgboost_tuned,4,695,0.139,3,1.38,0.795,0.684,,,,
+xgboost_tuned,5,899,0.0828,3,16.4,0.955,0.729,,,,
+random_forest_tuned,1,,,,,,,300,38,5,0.844
+random_forest_tuned,2,,,,,,,300,24,5,0.874
+random_forest_tuned,3,,,,,,,300,27,12,0.962
+random_forest_tuned,4,,,,,,,300,37,6,0.955
+random_forest_tuned,5,,,,,,,300,35,6,0.978

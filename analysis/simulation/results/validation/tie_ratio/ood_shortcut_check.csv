@@ -1,0 +1,4 @@
+learner,check,max_abs_difference
+lasso,loss matrix against direct prediction,1.77635683940025e-15
+ranger,loss matrix against direct prediction,0
+xgboost,loss matrix against direct prediction,0

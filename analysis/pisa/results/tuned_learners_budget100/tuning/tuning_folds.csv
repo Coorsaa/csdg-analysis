@@ -1,0 +1,11 @@
+learner,fold,version,rmse,n_test,chosen
+xgboost,1,tuned,67.4148072553866,9601,colsample_bytree=0.391047077439725; eta=0.0178088478951541; max_depth=4; min_child_weight=5.27238617646495; nrounds=3674; subsample=0.671333147911355
+xgboost,2,tuned,66.0546972600862,9598,colsample_bytree=0.436140946205705; eta=0.0102309116472205; max_depth=5; min_child_weight=0.22435354162897; nrounds=4757; subsample=0.729365610983223
+xgboost,3,tuned,66.2473512807997,9600,colsample_bytree=0.422868730733171; eta=0.0103234152302079; max_depth=5; min_child_weight=0.158374849185011; nrounds=4284; subsample=0.613390801125206
+xgboost,4,tuned,67.590331083902,9598,colsample_bytree=0.351456595980562; eta=0.0214353283504974; max_depth=5; min_child_weight=0.755423888359771; nrounds=2658; subsample=0.767171381623484
+xgboost,5,tuned,67.0398767911351,9603,colsample_bytree=0.397828086768277; eta=0.017877062126933; max_depth=4; min_child_weight=1.17952748459562; nrounds=3862; subsample=0.883600683417171
+random_forest,1,tuned,72.8688202946741,9601,size=1; mtry=24; fraction=0.966390976216644
+random_forest,2,tuned,71.1999439435928,9598,size=2; mtry=26; fraction=0.893421348882839
+random_forest,3,tuned,71.9173539916806,9600,size=3; mtry=34; fraction=0.916191600263119
+random_forest,4,tuned,73.0441416296724,9598,size=1; mtry=30; fraction=0.923625759663992
+random_forest,5,tuned,72.3725981452373,9603,size=9; mtry=28; fraction=0.995962968096137

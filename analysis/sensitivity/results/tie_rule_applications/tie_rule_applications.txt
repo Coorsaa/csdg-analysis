@@ -1,0 +1,534 @@
+Tie rule (selected mode: ratio); ratio comparisons with the factor 2 and the standard error tripled.
+
+== SHILD stronger claim (top-1; A2 minus each of the 26 other items)
+Covered comparisons (factor 1, pairwise R^2 >= .16); own interval with the factor 3; ratio A2 - 2X and X - 2 A2:
+                                     source versus    r2                     own                   ratio                    reverse status_none     status_open status_ratio
+                                     <char> <char> <num>                  <char>                  <char>                     <char>      <char>          <char>       <char>
+1: csdg_importance(), 20 permutations, seed     C1 0.211 0.0464 [0.0306, 0.0621] 0.0464 [0.0306, 0.0621]     -0.0927 [   NA,    NA]   supported open (tie rule)    supported
+2: csdg_importance(), 20 permutations, seed    F15 0.264 0.0460 [0.0306, 0.0613] 0.0456 [0.0304, 0.0607]     -0.0923 [   NA,    NA]   supported open (tie rule)    supported
+3:  primary run, 2 x 10 permutations pooled     C1 0.211 0.0458 [0.0305, 0.0612] 0.0459 [0.0305, 0.0612] -0.0917 [-0.1224, -0.0610]   supported open (tie rule)    supported
+4:  primary run, 2 x 10 permutations pooled    F15 0.264 0.0455 [0.0305, 0.0604] 0.0451 [0.0303, 0.0598] -0.0913 [-0.1215, -0.0611]   supported open (tie rule)    supported
+5: csdg_importance(), 20 permutations; vari     C1 0.211 0.0460 [0.0345, 0.0576] 0.0460 [0.0345, 0.0576] -0.0920 [-0.1151, -0.0690]   supported open (tie rule)    supported
+6: csdg_importance(), 20 permutations; vari    F15 0.264 0.0456 [0.0345, 0.0567] 0.0452 [0.0343, 0.0561] -0.0916 [-0.1142, -0.0690]   supported open (tie rule)    supported
+7: csdg_importance(), 20 permutations; vari     C1 0.211 0.0460 [0.0308, 0.0613] 0.0460 [0.0308, 0.0613] -0.0920 [-0.1224, -0.0616]   supported open (tie rule)    supported
+8: csdg_importance(), 20 permutations; vari    F15 0.264 0.0456 [0.0309, 0.0603] 0.0452 [0.0309, 0.0596] -0.0916 [-0.1215, -0.0617]   supported open (tie rule)    supported
+                                                                              source     n n_covered supported_none supported_open supported_ratio content_none content_open content_ratio
+                                                                              <char> <int>     <int>          <int>          <int>           <int>       <char>       <char>        <char>
+1:                                 csdg_importance(), 20 permutations, seed 20260714    26         2             25             23              25         open         open          open
+2:                                           primary run, 2 x 10 permutations pooled    26         2             25             23              25         open         open          open
+3: csdg_importance(), 20 permutations; variance 1/(rK) + n_test/n_train (comparison)    26         2             25             23              25         open         open          open
+4:                 csdg_importance(), 20 permutations; variance 1/K + n_test/n_train    26         2             25             23              25         open         open          open
+   not_supported_ratio
+                <char>
+1:                  D2
+2:                  D2
+3:                  D2
+4:                  D2
+Under the ratio rule the only comparison that is not supported is A2 - D2 (pair R^2 0.067, factor 2, outside the tie rule).
+
+== K1 (Khan et al.): random forest, A2 minus each other item
+K1 ratio comparisons: bounds only (the fold values of the other items are not stored)
+Key: <loss>
+       loss  other    r2                     own  ratio ratio_mc ratio_conservative_bound ratio_narrowest_lower reverse   delta status_none     status_open    status_ratio
+     <char> <char> <num>                  <char> <char>    <num>                   <char>                <char>  <char>  <char>      <char>          <char>          <char>
+1:    brier     C1 0.211 0.0094 [0.0053, 0.0135]   <NA>       NA 0.0094 [-0.0031, 0.0218]                0.0055 -0.0188 0.00022   supported open (tie rule) open (tie rule)
+2:    brier    F15 0.264 0.0090 [0.0049, 0.0130]   <NA>       NA 0.0086 [-0.0038, 0.0209]                0.0048 -0.0184 0.00022   supported open (tie rule) open (tie rule)
+3: log_loss     C1 0.211 0.0323 [0.0210, 0.0436]   <NA>       NA 0.0322 [-0.0027, 0.0671]                0.0219 -0.0647 0.00095   supported open (tie rule) open (tie rule)
+4: log_loss    F15 0.264 0.0293 [0.0066, 0.0521]   <NA>       NA 0.0262 [-0.0316, 0.0840]               -0.0070 -0.0618 0.00095   supported open (tie rule) open (tie rule)
+Fold-level SD of the other item that would leave the ratio comparison open (critical), against the range the stored
+aggregates allow and the item's own Monte Carlo standard error per fold (the fold values of X are not stored):
+Key: <loss>
+       loss  other x_sd_critical x_sd_min x_sd_max x_mc_se_per_fold
+     <char> <char>         <num>    <num>    <num>            <num>
+1:    brier     C1       0.00189 7.13e-05  0.00268         2.77e-05
+2:    brier    F15       0.00169 8.11e-05  0.00267         2.99e-05
+3: log_loss     C1       0.00670 3.34e-04  0.00757         3.83e-04
+4: log_loss    F15       0.00000 3.34e-03  0.01120         7.89e-04
+Key: <loss>
+       loss     n   none   open  ratio not_supported_ratio
+     <char> <int> <char> <char> <char>              <char>
+1:    brier    26   open   open   open           C1 D2 F15
+2: log_loss    26   open   open   open           C1 D2 F15
+
+== PISA: C1, C2, C2 with the complete family; the plausible-value claim (C1 comparisons, exploratory sample)
+Covered comparisons (Rubin's rules, Barnard-Rubin df; own interval with the factor 3; ratio intervals factor 3):
+                       version                       claim       learner        a       b     r2   srd               own               ratio    df                reverse status_none     status_open
+                        <char>                      <char>        <char>   <char>  <char>  <num> <num>            <char>              <char> <num>                 <char>      <char>          <char>
+ 1:                exploratory                          C1       xgboost  METASUM  UNDREM 0.2377 0.292 2.18 [1.02, 3.34]  0.94 [-0.67, 2.55]  1.83   -5.59 [-7.57, -3.62]   supported open (tie rule)
+ 2:                exploratory                          C2       xgboost METASPAM METASUM 0.1605 0.292 4.23 [2.52, 5.94]  0.82 [-1.47, 3.10]  2.56 -11.88 [-14.99, -8.76]   supported open (tie rule)
+ 3:                exploratory C2 with the complete family       xgboost METASPAM METASUM 0.1605 0.292 4.23 [2.52, 5.94]  0.82 [-1.47, 3.10]  2.56 -11.88 [-14.99, -8.76]   supported open (tie rule)
+ 4:                exploratory                          C2 random_forest METASPAM METASUM 0.1605 0.285 2.62 [1.33, 3.91] -0.64 [-2.44, 1.16]  2.75  -8.50 [-10.93, -6.06]   supported open (tie rule)
+ 5:                exploratory C2 with the complete family random_forest METASPAM METASUM 0.1605 0.285 2.62 [1.33, 3.91] -0.64 [-2.44, 1.16]  2.75  -8.50 [-10.93, -6.06]   supported open (tie rule)
+ 6:                exploratory                          C2   ridge_fixed METASPAM METASUM 0.1605 0.281 3.53 [2.48, 4.57]   1.52 [0.35, 2.70]  2.50  -9.06 [-11.26, -6.86]   supported open (tie rule)
+ 7:                exploratory C2 with the complete family   ridge_fixed METASPAM METASUM 0.1605 0.281 3.53 [2.48, 4.57]   1.52 [0.35, 2.70]  2.50  -9.06 [-11.26, -6.86]   supported open (tie rule)
+ 8:                exploratory                          C2      ridge_cv METASPAM METASUM 0.1605 0.277 3.20 [2.28, 4.11]  1.03 [-0.04, 2.10]  2.49  -8.57 [-10.53, -6.60]   supported open (tie rule)
+ 9:                exploratory C2 with the complete family      ridge_cv METASPAM METASUM 0.1605 0.277 3.20 [2.28, 4.11]  1.03 [-0.04, 2.10]  2.49  -8.57 [-10.53, -6.60]   supported open (tie rule)
+10:               confirmatory                          C1       xgboost  METASUM  UNDREM 0.2265 0.287 2.19 [1.28, 3.11]  0.90 [-0.32, 2.12]  2.53   -5.68 [-7.32, -4.04]   supported open (tie rule)
+11:  exploratory_without_spain                          C1       xgboost  METASUM  UNDREM 0.2377 0.293 2.23 [1.15, 3.31]  0.98 [-0.56, 2.52]  1.69   -5.71 [-7.45, -3.96]   supported open (tie rule)
+12:  exploratory_without_spain                          C2       xgboost METASPAM METASUM 0.1605 0.293 4.16 [2.55, 5.77]  0.68 [-1.43, 2.79]  2.62 -11.80 [-14.71, -8.88]   supported open (tie rule)
+13:  exploratory_without_spain C2 with the complete family       xgboost METASPAM METASUM 0.1605 0.293 4.16 [2.55, 5.77]  0.68 [-1.43, 2.79]  2.62 -11.80 [-14.71, -8.88]   supported open (tie rule)
+14:  exploratory_without_spain                          C2 random_forest METASPAM METASUM 0.1605 0.286 2.51 [0.87, 4.16] -0.73 [-3.29, 1.83]  2.79  -8.28 [-10.86, -5.70]   supported open (tie rule)
+15:  exploratory_without_spain C2 with the complete family random_forest METASPAM METASUM 0.1605 0.286 2.51 [0.87, 4.16] -0.73 [-3.29, 1.83]  2.79  -8.28 [-10.86, -5.70]   supported open (tie rule)
+16:  exploratory_without_spain                          C2   ridge_fixed METASPAM METASUM 0.1605 0.283 3.52 [2.48, 4.56]   1.50 [0.24, 2.76]  2.15  -9.05 [-11.14, -6.96]   supported open (tie rule)
+17:  exploratory_without_spain C2 with the complete family   ridge_fixed METASPAM METASUM 0.1605 0.283 3.52 [2.48, 4.56]   1.50 [0.24, 2.76]  2.15  -9.05 [-11.14, -6.96]   supported open (tie rule)
+18:  exploratory_without_spain                          C2      ridge_cv METASPAM METASUM 0.1605 0.279 3.21 [2.13, 4.29]  1.03 [-0.26, 2.31]  2.50  -8.60 [-10.74, -6.46]   supported open (tie rule)
+19:  exploratory_without_spain C2 with the complete family      ridge_cv METASPAM METASUM 0.1605 0.279 3.21 [2.13, 4.29]  1.03 [-0.26, 2.31]  2.50  -8.60 [-10.74, -6.46]   supported open (tie rule)
+20: confirmatory_without_spain                          C1       xgboost  METASUM  UNDREM 0.2265 0.289 2.24 [1.36, 3.12]  0.96 [-0.31, 2.23]  2.33   -5.76 [-7.27, -4.26]   supported open (tie rule)
+                       version                       claim       learner        a       b     r2   srd               own               ratio    df                reverse status_none     status_open
+                        <char>                      <char>        <char>   <char>  <char>  <num> <num>            <char>              <char> <num>                 <char>      <char>          <char>
+       status_ratio                    ratio_fold
+             <char>                        <char>
+ 1: open (tie rule)        [0.50, 1.38] supported
+ 2: open (tie rule) [-0.47, 2.10] open (tie rule)
+ 3: open (tie rule) [-0.47, 2.10] open (tie rule)
+ 4: open (tie rule) [-1.96, 0.68] open (tie rule)
+ 5: open (tie rule) [-1.96, 0.68] open (tie rule)
+ 6:       supported        [0.98, 2.07] supported
+ 7:       supported        [0.98, 2.07] supported
+ 8: open (tie rule)        [0.46, 1.60] supported
+ 9: open (tie rule)        [0.46, 1.60] supported
+10: open (tie rule)  [0.24, 1.56] open (tie rule)
+11: open (tie rule)        [0.67, 1.29] supported
+12: open (tie rule) [-0.63, 1.99] open (tie rule)
+13: open (tie rule) [-0.63, 1.99] open (tie rule)
+14: open (tie rule) [-2.66, 1.19] open (tie rule)
+15: open (tie rule) [-2.66, 1.19] open (tie rule)
+16: open (tie rule)        [0.88, 2.12] supported
+17: open (tie rule)        [0.88, 2.12] supported
+18: open (tie rule)        [0.45, 1.60] supported
+19: open (tie rule)        [0.45, 1.60] supported
+20: open (tie rule)        [0.33, 1.59] supported
+       status_ratio                    ratio_fold
+             <char>                        <char>
+
+Claim statuses over all learners (Rubin; fold-level):
+                       version                       claim     n n_covered rubin_none rubin_open rubin_ratio fold_none fold_open fold_ratio
+                        <char>                      <char> <int>     <int>     <char>     <char>      <char>    <char>    <char>     <char>
+ 1:                exploratory                          C1   180         1       open       open        open      open      open       open
+ 2:                exploratory                          C2   160         4       open       open        open      open      open       open
+ 3:                exploratory C2 with the complete family   132         4       open       open        open      open      open       open
+ 4:                exploratory                          C4     1         0  supported  supported   supported supported supported  supported
+ 5:               confirmatory                          C1   180         1       open       open        open      open      open       open
+ 6:               confirmatory                          C2   160         0       open       open        open      open      open       open
+ 7:               confirmatory C2 with the complete family   132         0       open       open        open      open      open       open
+ 8:               confirmatory                          C4     1         0  supported  supported   supported supported supported  supported
+ 9:  exploratory_without_spain                          C1   180         1       open       open        open      open      open       open
+10:  exploratory_without_spain                          C2   160         4       open       open        open      open      open       open
+11:  exploratory_without_spain C2 with the complete family   132         4       open       open        open      open      open       open
+12:  exploratory_without_spain                          C4     1         0  supported  supported   supported supported supported  supported
+13: confirmatory_without_spain                          C1   180         1       open       open        open      open      open       open
+14: confirmatory_without_spain                          C2   160         0       open       open        open      open      open       open
+15: confirmatory_without_spain C2 with the complete family   132         0       open       open        open      open      open       open
+16: confirmatory_without_spain                          C4     1         0  supported  supported   supported supported supported  supported
+17:                exploratory                          C3    12         0       open       open        open      open      open       open
+18:               confirmatory                          C3    12         0       open       open        open      open      open       open
+19:  exploratory_without_spain                          C3    12         0       open       open        open      open      open       open
+20: confirmatory_without_spain                          C3    12         0       open       open        open      open      open       open
+                       version                       claim     n n_covered rubin_none rubin_open rubin_ratio fold_none fold_open fold_ratio
+                        <char>                      <char> <int>     <int>     <char>     <char>      <char>    <char>    <char>     <char>
+
+C2 and C2 with the complete family per learner (Rubin):
+                       version                       claim       learner     n n_covered rubin_none rubin_open rubin_ratio         not_supported_ratio
+                        <char>                      <char>        <char> <int>     <int>     <char>     <char>      <char>                      <char>
+ 1:                exploratory                          C2       xgboost    40         1  supported       open        open                     METASUM
+ 2:                exploratory C2 with the complete family       xgboost    33         1  supported       open        open                     METASUM
+ 3:                exploratory                          C2 random_forest    40         1  supported       open        open                     METASUM
+ 4:                exploratory C2 with the complete family random_forest    33         1       open       open        open          METASUM ses_family
+ 5:                exploratory                          C2   ridge_fixed    40         1       open       open        open         ESCS HOMEPOS WEALTH
+ 6:                exploratory C2 with the complete family   ridge_fixed    33         1  supported       open   supported
+ 7:                exploratory                          C2      ridge_cv    40         1  supported       open        open                     METASUM
+ 8:                exploratory C2 with the complete family      ridge_cv    33         1  supported       open        open                     METASUM
+ 9:               confirmatory                          C2       xgboost    40         0  supported  supported   supported
+10:               confirmatory C2 with the complete family       xgboost    33         0  supported  supported   supported
+11:               confirmatory                          C2 random_forest    40         0  supported  supported   supported
+12:               confirmatory C2 with the complete family random_forest    33         0       open       open        open                  ses_family
+13:               confirmatory                          C2   ridge_fixed    40         0       open       open        open         ESCS HOMEPOS WEALTH
+14:               confirmatory C2 with the complete family   ridge_fixed    33         0  supported  supported   supported
+15:               confirmatory                          C2      ridge_cv    40         0  supported  supported   supported
+16:               confirmatory C2 with the complete family      ridge_cv    33         0  supported  supported   supported
+17:  exploratory_without_spain                          C2       xgboost    40         1  supported       open        open                     METASUM
+18:  exploratory_without_spain C2 with the complete family       xgboost    33         1  supported       open        open                     METASUM
+19:  exploratory_without_spain                          C2 random_forest    40         1  supported       open        open                     METASUM
+20:  exploratory_without_spain C2 with the complete family random_forest    33         1       open       open        open          METASUM ses_family
+21:  exploratory_without_spain                          C2   ridge_fixed    40         1       open       open        open ESCS HOMEPOS WEALTH METASUM
+22:  exploratory_without_spain C2 with the complete family   ridge_fixed    33         1  supported       open        open                     METASUM
+23:  exploratory_without_spain                          C2      ridge_cv    40         1  supported       open        open                     METASUM
+24:  exploratory_without_spain C2 with the complete family      ridge_cv    33         1  supported       open        open                     METASUM
+25: confirmatory_without_spain                          C2       xgboost    40         0  supported  supported   supported
+26: confirmatory_without_spain C2 with the complete family       xgboost    33         0  supported  supported   supported
+27: confirmatory_without_spain                          C2 random_forest    40         0  supported  supported   supported
+28: confirmatory_without_spain C2 with the complete family random_forest    33         0       open       open        open                  ses_family
+29: confirmatory_without_spain                          C2   ridge_fixed    40         0       open       open        open         ESCS HOMEPOS WEALTH
+30: confirmatory_without_spain C2 with the complete family   ridge_fixed    33         0  supported  supported   supported
+31: confirmatory_without_spain                          C2      ridge_cv    40         0  supported  supported   supported
+32: confirmatory_without_spain C2 with the complete family      ridge_cv    33         0  supported  supported   supported
+                       version                       claim       learner     n n_covered rubin_none rubin_open rubin_ratio         not_supported_ratio
+                        <char>                      <char>        <char> <int>     <int>     <char>     <char>      <char>                      <char>
+
+Weakest comparison of each claim under the ratio rule (Rubin; for a covered comparison, its ratio comparison):
+                       version                       claim                                                                    weakest   srd
+                        <char>                      <char>                                                                     <char> <num>
+ 1:                exploratory                          C1                            xgboost SCREADDIFF - UNDREM: 0.58 [-0.06, 1.23] 0.292
+ 2:                exploratory                          C2                            ridge_fixed METASPAM - ESCS: 0.33 [-2.65, 3.32] 0.281
+ 3:                exploratory C2 with the complete family                    random_forest METASPAM - ses_family: 0.61 [-0.74, 1.97] 0.285
+ 4:                exploratory                          C4     ridge_fixed socioeconomic_joint_block - ses_family: 8.02 [3.95, 12.08] 0.281
+ 5:               confirmatory                          C1                            xgboost SCREADDIFF - UNDREM: 0.43 [-0.26, 1.13] 0.287
+ 6:               confirmatory                          C2                         ridge_fixed METASPAM - HOMEPOS: 0.22 [-2.82, 3.27] 0.273
+ 7:               confirmatory C2 with the complete family                    random_forest METASPAM - ses_family: 0.07 [-1.29, 1.43] 0.280
+ 8:               confirmatory                          C4     ridge_fixed socioeconomic_joint_block - ses_family: 7.89 [4.64, 11.14] 0.273
+ 9:  exploratory_without_spain                          C1                            xgboost SCREADDIFF - UNDREM: 0.53 [-0.11, 1.17] 0.293
+10:  exploratory_without_spain                          C2                            ridge_fixed METASPAM - ESCS: 0.20 [-2.94, 3.33] 0.283
+11:  exploratory_without_spain C2 with the complete family                    random_forest METASPAM - ses_family: 0.46 [-0.80, 1.73] 0.286
+12:  exploratory_without_spain                          C4     ridge_fixed socioeconomic_joint_block - ses_family: 7.79 [3.86, 11.71] 0.283
+13: confirmatory_without_spain                          C1                            xgboost SCREADDIFF - UNDREM: 0.40 [-0.28, 1.07] 0.289
+14: confirmatory_without_spain                          C2                         ridge_fixed METASPAM - HOMEPOS: 0.44 [-2.32, 3.19] 0.275
+15: confirmatory_without_spain C2 with the complete family                    random_forest METASPAM - ses_family: 0.08 [-1.94, 2.11] 0.282
+16: confirmatory_without_spain                          C4     ridge_fixed socioeconomic_joint_block - ses_family: 7.65 [3.81, 11.49] 0.275
+17:                exploratory                          C3 ridge_cv vs random_forest 2 x ridge_cv - random_forest: 0.67 [-0.33, 1.66] 0.292
+18:               confirmatory                          C3 ridge_cv vs random_forest 2 x ridge_cv - random_forest: 0.49 [-0.28, 1.27] 0.287
+19:  exploratory_without_spain                          C3 ridge_cv vs random_forest 2 x ridge_cv - random_forest: 0.45 [-0.45, 1.36] 0.293
+20: confirmatory_without_spain                          C3 ridge_cv vs random_forest 2 x ridge_cv - random_forest: 0.28 [-0.68, 1.23] 0.289
+                       version                       claim                                                                    weakest   srd
+                        <char>                      <char>                                                                     <char> <num>
+
+C1: plausible values in which every decisive comparison is supported (per plausible value, fold-level interval):
+                      version pv_all_supported_none pv_all_supported_open pv_all_supported_ratio
+                       <char>                 <int>                 <int>                  <int>
+1:                exploratory                     1                     0                      1
+2:               confirmatory                     0                     0                      0
+3:  exploratory_without_spain                     0                     0                      0
+4: confirmatory_without_spain                     0                     0                      0
+
+== PISA model agreement (initial learners; complete family as one unit; Rubin intervals)
+Covered comparisons among the 33 non-family predictors (each ordered pair, four learners): 224; pairs: IMMIG-LANGN 0.36; LANGN-ST001D01T 0.52; LANGN-SCH_STAFFSHORT 0.16; ISCEDD-LANGN 0.29; ISCEDD-ISCEDO 1.00; ISCEDL-ST001D01T 0.46; ISCEDL-LANGN 0.54; ISCEDO-LANGN 0.29; SCREADCOMP-SCREADDIFF 0.19; STIMREAD-TEACHSUP 0.19; STIMREAD-TEACHINT 0.28; METASUM-UNDREM 0.24; METASPAM-METASUM 0.16; TEACHINT-TEACHSUP 0.22; DIRINS-STIMREAD 0.20; DIRINS-TEACHSUP 0.36; ADAPTIVITY-STIMREAD 0.24; ADAPTIVITY-TEACHSUP 0.24; ADAPTIVITY-TEACHINT 0.24; ADAPTIVITY-DIRINS 0.17; ADAPTIVITY-PERFEED 0.25; PERFEED-STIMREAD 0.21; PERFEED-TEACHINT 0.17; MASTGOAL-WORKMAST 0.18; EFFORT1-EFFORT2 0.18; RESILIENCE-WORKMAST 0.16; SCH_EDUSHORT-SCH_STAFFSHORT 0.21; SCH_STUBEHA-SCH_TEACHBEHA 0.24
+Status changes of covered comparisons, none -> open -> ratio:
+    status_none status_ratio     N
+         <char>       <char> <int>
+1:         open         open   184
+2: contradicted         open    15
+3:    supported         open    15
+4: contradicted contradicted     5
+5:    supported    supported     5
+     rule contradictions_three contradictions_with_ridge detail
+   <char>                <int>                     <int> <char>
+1:   none                    0                         0   none
+2:   open                    0                         0   none
+3:  ratio                    0                         0   none
+Units in some learner's top five: certainty under each rule (below = units it leads, above = units leading it):
+          learner       unit below_none below_open below_ratio above_none above_open above_ratio
+           <char>     <char>      <int>      <int>       <int>      <int>      <int>       <int>
+ 1: random_forest    JOYREAD         27         27          27          3          3           3
+ 2:      ridge_cv    JOYREAD         18         18          18          4          4           4
+ 3:   ridge_fixed    JOYREAD         13         13          13          5          5           5
+ 4:       xgboost    JOYREAD         27         27          27          3          3           3
+ 5: random_forest   METASPAM         32         31          31          0          0           0
+ 6:      ridge_cv   METASPAM         33         32          32          0          0           0
+ 7:   ridge_fixed   METASPAM         33         32          33          0          0           0
+ 8:       xgboost   METASPAM         33         32          32          0          0           0
+ 9: random_forest    METASUM         31         30          30          2          1           1
+10:      ridge_cv    METASUM         29         28          28          1          0           0
+11:   ridge_fixed    METASUM         27         26          26          2          1           2
+12:       xgboost    METASUM         30         29          29          1          0           0
+13: random_forest SCREADCOMP         27         27          27          3          3           3
+14:      ridge_cv SCREADCOMP         28         28          28          1          1           1
+15:   ridge_fixed SCREADCOMP         26         26          26          2          2           2
+16:       xgboost SCREADCOMP         27         27          27          1          1           1
+17: random_forest  ST001D01T          1          1           1          7          7           7
+18:      ridge_cv  ST001D01T         24         23          23          2          2           2
+19:   ridge_fixed  ST001D01T         27         26          26          1          1           1
+20:       xgboost  ST001D01T         19         19          19          5          5           5
+21: random_forest ses_family         32         32          32          0          0           0
+22:      ridge_cv ses_family         30         30          30          1          1           1
+23:   ridge_fixed ses_family         31         31          31          1          1           1
+24:       xgboost ses_family         30         30          30          1          1           1
+          learner       unit below_none below_open below_ratio above_none above_open above_ratio
+           <char>     <char>      <int>      <int>       <int>      <int>      <int>       <int>
+Context: grade minus enjoyment of reading in linear regression 1.35 [0.69, 2.02], R^2 0.003 (covered: FALSE)
+
+== PISA tuned learners (100 evaluations)
+    admitted_rule      claim          learner_of               pair    r2                own               ratio                reverse   srd overlapping_index status_none     status_open
+           <char>     <char>              <char>             <char> <num>             <char>              <char>                 <char> <num>            <lgcl>      <char>          <char>
+ 1: default_10pct C1 analog:       xgboost_tuned     HOMEPOS - ESCS 0.553 1.39 [-0.51, 3.29]  0.23 [-2.57, 3.04]   -3.93 [-7.17, -0.68] 0.344              TRUE        open open (tie rule)
+ 2: default_10pct C1 analog:       xgboost_tuned   HOMEPOS - WEALTH 0.669 0.75 [-1.08, 2.58] -1.04 [-4.15, 2.07]   -3.29 [-6.26, -0.32] 0.344              TRUE        open open (tie rule)
+ 3: default_10pct C1 analog:       xgboost_tuned   HOMEPOS - HEDRES 0.366  2.33 [0.72, 3.93]   2.11 [0.42, 3.81]   -4.87 [-8.01, -1.72] 0.344              TRUE   supported open (tie rule)
+ 4: default_10pct C1 analog:       xgboost_tuned HOMEPOS - CULTPOSS 0.475  2.27 [0.79, 3.75]   1.99 [0.50, 3.48]   -4.81 [-7.82, -1.80] 0.344              TRUE   supported open (tie rule)
+ 5: default_10pct C1 analog:       xgboost_tuned   HOMEPOS - ICTRES 0.580  2.21 [0.65, 3.76]   1.87 [0.17, 3.57]   -4.75 [-7.82, -1.68] 0.344              TRUE   supported open (tie rule)
+ 6: default_10pct C1 analog:       xgboost_tuned   METASUM - UNDREM 0.238  1.44 [0.52, 2.36]  0.61 [-0.62, 1.85]   -3.71 [-5.46, -1.96] 0.344             FALSE   supported open (tie rule)
+ 7: default_10pct C2 analog:       xgboost_tuned METASPAM - METASUM 0.161  3.04 [1.96, 4.12]  0.77 [-0.66, 2.20]  -8.35 [-10.71, -5.99] 0.344             FALSE   supported open (tie rule)
+ 8:      points_5 C1 analog:       xgboost_tuned     HOMEPOS - ESCS 0.553 1.39 [-0.51, 3.29]  0.23 [-2.57, 3.04]   -3.93 [-7.17, -0.68] 0.344              TRUE        open open (tie rule)
+ 9:      points_5 C1 analog:       xgboost_tuned   HOMEPOS - WEALTH 0.669 0.75 [-1.08, 2.58] -1.04 [-4.15, 2.07]   -3.29 [-6.26, -0.32] 0.344              TRUE        open open (tie rule)
+10:      points_5 C1 analog:       xgboost_tuned   HOMEPOS - HEDRES 0.366  2.33 [0.72, 3.93]   2.11 [0.42, 3.81]   -4.87 [-8.01, -1.72] 0.344              TRUE   supported open (tie rule)
+11:      points_5 C1 analog:       xgboost_tuned HOMEPOS - CULTPOSS 0.475  2.27 [0.79, 3.75]   1.99 [0.50, 3.48]   -4.81 [-7.82, -1.80] 0.344              TRUE   supported open (tie rule)
+12:      points_5 C1 analog:       xgboost_tuned   HOMEPOS - ICTRES 0.580  2.21 [0.65, 3.76]   1.87 [0.17, 3.57]   -4.75 [-7.82, -1.68] 0.344              TRUE   supported open (tie rule)
+13:      points_5 C1 analog:       xgboost_tuned   METASUM - UNDREM 0.238  1.44 [0.52, 2.36]  0.61 [-0.62, 1.85]   -3.71 [-5.46, -1.96] 0.344             FALSE   supported open (tie rule)
+14:      points_5 C2 analog:       xgboost_tuned METASPAM - METASUM 0.161  3.04 [1.96, 4.12]  0.77 [-0.66, 2.20]  -8.35 [-10.71, -5.99] 0.344             FALSE   supported open (tie rule)
+15:      points_5 C2 analog: random_forest_tuned METASPAM - METASUM 0.161  3.78 [2.61, 4.94]  0.01 [-1.80, 1.83] -11.31 [-14.17, -8.46] 0.290             FALSE   supported open (tie rule)
+       status_ratio
+             <char>
+ 1: open (tie rule)
+ 2: open (tie rule)
+ 3:       supported
+ 4:       supported
+ 5: open (tie rule)
+ 6: open (tie rule)
+ 7: open (tie rule)
+ 8: open (tie rule)
+ 9: open (tie rule)
+10:       supported
+11:       supported
+12: open (tie rule)
+13: open (tie rule)
+14: open (tie rule)
+15: open (tie rule)
+   admitted_rule                                                                            claim     n n_covered      none   open  ratio
+          <char>                                                                           <char> <int>     <int>    <char> <char> <char>
+1: default_10pct                       C1 analog: tuned XGBoost top five in every plausible value   180         6      open   open   open
+2: default_10pct C2 analog: assessing credibility the largest predictor of every admitted learner    40         1 supported   open   open
+3:      points_5                       C1 analog: tuned XGBoost top five in every plausible value   180         6      open   open   open
+4:      points_5 C2 analog: assessing credibility the largest predictor of every admitted learner    80         2 supported   open   open
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                           not_supported_ratio
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <char>
+1: HOMEPOS - ST001D01T; HOMEPOS - ESCS; HOMEPOS - WEALTH; HOMEPOS - ICTRES; HOMEPOS - JOYREAD; HOMEPOS - UNDREM; HOMEPOS - EFFORT1; HOMEPOS - EFFORT2; METASUM - ST001D01T; METASUM - ESCS; METASUM - WEALTH; METASUM - JOYREAD; METASUM - UNDREM; SCREADCOMP - ST001D01T; SCREADCOMP - ESCS; SCREADCOMP - WEALTH; SCREADCOMP - JOYREAD; SCREADDIFF - ST001D01T; SCREADDIFF - ESCS; SCREADDIFF - WEALTH; SCREADDIFF - JOYREAD; SCREADDIFF - DIRINS; SCREADDIFF - EFFORT1; SCREADDIFF - EFFORT2
+2:                                                                                                                                                                                                                                                                                                                                                                                                                                                            xgboost_tuned METASPAM - METASUM
+3: HOMEPOS - ST001D01T; HOMEPOS - ESCS; HOMEPOS - WEALTH; HOMEPOS - ICTRES; HOMEPOS - JOYREAD; HOMEPOS - UNDREM; HOMEPOS - EFFORT1; HOMEPOS - EFFORT2; METASUM - ST001D01T; METASUM - ESCS; METASUM - WEALTH; METASUM - JOYREAD; METASUM - UNDREM; SCREADCOMP - ST001D01T; SCREADCOMP - ESCS; SCREADCOMP - WEALTH; SCREADCOMP - JOYREAD; SCREADDIFF - ST001D01T; SCREADDIFF - ESCS; SCREADDIFF - WEALTH; SCREADDIFF - JOYREAD; SCREADDIFF - DIRINS; SCREADDIFF - EFFORT1; SCREADDIFF - EFFORT2
+4:                                                                                                                                                                                                                                                                                                                                                                                                                    xgboost_tuned METASPAM - METASUM; random_forest_tuned METASPAM - METASUM
+Pairwise R^2 of leads quoted in D.12 (tie rule covers R^2 >= .16):
+               learner          a       b          r2
+                <char>     <char>  <char>       <num>
+1:       xgboost_tuned SCREADDIFF  WEALTH 0.003304654
+2:       xgboost_tuned   METASPAM HOMEPOS 0.021800217
+3: random_forest_tuned    JOYREAD  UNDREM 0.041599755
+4:       xgboost_tuned SCREADDIFF JOYREAD 0.045063299
+Tuned model-agreement analogue, complete family as one unit (34 units): covered comparisons 112
+     rule contradictions detail
+   <char>          <int> <char>
+1:   none              0   none
+2:   open              0   none
+3:  ratio              0   none
+               learner       unit below_none below_open below_ratio above_none above_open above_ratio
+                <char>     <char>      <int>      <int>       <int>      <int>      <int>       <int>
+1: random_forest_tuned    JOYREAD         27         27          27          3          3           3
+2:       xgboost_tuned    JOYREAD         22         22          22          2          2           2
+3: random_forest_tuned SCREADDIFF         26         26          26          3          3           3
+4:       xgboost_tuned SCREADDIFF         24         24          24          2          2           2
+Tuned model-agreement analogue, 41 single predictors, overlapping indices open (E3) (41 units): covered comparisons 172
+     rule contradictions detail
+   <char>          <int> <char>
+1:   none              0   none
+2:   open              0   none
+3:  ratio              0   none
+               learner       unit below_none below_open below_ratio above_none above_open above_ratio
+                <char>     <char>      <int>      <int>       <int>      <int>      <int>       <int>
+1: random_forest_tuned    HOMEPOS          0          0           0          0          0           0
+2:       xgboost_tuned    HOMEPOS          0          0           0          0          0           0
+3: random_forest_tuned    JOYREAD         27         27          27          2          2           2
+4:       xgboost_tuned    JOYREAD         22         22          22          1          1           1
+5: random_forest_tuned SCREADDIFF         26         26          26          2          2           2
+6:       xgboost_tuned SCREADDIFF         24         24          24          1          1           1
+7: random_forest_tuned     UNDREM         25         25          25          2          1           1
+8:       xgboost_tuned     UNDREM          3          3           3          4          3           3
+
+== Largest factor of the standard error at which each deciding status holds
+            application                        claim                                                 comparison                                      version    r2 within_correlated_pair rule_factor
+                 <char>                       <char>                                                     <char>                                       <char> <num>                 <lgcl>       <num>
+ 1:               SHILD                Statement (a)                                A2 - 2 x M8 (binding of 50) (i) 10 folds of the article; primary run, 20 0.047                  FALSE           2
+ 2:               SHILD                Statement (a)                               A2 - 2 x E17 (binding of 50) (i) 10 folds of the article; csdg_importance 0.010                  FALSE           2
+ 3:               SHILD                Statement (a)                                D2 - 2 x M8 (binding of 50) (ii) 10 x 10 repeated cross-validation; csdg 0.037                  FALSE           2
+ 4:               SHILD                Statement (a)                                D2 - 2 x M8 (binding of 50) (ii) 10 x 10 repeated cross-validation; csdg 0.037                  FALSE           2
+ 5:               SHILD Statement (a); stronger clai                                                A2 - 2 x C1 (i) 10 folds of the article; primary run, 20 0.211                   TRUE           3
+ 6:               SHILD Statement (a); stronger clai                                               A2 - 2 x F15 (i) 10 folds of the article; primary run, 20 0.264                   TRUE           3
+ 7:               SHILD Statement (a); stronger clai                                                A2 - 2 x C1 (i) 10 folds of the article; csdg_importance 0.211                   TRUE           3
+ 8:               SHILD Statement (a); stronger clai                                               A2 - 2 x F15 (i) 10 folds of the article; csdg_importance 0.264                   TRUE           3
+ 9:               SHILD Statement (a); stronger clai                                                A2 - 2 x C1 (ii) 10 x 10 repeated cross-validation; csdg 0.211                   TRUE           3
+10:               SHILD Statement (a); stronger clai                                               A2 - 2 x F15 (ii) 10 x 10 repeated cross-validation; csdg 0.264                   TRUE           3
+11:               SHILD Statement (a); stronger clai                                                A2 - 2 x C1 (ii) 10 x 10 repeated cross-validation; csdg 0.211                   TRUE           3
+12:               SHILD Statement (a); stronger clai                                               A2 - 2 x F15 (ii) 10 x 10 repeated cross-validation; csdg 0.264                   TRUE           3
+13:               SHILD               stronger claim                                   A2 - D2 (decisive, open) (i) 10 folds of the article; csdg_importance 0.067                  FALSE           2
+14:               SHILD               stronger claim                                   A2 - D2 (decisive, open) (i) 10 folds of the article; primary run, 2  0.067                  FALSE           2
+15:               SHILD               stronger claim                                   A2 - D2 (decisive, open) (ii) 10 x 10 repeated cross-validation; csdg 0.067                  FALSE           2
+16:               SHILD               stronger claim                                   A2 - D2 (decisive, open) (ii) 10 x 10 repeated cross-validation; csdg 0.067                  FALSE           2
+17:          SHILD (K1)                   K1 (Brier)                                                A2 - 2 x C1                      random forest, 10 folds 0.211                   TRUE           3
+18:          SHILD (K1)                   K1 (Brier)                                               A2 - 2 x F15                      random forest, 10 folds 0.264                   TRUE           3
+19:          SHILD (K1)                   K1 (Brier)                                   A2 - D2 (decisive, open)                      random forest, 10 folds 0.067                  FALSE           2
+20:                PISA  C2 with the complete family                          ridge_fixed METASPAM - ses_family                                  exploratory 0.032                  FALSE           2
+21:                PISA                           C4     ridge_fixed socioeconomic_joint_block - 2 x ses_family                                  exploratory 1.000                   TRUE           3
+22:                PISA  C2 with the complete family                          ridge_fixed METASPAM - ses_family                                 confirmatory 0.032                  FALSE           2
+23:                PISA                           C4     ridge_fixed socioeconomic_joint_block - 2 x ses_family                                 confirmatory 1.000                   TRUE           3
+24:                PISA  C2 with the complete family                          ridge_fixed METASPAM - ses_family                    exploratory_without_spain 0.032                  FALSE           2
+25:                PISA                           C4     ridge_fixed socioeconomic_joint_block - 2 x ses_family                    exploratory_without_spain 1.000                   TRUE           3
+26:                PISA  C2 with the complete family                          ridge_fixed METASPAM - ses_family                   confirmatory_without_spain 0.032                  FALSE           2
+27:                PISA                           C4     ridge_fixed socioeconomic_joint_block - 2 x ses_family                   confirmatory_without_spain 1.000                   TRUE           3
+28:                PISA                           C5 random_forest ALE q90 - q10 against 10 points (binding lea                                  exploratory    NA                  FALSE           2
+29:                PISA                           C5 ridge_cv ALE q90 - q10 against 10 points (binding learner)                                 confirmatory    NA                  FALSE           2
+30:                PISA                           C5 random_forest ALE q90 - q10 against 10 points (binding lea                    exploratory_without_spain    NA                  FALSE           2
+31:                PISA                           C5 random_forest ALE q90 - q10 against 10 points (binding lea                   confirmatory_without_spain    NA                  FALSE           2
+32:                PISA                           C1                xgboost SCREADDIFF - UNDREM (weakest, open)                                  exploratory 0.013                  FALSE           2
+33:                PISA                           C1                xgboost SCREADDIFF - UNDREM (weakest, open)                                 confirmatory 0.014                  FALSE           2
+34:                PISA                           C1                xgboost SCREADDIFF - UNDREM (weakest, open)                    exploratory_without_spain 0.013                  FALSE           2
+35:                PISA                           C1                xgboost SCREADDIFF - UNDREM (weakest, open)                   confirmatory_without_spain 0.014                  FALSE           2
+36:                PISA                           C2                ridge_fixed METASPAM - ESCS (weakest, open)                                  exploratory 0.032                  FALSE           2
+37:                PISA                           C2             ridge_fixed METASPAM - HOMEPOS (weakest, open)                                 confirmatory 0.018                  FALSE           2
+38:                PISA                           C2                ridge_fixed METASPAM - ESCS (weakest, open)                    exploratory_without_spain 0.032                  FALSE           2
+39:                PISA                           C2             ridge_fixed METASPAM - HOMEPOS (weakest, open)                   confirmatory_without_spain 0.018                  FALSE           2
+40:                PISA                           C3 ridge_cv vs random_forest 2 x ridge_cv - random_forest (we                                  exploratory    NA                  FALSE           2
+41:                PISA                           C3 ridge_cv vs random_forest 2 x ridge_cv - random_forest (we                                 confirmatory    NA                  FALSE           2
+42:                PISA                           C3 ridge_cv vs random_forest 2 x ridge_cv - random_forest (we                    exploratory_without_spain    NA                  FALSE           2
+43:                PISA                           C3 ridge_cv vs random_forest 2 x ridge_cv - random_forest (we                   confirmatory_without_spain    NA                  FALSE           2
+44:                PISA                           C2                         ridge_fixed METASPAM - 2 x METASUM                                  exploratory 0.161                   TRUE           3
+45:                PISA  C2 with the complete family                         ridge_fixed METASPAM - 2 x METASUM                                  exploratory 0.161                   TRUE           3
+46:                PISA model agreement (initial lea ridge_fixed LANGN - 2 x IMMIG (contradicts IMMIG over LANG                                  exploratory 0.355                   TRUE           3
+47:                PISA model agreement (initial lea                              ridge_fixed LANGN - 2 x IMMIG                                  exploratory 0.355                   TRUE           3
+48:                PISA model agreement (initial lea                     ridge_fixed LANGN - 2 x SCH_STAFFSHORT                                  exploratory 0.165                   TRUE           3
+49:                PISA model agreement (initial lea ridge_fixed METASPAM - 2 x METASUM (contradicts METASUM ov                                  exploratory 0.161                   TRUE           3
+50:                PISA model agreement (initial lea                         ridge_fixed METASPAM - 2 x METASUM                                  exploratory 0.161                   TRUE           3
+51:                PISA model agreement (initial lea ridge_fixed LANGN - 2 x SCH_STAFFSHORT (contradicts SCH_ST                                  exploratory 0.165                   TRUE           3
+52:                PISA model agreement (initial lea  ridge_cv LANGN - 2 x IMMIG (contradicts IMMIG over LANGN)                                  exploratory 0.355                   TRUE           3
+53:                PISA model agreement (initial lea                                 ridge_cv LANGN - 2 x IMMIG                                  exploratory 0.355                   TRUE           3
+54:                PISA model agreement (initial lea                        ridge_cv LANGN - 2 x SCH_STAFFSHORT                                  exploratory 0.165                   TRUE           3
+55:                PISA model agreement (initial lea ridge_cv LANGN - 2 x SCH_STAFFSHORT (contradicts SCH_STAFF                                  exploratory 0.165                   TRUE           3
+56: PISA tuned learners                    C1 analog                         xgboost_tuned HOMEPOS - 2 x HEDRES          exploratory, admitted default_10pct 0.366                   TRUE           3
+57: PISA tuned learners                    C1 analog                       xgboost_tuned HOMEPOS - 2 x CULTPOSS          exploratory, admitted default_10pct 0.475                   TRUE           3
+58: PISA tuned learners                    C1 analog                         xgboost_tuned HOMEPOS - 2 x HEDRES               exploratory, admitted points_5 0.366                   TRUE           3
+59: PISA tuned learners                    C1 analog                       xgboost_tuned HOMEPOS - 2 x CULTPOSS               exploratory, admitted points_5 0.475                   TRUE           3
+60: PISA tuned learners block versus complete family                      xgboost_tuned block - complete family                                  exploratory 1.000                   TRUE           3
+61: PISA tuned learners                    C4 analog random_forest_tuned block - 2 x complete family (C4 analog                                  exploratory 1.000                   TRUE           3
+            application                        claim                                                 comparison                                      version    r2 within_correlated_pair rule_factor
+                 <char>                       <char>                                                     <char>                                       <char> <num>                 <lgcl>       <num>
+            status                                 value largest_factor                                                                   note
+            <char>                                <char>          <num>                                                                 <char>
+ 1:      supported               0.0349 [0.0195, 0.0502]           4.41                 the claim holds up to this factor (all 50 comparisons)
+ 2:      supported               0.0379 [0.0225, 0.0533]           4.79                 the claim holds up to this factor (all 50 comparisons)
+ 3:      supported               0.0250 [0.0148, 0.0352]           4.70                 the claim holds up to this factor (all 50 comparisons)
+ 4:      supported               0.0250 [0.0173, 0.0328]           6.21                 the claim holds up to this factor (all 50 comparisons)
+ 5:      supported               0.0459 [0.0305, 0.0612]           8.75 ratio comparison; under the final rule it also decides the stronger cl
+ 6:      supported               0.0451 [0.0303, 0.0598]           8.95 ratio comparison; under the final rule it also decides the stronger cl
+ 7:      supported               0.0464 [0.0306, 0.0621]           8.61 ratio comparison; under the final rule it also decides the stronger cl
+ 8:      supported               0.0456 [0.0304, 0.0607]           8.81 ratio comparison; under the final rule it also decides the stronger cl
+ 9:      supported               0.0460 [0.0308, 0.0613]           8.83 ratio comparison; under the final rule it also decides the stronger cl
+10:      supported               0.0452 [0.0309, 0.0596]           9.23 ratio comparison; under the final rule it also decides the stronger cl
+11:      supported               0.0460 [0.0345, 0.0576]          11.66 ratio comparison; under the final rule it also decides the stronger cl
+12:      supported               0.0452 [0.0343, 0.0561]          12.19 ratio comparison; under the final rule it also decides the stronger cl
+13:           open              0.0105 [-0.0074, 0.0285]             NA       open at the rule's factor; supported only below a factor of 1.06
+14:           open              0.0097 [-0.0087, 0.0280]             NA       open at the rule's factor; supported only below a factor of 0.94
+15:           open              0.0101 [-0.0005, 0.0207]             NA       open at the rule's factor; supported only below a factor of 1.71
+16:           open              0.0101 [-0.0039, 0.0241]             NA       open at the rule's factor; supported only below a factor of 1.29
+17: supported unle 0.0094; lower limit -0.0031 to 0.0055           7.14 largest factor with the smallest standard error the aggregates allow;
+18: supported unle 0.0086; lower limit -0.0038 to 0.0048           6.61 largest factor with the smallest standard error the aggregates allow;
+19:           open              0.0019 [-0.0016, 0.0054]             NA       open at the rule's factor; supported only below a factor of 0.96
+20:      supported                     2.30 [1.43, 3.18]           5.70                                        fold-level: largest factor 8.20
+21:      supported                    8.02 [3.95, 12.08]           6.09                                        fold-level: largest factor 8.14
+22:      supported                     1.94 [0.67, 3.22]           2.64                                        fold-level: largest factor 3.37
+23:      supported                    7.89 [4.64, 11.14]           8.46                                       fold-level: largest factor 12.56
+24:      supported                     2.41 [1.53, 3.28]           6.21                                        fold-level: largest factor 8.77
+25:      supported                    7.79 [3.86, 11.71]           5.95                                        fold-level: largest factor 7.95
+26:      supported                     2.01 [0.69, 3.33]           2.65                                        fold-level: largest factor 3.31
+27:      supported                    7.65 [3.81, 11.49]           6.56                                        fold-level: largest factor 8.99
+28:      supported                     40.3 [35.9, 44.6]          14.67                                       fold-level: largest factor 18.09
+29:      supported                     54.9 [49.1, 60.7]          18.97                                       fold-level: largest factor 25.31
+30:      supported                     39.6 [36.2, 43.0]          17.69                                       fold-level: largest factor 23.18
+31:      supported                     38.8 [35.1, 42.5]          16.23                                       fold-level: largest factor 20.33
+32:           open                    0.58 [-0.06, 1.23]             NA                                              open at every factor >= 1
+33:           open                    0.43 [-0.26, 1.13]             NA                                              open at every factor >= 1
+34:           open                    0.53 [-0.11, 1.17]             NA                                              open at every factor >= 1
+35:           open                    0.40 [-0.28, 1.07]             NA                                              open at every factor >= 1
+36:           open                    0.33 [-2.65, 3.32]             NA                                              open at every factor >= 1
+37:           open                    0.22 [-2.82, 3.27]             NA                                              open at every factor >= 1
+38:           open                    0.20 [-2.94, 3.33]             NA                                              open at every factor >= 1
+39:           open                    0.44 [-2.32, 3.19]             NA                                              open at every factor >= 1
+40:           open                    0.67 [-0.33, 1.66]             NA                                              open at every factor >= 1
+41:           open                    0.49 [-0.28, 1.27]             NA                                              open at every factor >= 1
+42:           open                    0.45 [-0.45, 1.36]             NA                                              open at every factor >= 1
+43:           open                    0.28 [-0.68, 1.23]             NA                                              open at every factor >= 1
+44:      supported                     1.52 [0.35, 2.70]           3.23                               final rule: open (tie rule) -> supported
+45:      supported                     1.52 [0.35, 2.70]           3.23                               final rule: open (tie rule) -> supported
+46:   contradicted                     1.17 [0.63, 1.71]           5.18                            final rule: open (tie rule) -> contradicted
+47:      supported                     1.17 [0.63, 1.71]           5.18                               final rule: open (tie rule) -> supported
+48:      supported                     1.28 [0.78, 1.77]           6.37                               final rule: open (tie rule) -> supported
+49:   contradicted                     1.52 [0.35, 2.70]           3.23                            final rule: open (tie rule) -> contradicted
+50:      supported                     1.52 [0.35, 2.70]           3.23                               final rule: open (tie rule) -> supported
+51:   contradicted                     1.28 [0.78, 1.77]           6.37                            final rule: open (tie rule) -> contradicted
+52:   contradicted                     0.96 [0.42, 1.50]           3.88                            final rule: open (tie rule) -> contradicted
+53:      supported                     0.96 [0.42, 1.50]           3.88                               final rule: open (tie rule) -> supported
+54:      supported                     1.15 [0.71, 1.59]           6.23                               final rule: open (tie rule) -> supported
+55:   contradicted                     1.15 [0.71, 1.59]           6.23                            final rule: open (tie rule) -> contradicted
+56:      supported                     2.11 [0.42, 3.81]           3.15                               final rule: open (tie rule) -> supported
+57:      supported                     1.99 [0.50, 3.48]           3.34                               final rule: open (tie rule) -> supported
+58:      supported                     2.11 [0.42, 3.81]           3.15                               final rule: open (tie rule) -> supported
+59:      supported                     1.99 [0.50, 3.48]           3.34                               final rule: open (tie rule) -> supported
+60:      supported                     3.17 [0.66, 5.68]           3.43                                group comparison (outside the tie rule)
+61:   contradicted                  -6.02 [-8.29, -3.74]           7.81                                group comparison (outside the tie rule)
+            status                                 value largest_factor                                                                   note
+            <char>                                <char>          <num>                                                                 <char>
+
+== Claims and properties under each rule (none: no tie rule; open: earlier rule; ratio: final rule)
+            application                                    claim                                                               property status_none status_open status_ratio
+                 <char>                                   <char>                                                                 <char>      <char>      <char>       <char>
+ 1:               SHILD                           stronger claim G2 content, (i) 10 folds of the article; csdg_importance(), 20 permuta        open        open         open
+ 2:               SHILD                           stronger claim G2 content, (i) 10 folds of the article; primary run, 2 x 10 permutati        open        open         open
+ 3:               SHILD                           stronger claim G2 content, (ii) 10 x 10 repeated cross-validation; csdg_importance(),        open        open         open
+ 4:               SHILD                           stronger claim G2 content, (ii) 10 x 10 repeated cross-validation; csdg_importance(),        open        open         open
+ 5:          SHILD (K1)                                K1, brier                                                             G2 content        open        open         open
+ 6:          SHILD (K1)                             K1, log_loss                                                             G2 content        open        open         open
+ 7:                PISA                                       C1                          all decisive comparisons, exploratory (Rubin)        open        open         open
+ 8:                PISA                                       C2                          all decisive comparisons, exploratory (Rubin)        open        open         open
+ 9:                PISA              C2 with the complete family                          all decisive comparisons, exploratory (Rubin)        open        open         open
+10:                PISA                                       C4                          all decisive comparisons, exploratory (Rubin)   supported   supported    supported
+11:                PISA                                       C1                         all decisive comparisons, confirmatory (Rubin)        open        open         open
+12:                PISA                                       C2                         all decisive comparisons, confirmatory (Rubin)        open        open         open
+13:                PISA              C2 with the complete family                         all decisive comparisons, confirmatory (Rubin)        open        open         open
+14:                PISA                                       C4                         all decisive comparisons, confirmatory (Rubin)   supported   supported    supported
+15:                PISA                                       C1            all decisive comparisons, exploratory_without_spain (Rubin)        open        open         open
+16:                PISA                                       C2            all decisive comparisons, exploratory_without_spain (Rubin)        open        open         open
+17:                PISA              C2 with the complete family            all decisive comparisons, exploratory_without_spain (Rubin)        open        open         open
+18:                PISA                                       C4            all decisive comparisons, exploratory_without_spain (Rubin)   supported   supported    supported
+19:                PISA                                       C1           all decisive comparisons, confirmatory_without_spain (Rubin)        open        open         open
+20:                PISA                                       C2           all decisive comparisons, confirmatory_without_spain (Rubin)        open        open         open
+21:                PISA              C2 with the complete family           all decisive comparisons, confirmatory_without_spain (Rubin)        open        open         open
+22:                PISA                                       C4           all decisive comparisons, confirmatory_without_spain (Rubin)   supported   supported    supported
+23:                PISA                                       C3                          all decisive comparisons, exploratory (Rubin)        open        open         open
+24:                PISA                                       C3                         all decisive comparisons, confirmatory (Rubin)        open        open         open
+25:                PISA                                       C3            all decisive comparisons, exploratory_without_spain (Rubin)        open        open         open
+26:                PISA                                       C3           all decisive comparisons, confirmatory_without_spain (Rubin)        open        open         open
+27:                PISA                                       C2                              per learner, xgboost, exploratory (Rubin)   supported        open         open
+28:                PISA              C2 with the complete family                              per learner, xgboost, exploratory (Rubin)   supported        open         open
+29:                PISA                                       C2                        per learner, random_forest, exploratory (Rubin)   supported        open         open
+30:                PISA              C2 with the complete family                        per learner, random_forest, exploratory (Rubin)        open        open         open
+31:                PISA                                       C2                          per learner, ridge_fixed, exploratory (Rubin)        open        open         open
+32:                PISA              C2 with the complete family                          per learner, ridge_fixed, exploratory (Rubin)   supported        open    supported
+33:                PISA                                       C2                             per learner, ridge_cv, exploratory (Rubin)   supported        open         open
+34:                PISA              C2 with the complete family                             per learner, ridge_cv, exploratory (Rubin)   supported        open         open
+35:                PISA                                       C2                             per learner, xgboost, confirmatory (Rubin)   supported   supported    supported
+36:                PISA              C2 with the complete family                             per learner, xgboost, confirmatory (Rubin)   supported   supported    supported
+37:                PISA                                       C2                       per learner, random_forest, confirmatory (Rubin)   supported   supported    supported
+38:                PISA              C2 with the complete family                       per learner, random_forest, confirmatory (Rubin)        open        open         open
+39:                PISA                                       C2                         per learner, ridge_fixed, confirmatory (Rubin)        open        open         open
+40:                PISA              C2 with the complete family                         per learner, ridge_fixed, confirmatory (Rubin)   supported   supported    supported
+41:                PISA                                       C2                            per learner, ridge_cv, confirmatory (Rubin)   supported   supported    supported
+42:                PISA              C2 with the complete family                            per learner, ridge_cv, confirmatory (Rubin)   supported   supported    supported
+43:                PISA                                       C2                per learner, xgboost, exploratory_without_spain (Rubin)   supported        open         open
+44:                PISA              C2 with the complete family                per learner, xgboost, exploratory_without_spain (Rubin)   supported        open         open
+45:                PISA                                       C2          per learner, random_forest, exploratory_without_spain (Rubin)   supported        open         open
+46:                PISA              C2 with the complete family          per learner, random_forest, exploratory_without_spain (Rubin)        open        open         open
+47:                PISA                                       C2            per learner, ridge_fixed, exploratory_without_spain (Rubin)        open        open         open
+48:                PISA              C2 with the complete family            per learner, ridge_fixed, exploratory_without_spain (Rubin)   supported        open         open
+49:                PISA                                       C2               per learner, ridge_cv, exploratory_without_spain (Rubin)   supported        open         open
+50:                PISA              C2 with the complete family               per learner, ridge_cv, exploratory_without_spain (Rubin)   supported        open         open
+51:                PISA                                       C2               per learner, xgboost, confirmatory_without_spain (Rubin)   supported   supported    supported
+52:                PISA              C2 with the complete family               per learner, xgboost, confirmatory_without_spain (Rubin)   supported   supported    supported
+53:                PISA                                       C2         per learner, random_forest, confirmatory_without_spain (Rubin)   supported   supported    supported
+54:                PISA              C2 with the complete family         per learner, random_forest, confirmatory_without_spain (Rubin)        open        open         open
+55:                PISA                                       C2           per learner, ridge_fixed, confirmatory_without_spain (Rubin)        open        open         open
+56:                PISA              C2 with the complete family           per learner, ridge_fixed, confirmatory_without_spain (Rubin)   supported   supported    supported
+57:                PISA                                       C2              per learner, ridge_cv, confirmatory_without_spain (Rubin)   supported   supported    supported
+58:                PISA              C2 with the complete family              per learner, ridge_cv, confirmatory_without_spain (Rubin)   supported   supported    supported
+59:                PISA       model agreement (initial learners)                                                     G6a models (Rubin)        open        open         open
+60: PISA tuned learners                                C1 analog                        analogue status (Rubin), admitted default_10pct        open        open         open
+61: PISA tuned learners                                C2 analog                        analogue status (Rubin), admitted default_10pct   supported        open         open
+62: PISA tuned learners                                C1 analog                             analogue status (Rubin), admitted points_5        open        open         open
+63: PISA tuned learners                                C2 analog                             analogue status (Rubin), admitted points_5   supported        open         open
+64: PISA tuned learners model-agreement analogue (5-point tolera                        G6a models (Rubin), complete family as one unit        open        open         open
+65: PISA tuned learners model-agreement analogue (5-point tolera     G6a models (Rubin), 41 single predictors, overlapping indices open        open        open         open
+            application                                    claim                                                               property status_none status_open status_ratio
+                 <char>                                   <char>                                                                 <char>      <char>      <char>       <char>
+
+Covered comparisons whose status differs between the earlier rule (open) and the final rule (ratio): 24 of 555

@@ -1,0 +1,17 @@
+learner,largest_decrease_single_fold,largest_decrease_fold_averaged,version
+random_forest,0,0,exploratory
+ridge_cv,0,0,exploratory
+ridge_fixed,0,0,exploratory
+xgboost,0.0602273591997999,0.015725181249957,exploratory
+random_forest,0,0,confirmatory
+ridge_cv,0,0,confirmatory
+ridge_fixed,0,0,confirmatory
+xgboost,0.0795602982435995,0.0252471990265608,confirmatory
+random_forest,0,0,exploratory_without_spain
+ridge_cv,0,0,exploratory_without_spain
+ridge_fixed,0,0,exploratory_without_spain
+xgboost,0.0499698154643991,0.0215106089535126,exploratory_without_spain
+random_forest,0,0,confirmatory_without_spain
+ridge_cv,0,0,confirmatory_without_spain
+ridge_fixed,0,0,confirmatory_without_spain
+xgboost,0.0848509362862,0.0377322615644609,confirmatory_without_spain

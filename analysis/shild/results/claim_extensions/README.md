@@ -55,6 +55,19 @@ Recursive feature elimination with XGBoost (summed gain per item, 20% of the ite
 inside each training fold, from all candidate variables of the survey (use or selection flag in the dictionary, without
 identifiers, outcome, and weight), compared with the fixed 27 items; both with the same simple preprocessing.
 
+Version 1.0.8 replaces name-prefix matching with the term assignment from R's model matrix. For example,
+a response level of item J1 can have the same printed column name as the distinct item J14. The assignment
+links the 527 columns to 145 source items before columns receive unique identifiers. The fixed set uses 133
+columns from 27 items. In each arm, variables with at most 15 observed values and strings are treated as
+categorical using the full analytic sample to define levels. XGBoost handles missing values. The model fits
+and elimination steps use only the training rows. The primary 27-item analysis uses different preprocessing.
+
+Run `Rscript analysis/shild/claim_extensions.R --part=selection --workers=1` from the compendium root
+after preparing the Dryad inputs. This step uses data.table and xgboost. It recreates the stratified tenfold
+assignment with seed 20260714 and checks it against the primary assignment if available. The stored
+results were computed in R 4.5.1 with xgboost 1.7.11.1 and data.table 1.18.6.1. Eight elimination fits
+and two evaluation fits per fold give 100 fits. The accompanying session record covers this corrected run.
+
 | File | Columns |
 |---|---|
 | `selection_fold_results.csv` | per fold: number of candidates, elimination steps, held-out AUC and log loss for the nested selection and the fixed items, Jaccard overlap of the selected items with the 27, whether A2 and D2 were selected |

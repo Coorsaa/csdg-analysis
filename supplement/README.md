@@ -5,15 +5,16 @@ Claim-Scoped Diagnostic Gates for Interpretable Machine Learning in Psychology*:
 and 27 aggregate diagnostic tables on calibration, subgroup comparisons, one- and two-dimensional ALE, aggregate ICE,
 and prediction multiplicity for SHILD and PISA (15 components per study). `computational_supplement.pdf` (also
 distributed as `publication.pdf`) assembles the components into a captioned reading copy with 28 figures, numbered
-CS1–CS28 so that they are distinct from the figures of the online supplement (S1, S2, ...).
+CS1–CS28 so that they are distinct from the figures of the article.
+
+The [editable claim record](claim_record_template.csv) provides a form for a new conclusion. The [claim register](article_claim_records.csv) and [evidence index](article_evidence_index.csv) locate the decisions and results discussed in the article. The [SHILD](shild_predictor_dictionary.csv) and [PISA](pisa_predictor_dictionary.csv) dictionaries give the analyzed measures. [Country counts](pisa_country_counts.csv) describe the PISA samples. The 28-figure atlas is optional technical material.
 
 ## Files
 
 - `computational_supplement.pdf`: the assembled supplement; `publication.tex` is its LaTeX source, written by
   `assemble_publication.py`.
 - `shild/`, `pisa/`: figure components (PDF and PNG) and their source tables.
-- `plot_data/`: SHILD decile and kernel-width summaries of the 300-case local-fidelity evaluation (the decile summary
-  underlies Figure S1 of the online supplement; the kernel-width summary is not shown as a figure in the article).
+- `plot_data/`: SHILD decile and kernel-width summaries of the 300-case local-fidelity evaluation (the two summaries support the local-fidelity sensitivity analysis).
   Points are medians of within-case medians over 20 repetitions; whiskers are 25th and 75th percentiles across cases,
   not confidence intervals.
 - `FIGURE_MANIFEST.csv`: components, panel order, dimensions, source tables, and uncertainty semantics.

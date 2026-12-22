@@ -469,6 +469,33 @@
   list(comparison = comparison[], country_summary = country_summary[])
 }
 
+.analysis_pisa_matched_summary = function(matched_country_exclusion, n_students, repetitions) {
+  if (nrow(matched_country_exclusion$summary) != 32L ||
+      any(matched_country_exclusion$summary$n_matched_repetitions != repetitions)) {
+    stop("The PV1 matched country-exclusion control is incomplete.", call. = FALSE)
+  }
+  # Training sizes are recorded per repetition. Match them to the country summaries only after
+  # checking that each country has a single design and all its repetitions are distinct.
+  matched_sizes = matched_country_exclusion$per_repetition[, .(
+    n_matched_repetitions = .N, distinct_repetitions = uniqueN(matched_repetition, na.rm = TRUE)
+  ), by = .(held_out_group, loss, n_assessment, n_reference_analysis, n_candidate_other_setting,
+    n_matched_exclusion_analysis)]
+  if (anyNA(matched_sizes) || anyDuplicated(matched_sizes$held_out_group) ||
+      any(matched_sizes$distinct_repetitions != matched_sizes$n_matched_repetitions) ||
+      any(matched_sizes$n_reference_analysis != matched_sizes$n_matched_exclusion_analysis) ||
+      any(matched_sizes$n_candidate_other_setting + matched_sizes$n_assessment != n_students)) {
+    stop("Inconsistent PISA matched-control repetitions or training sizes.", call. = FALSE)
+  }
+  matched_summary = merge(
+    matched_country_exclusion$summary, matched_sizes[, !"distinct_repetitions"],
+    by = c("held_out_group", "loss", "n_assessment", "n_matched_repetitions"), all = TRUE, sort = FALSE
+  )
+  if (nrow(matched_summary) != 32L || anyNA(matched_summary$n_reference_analysis)) {
+    stop("PISA matched-control training sizes do not match the 32 country summaries.", call. = FALSE)
+  }
+  matched_summary[]
+}
+
 .analysis_pisa_matched_control_contrasts = function(loco_comparison, matched_summary) {
   loco = copy(as.data.table(loco_comparison))
   matched = copy(as.data.table(matched_summary))

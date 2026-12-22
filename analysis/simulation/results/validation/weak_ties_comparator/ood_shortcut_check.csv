@@ -1,0 +1,2 @@
+learner,check,max_abs_difference
+xgboost,loss matrix against direct prediction,0

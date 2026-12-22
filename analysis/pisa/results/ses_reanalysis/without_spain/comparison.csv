@@ -1,0 +1,112 @@
+stage,claim,quantity,original,without_spain,changed
+exploratory,sample,students,48000,46500,
+exploratory,sample,countries,32,31,
+exploratory,sample,schools,9366,8588,
+exploratory,admission,XGBoost: mean held-out RMSE,72.1017,72.2795,
+exploratory,admission,random forest: mean held-out RMSE,72.8048,72.9687,
+exploratory,admission,linear regression: mean held-out RMSE,73.2516,73.2999,
+exploratory,admission,ridge regression: mean held-out RMSE,73.6035,73.6416,
+exploratory,admission,model without predictors: mean held-out RMSE,101.3072,101.5711,
+exploratory,admission,random forest: RMSE minus XGBoost,0.7031,0.6892,
+exploratory,admission,random forest: admitted (at most 5 points above XGBoost),TRUE,TRUE,FALSE
+exploratory,admission,linear regression: RMSE minus XGBoost,1.1499,1.0204,
+exploratory,admission,linear regression: admitted (at most 5 points above XGBoost),TRUE,TRUE,FALSE
+exploratory,admission,ridge regression: RMSE minus XGBoost,1.5018,1.3622,
+exploratory,admission,ridge regression: admitted (at most 5 points above XGBoost),TRUE,TRUE,FALSE
+exploratory,C1,plausible values in which the named five are XGBoost's top five (of 10),10,10,
+exploratory,C1,smallest PFI gap between XGBoost's fifth and sixth predictor across plausible values (RMSE points),0.4723,0.4324,
+exploratory,C1,met,TRUE,TRUE,FALSE
+exploratory,C2,XGBoost: assessing credibility largest on average,TRUE,TRUE,FALSE
+exploratory,C2,XGBoost: lead of assessing credibility over the second predictor on average (RMSE points),4.2303,4.1601,
+exploratory,C2,XGBoost: plausible values in which assessing credibility is largest (of 10),10,10,
+exploratory,C2,random forest: assessing credibility largest on average,TRUE,TRUE,FALSE
+exploratory,C2,random forest: lead of assessing credibility over the second predictor on average (RMSE points),2.6188,2.5149,
+exploratory,C2,random forest: plausible values in which assessing credibility is largest (of 10),10,10,
+exploratory,C2,linear regression: assessing credibility largest on average,TRUE,TRUE,FALSE
+exploratory,C2,linear regression: lead of assessing credibility over the second predictor on average (RMSE points),0.3334,0.1958,
+exploratory,C2,linear regression: plausible values in which assessing credibility is largest (of 10),9,9,
+exploratory,C2,ridge regression: assessing credibility largest on average,TRUE,TRUE,FALSE
+exploratory,C2,ridge regression: lead of assessing credibility over the second predictor on average (RMSE points),3.1982,3.2090,
+exploratory,C2,ridge regression: plausible values in which assessing credibility is largest (of 10),10,10,
+exploratory,C2,met,TRUE,TRUE,FALSE
+exploratory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, mean (RMSE points)",0.3334,0.1958,
+exploratory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, corrected 95% interval, lower",-0.5585,-0.8124,
+exploratory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, corrected 95% interval, upper",1.2252,1.2041,
+exploratory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, corrected 95% interval under the interval rule (standard error doubled; tripled for pairwise R^2 >= .16), lower",-1.4503,-1.8207,
+exploratory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, corrected 95% interval under the interval rule (standard error doubled; tripled for pairwise R^2 >= .16), upper",2.1170,2.2123,
+exploratory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, pairwise R^2 of the two predictors",0.0317,0.0317,
+exploratory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, factor of the standard error under the interval rule",2,2,
+exploratory,C2,linear regression (context): plausible values in which assessing credibility and its strongest rival differ by less than their Monte Carlo error (of 10),0,1,
+exploratory,C3,"XGBoost: grouped PFI of the complete family, averaged over plausible values (RMSE points)",3.6211,3.6106,
+exploratory,C3,"random forest: grouped PFI of the complete family, averaged over plausible values (RMSE points)",5.2649,5.2976,
+exploratory,C3,"linear regression: grouped PFI of the complete family, averaged over plausible values (RMSE points)",3.2284,3.1244,
+exploratory,C3,"ridge regression: grouped PFI of the complete family, averaged over plausible values (RMSE points)",2.9654,2.8760,
+exploratory,C3,"ratio largest/smallest, averaged over plausible values (at most 2)",1.7755,1.8420,
+exploratory,C3,plausible values with ratio at most 2 (of 10),10,10,
+exploratory,C3,largest ratio across plausible values,1.8318,1.8779,
+exploratory,C3,met,TRUE,TRUE,FALSE
+exploratory,C4,"linear regression: grouped PFI of the block, smallest across plausible values (RMSE points)",13.8998,13.5227,
+exploratory,C4,"linear regression: grouped PFI of the complete family, largest across plausible values (RMSE points)",3.3111,3.2389,
+exploratory,C4,smallest ratio block/complete family across plausible values (at least 2),4.2729,4.3487,
+exploratory,C4,largest ratio block/complete family across plausible values,4.6559,4.6341,
+exploratory,C4,met,TRUE,TRUE,FALSE
+exploratory,C5,"smallest ALE difference, 90th minus 10th percentile, across admitted learners and plausible values (points; at least 10)",39.9526,39.3273,
+exploratory,C5,largest ALE difference across admitted learners and plausible values (points),61.4328,61.4099,
+exploratory,C5,"largest decrease between adjacent ALE grid points in any admitted learner, plausible value, and fold (points; negative if every curve rises throughout)",0.0602,0.0500,
+exploratory,C5,met,TRUE,TRUE,FALSE
+confirmatory,sample,students,48000,46500,
+confirmatory,sample,countries,32,31,
+confirmatory,sample,schools,9400,8597,
+confirmatory,sample,schools shared with the exploratory sample,8661,8085,
+confirmatory,admission,XGBoost: mean held-out RMSE,72.2915,72.4948,
+confirmatory,admission,random forest: mean held-out RMSE,73.0722,73.1877,
+confirmatory,admission,linear regression: mean held-out RMSE,73.7567,73.8102,
+confirmatory,admission,ridge regression: mean held-out RMSE,74.1004,74.1177,
+confirmatory,admission,model without predictors: mean held-out RMSE,101.0303,101.3458,
+confirmatory,admission,random forest: RMSE minus XGBoost,0.7807,0.6929,
+confirmatory,admission,random forest: admitted (at most 5 points above XGBoost),TRUE,TRUE,FALSE
+confirmatory,admission,linear regression: RMSE minus XGBoost,1.4653,1.3154,
+confirmatory,admission,linear regression: admitted (at most 5 points above XGBoost),TRUE,TRUE,FALSE
+confirmatory,admission,ridge regression: RMSE minus XGBoost,1.8089,1.6229,
+confirmatory,admission,ridge regression: admitted (at most 5 points above XGBoost),TRUE,TRUE,FALSE
+confirmatory,C1,plausible values in which the named five are XGBoost's top five (of 10),10,10,
+confirmatory,C1,smallest PFI gap between XGBoost's fifth and sixth predictor across plausible values (RMSE points),0.3019,0.2913,
+confirmatory,C1,met,TRUE,TRUE,FALSE
+confirmatory,C2,XGBoost: assessing credibility largest on average,TRUE,TRUE,FALSE
+confirmatory,C2,XGBoost: lead of assessing credibility over the second predictor on average (RMSE points),3.6803,3.6575,
+confirmatory,C2,XGBoost: plausible values in which assessing credibility is largest (of 10),10,10,
+confirmatory,C2,random forest: assessing credibility largest on average,TRUE,TRUE,FALSE
+confirmatory,C2,random forest: lead of assessing credibility over the second predictor on average (RMSE points),2.1655,2.3655,
+confirmatory,C2,random forest: plausible values in which assessing credibility is largest (of 10),10,10,
+confirmatory,C2,linear regression: assessing credibility largest on average,TRUE,TRUE,FALSE
+confirmatory,C2,linear regression: lead of assessing credibility over the second predictor on average (RMSE points),0.2236,0.4353,
+confirmatory,C2,linear regression: plausible values in which assessing credibility is largest (of 10),6,9,
+confirmatory,C2,ridge regression: assessing credibility largest on average,TRUE,TRUE,FALSE
+confirmatory,C2,ridge regression: lead of assessing credibility over the second predictor on average (RMSE points),2.8979,2.9154,
+confirmatory,C2,ridge regression: plausible values in which assessing credibility is largest (of 10),10,10,
+confirmatory,C2,met,FALSE,TRUE,TRUE
+confirmatory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, mean (RMSE points)",0.2236,0.4353,
+confirmatory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, corrected 95% interval, lower",-0.8088,-0.4573,
+confirmatory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, corrected 95% interval, upper",1.2559,1.3279,
+confirmatory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, corrected 95% interval under the interval rule (standard error doubled; tripled for pairwise R^2 >= .16), lower",-1.8412,-1.3499,
+confirmatory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, corrected 95% interval under the interval rule (standard error doubled; tripled for pairwise R^2 >= .16), upper",2.2883,2.2205,
+confirmatory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, pairwise R^2 of the two predictors",0.0184,0.0184,
+confirmatory,C2,"linear regression (context): fold-level lead of assessing credibility over the second predictor on average, factor of the standard error under the interval rule",2,2,
+confirmatory,C2,linear regression (context): plausible values in which assessing credibility and its strongest rival differ by less than their Monte Carlo error (of 10),2,1,
+confirmatory,C3,"XGBoost: grouped PFI of the complete family, averaged over plausible values (RMSE points)",3.7217,3.7247,
+confirmatory,C3,"random forest: grouped PFI of the complete family, averaged over plausible values (RMSE points)",5.3780,5.4830,
+confirmatory,C3,"linear regression: grouped PFI of the complete family, averaged over plausible values (RMSE points)",3.2267,3.1362,
+confirmatory,C3,"ridge regression: grouped PFI of the complete family, averaged over plausible values (RMSE points)",2.9364,2.8797,
+confirmatory,C3,"ratio largest/smallest, averaged over plausible values (at most 2)",1.8315,1.9040,
+confirmatory,C3,plausible values with ratio at most 2 (of 10),10,10,
+confirmatory,C3,largest ratio across plausible values,1.8694,1.9442,
+confirmatory,C3,met,TRUE,TRUE,FALSE
+confirmatory,C4,"linear regression: grouped PFI of the block, smallest across plausible values (RMSE points)",13.9406,13.4064,
+confirmatory,C4,"linear regression: grouped PFI of the complete family, largest across plausible values (RMSE points)",3.3032,3.2367,
+confirmatory,C4,smallest ratio block/complete family across plausible values (at least 2),4.3355,4.2783,
+confirmatory,C4,largest ratio block/complete family across plausible values,4.6583,4.6501,
+confirmatory,C4,met,TRUE,TRUE,FALSE
+confirmatory,C5,"smallest ALE difference, 90th minus 10th percentile, across admitted learners and plausible values (points; at least 10)",37.5248,38.5037,
+confirmatory,C5,largest ALE difference across admitted learners and plausible values (points),59.6600,59.4129,
+confirmatory,C5,"largest decrease between adjacent ALE grid points in any admitted learner, plausible value, and fold (points; negative if every curve rises throughout)",0.0796,0.0849,
+confirmatory,C5,met,TRUE,TRUE,FALSE

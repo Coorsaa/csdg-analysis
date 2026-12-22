@@ -1,15 +1,15 @@
 {
   "claim_id": "order_A2_D2_xgboost",
-  "statement": "XGBoost relies more on self-rated health (A2) than on depressed mood (D2).",
-  "assessment": "met",
-  "label": "met (exploratory)",
+  "statement": "XGBoost relies more on self-rated health (A2) than on depressiveness (D2).",
+  "assessment": "unresolved",
+  "label": "unresolved (exploratory)",
   "origin": "retrospective_exploratory",
-  "decisive_gates": "",
-  "decisive_checks": "",
-  "decisive_property": null,
-  "decision_options": ["retain"],
-  "supported_gates": "G0a, G0b, G2, G5",
+  "decisive_gates": "G2",
+  "decisive_checks": "content (G2)",
+  "decisive_property": "On average over refits, XGBoost relies more on self-rated health (A2) than on depressiveness (D2).",
+  "decision_options": ["revise, withhold"],
+  "supported_gates": "G0a, G0b, G5",
   "contradicted_gates": "",
-  "open_gates": "",
-  "report": "XGBoost relies more on self-rated health (A2) than on depressed mood (D2). Met (exploratory): on average, self-rated health (A2) 0.0463 versus depressed mood (D2) 0.0358 (difference 0.0105 [0.0016, 0.0195]); self-rated health (A2) exceeds depressed mood (D2) in 9 of 10 folds; 1 other is within Monte Carlo error or below the smallest relevant difference. The claim was formulated after the explanation was inspected; it is established only after a test on new data (csdg_confirm())."
+  "open_gates": "G2",
+  "report": "XGBoost relies more on self-rated health (A2) than on depressiveness (D2). Unresolved (exploratory): Content (G2) is open: on average, self-rated health (A2) 0.0463 versus depressiveness (D2) 0.0358 (difference 0.0105 [-0.0074, 0.0285]); criterion: a positive difference; the lower bound -0.0074 of the corrected interval is below 0.0011. Withhold the claim or supply the missing evidence, for example new data; where the claim matters, report it as unresolved."
 }

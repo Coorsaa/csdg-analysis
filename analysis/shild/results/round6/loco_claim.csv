@@ -1,0 +1,7 @@
+loss,learner,weighting,delta,n_comparisons,min_estimate,min_lower_if,closest_focal_if,closest_other_if,n_supported_if,content_if,min_lower_doubled,closest_focal_doubled,closest_other_doubled,n_supported_doubled,content_doubled,max_se_ratio_doubled_to_if,folds_both_exceed_every_other,folds_fail,stability
+log_loss,xgboost,unweighted,0.00106355143310728,50,0.0105838203740393,0.00767193235951715,D2,M8,50,supported,0.00418616981626433,D2,M2,50,supported,2.86709872522427,10,0,supported
+log_loss,xgboost,weighted,0.00106355143310728,50,0.0110936708084622,0.0076870902526303,D2,M8,50,supported,0.00329957357854735,A2,M8,50,supported,2.99884460257683,10,0,supported
+log_loss,xgboost_tuned,unweighted,0.00106355143310728,50,0.00876677648910693,0.00586603511943227,D2,M8,50,supported,0.000860253632244739,D2,M2,49,open,3.18451965688445,10,0,supported
+log_loss,xgboost_tuned,weighted,0.00106355143310728,50,0.00913652680706357,0.00574592892262887,D2,M8,50,supported,0.000824831228609851,A2,F15,49,open,3.27829385423503,10,0,supported
+log_loss,ridge_logistic,unweighted,0.00106355143310728,50,0.00873488617101525,0.00652658702844859,D2,M8,50,supported,0.00301473026058837,D2,M2,50,supported,3.50457716996892,10,0,supported
+log_loss,ridge_logistic,weighted,0.00106355143310728,50,0.00891808120314691,0.00631764085004025,D2,M8,50,supported,0.00300356645398238,D2,M2,50,supported,3.64719477989055,10,0,supported

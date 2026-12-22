@@ -28,7 +28,7 @@ source(source_identity_path, local = FALSE)
 
 input_path = Sys.getenv("CSDG_FOCAL_OOF_RDS", unset = "")
 output_directory = Sys.getenv("CSDG_MATCHED_OUTPUT_DIR", unset = "")
-package_source = Sys.getenv("CSDG_PACKAGE_SOURCE", unset = normalizePath(".", mustWork = TRUE))
+package_source = find.package("mlr3autoiml")
 repetitions = as.integer(Sys.getenv("CSDG_MATCHED_REPETITIONS", unset = "50"))
 workers = as.integer(Sys.getenv("CSDG_MATCHED_WORKERS", unset = "10"))
 base_seed = as.integer(Sys.getenv("CSDG_ANALYSIS_SEED", unset = "20260714")) + 4000000L
@@ -61,6 +61,7 @@ computation_source_sha256 = .analysis_computation_source_sha256(
 )
 
 library(mlr3autoiml)
+stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
 all_pv_oof = readRDS(input_path)
 if (!is.list(all_pv_oof) || !"PV1READ" %in% names(all_pv_oof)) {
   stop("The frozen OOF object must contain a named PV1READ element.", call. = FALSE)

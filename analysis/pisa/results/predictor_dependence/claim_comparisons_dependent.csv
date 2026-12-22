@@ -1,0 +1,9 @@
+sample,named,other,claim,r2_max,r2_min,within_ses_family,r2_max_imputed
+exploratory,WEALTH,ICTRES,"Exploratory: model agreement, linear regression",0.667471790488079,0.667471790488079,TRUE,0.663529089539311
+exploratory,ESCS,HISEI,"Exploratory: model agreement, linear regression",0.657056043272232,0.657056043272232,TRUE,0.59830028210515
+exploratory,HOMEPOS,ICTRES,"Exploratory: model agreement, linear regression",0.579544537851991,0.579544537851991,TRUE,0.574231709546049
+exploratory,ESCS,PARED,"Exploratory: model agreement, linear regression",0.559768140452177,0.559768140452177,TRUE,0.550152106763358
+exploratory,ST001D01T,LANGN,"Exploratory: model agreement, linear regression",0.517356523523464,0.387027343499667,FALSE,0.514009805286553
+exploratory,WEALTH,ICTRES,Tuned XGBoost top five,0.667471790488079,0.667471790488079,TRUE,0.663529089539311
+exploratory,HOMEPOS,ICTRES,Tuned XGBoost top five,0.579544537851991,0.579544537851991,TRUE,0.574231709546049
+exploratory,HOMEPOS,ESCS,Tuned XGBoost top five,0.553293732687414,0.553293732687414,TRUE,0.544183939160003

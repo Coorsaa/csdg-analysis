@@ -126,7 +126,7 @@ render_paper_evidence = function(parent_dir, output_dir) {
   .paper_evidence_assert_directory_argument(parent_dir, "parent_dir", must_work = TRUE)
   .paper_evidence_assert_directory_argument(output_dir, "output_dir", must_work = FALSE)
 
-  required_packages = c("data.table", "devtools", "ggplot2")
+  required_packages = c("data.table", "ggplot2")
   missing_packages = required_packages[
     !vapply(required_packages, requireNamespace, logical(1L), quietly = TRUE)
   ]

@@ -10,7 +10,7 @@ script_path = if (length(file_argument)) {
 analysis_dir = dirname(dirname(normalizePath(script_path, winslash = "/", mustWork = TRUE)))
 project_root = normalizePath(file.path(analysis_dir, ".."), winslash = "/", mustWork = TRUE)
 
-required = c("devtools", "mlr3", "mlr3learners", "mlr3pipelines", "rpart")
+required = c("mlr3", "mlr3learners", "mlr3pipelines", "rpart")
 missing = required[!vapply(required, requireNamespace, logical(1L), quietly = TRUE)]
 if (length(missing)) {
   stop("Missing model-diagnostics self-test packages: ", paste(missing, collapse = ", "), ".", call. = FALSE)

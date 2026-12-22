@@ -1,0 +1,10 @@
+grouping,group,n
+sex,Woman,8961
+sex,Man,7974
+age_group,50-64,6621
+age_group,16-34,4743
+age_group,35-49,5571
+mode,code 2,13624
+mode,code 1,3311
+outcome,content,15913
+outcome,discontent,1022

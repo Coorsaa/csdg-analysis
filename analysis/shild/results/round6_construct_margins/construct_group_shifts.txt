@@ -1,0 +1,104 @@
+Construct claim, measurement and data (G0b): effect sizes of noninvariance (analysis/shild/construct_group_shifts.R)
+
+Reproduction of the outcome intercept shifts of construct_margins.R (keying): max abs difference 1.1e-16.
+
+    grouping      group     n
+      <char>     <char> <int>
+1:       sex      Woman  8961
+2:       sex        Man  7974
+3: age_group      50-64  6621
+4: age_group      16-34  4743
+5: age_group      35-49  5571
+6:      mode     code 2 13624
+7:      mode     code 1  3311
+8:   outcome    content 15913
+9:   outcome discontent  1022
+
+Sequential selection:
+    round freed_before  grouping parameter   item      group reference effect_sd  se_sd   lower    upper beyond_margin
+    <int>       <char>    <char>    <char> <char>     <char>    <char>     <num>  <num>   <num>    <num>        <lgcl>
+ 1:     1                    sex intercept     D6        Man     Woman    0.2274 0.0152  0.1976  0.25716         FALSE
+ 2:     1                    sex   loading     D2        Man     Woman    0.0982 0.0200  0.0591  0.13730         FALSE
+ 3:     1              age_group intercept    D16      16-34     50-64    0.2863 0.0187  0.2496  0.32307          TRUE
+ 4:     1              age_group intercept    D16      35-49     50-64   -0.0830 0.0159 -0.1141 -0.05188          TRUE
+ 5:     2          D16 age_group intercept    D10      16-34     50-64   -0.1381 0.0183 -0.1739 -0.10225         FALSE
+ 6:     2          D16 age_group intercept    D10      35-49     50-64   -0.0253 0.0170 -0.0586  0.00805         FALSE
+ 7:     1              age_group   loading     D8      16-34     50-64    0.1010 0.0216  0.0586  0.14329         FALSE
+ 8:     1              age_group   loading     D8      35-49     50-64   -0.0230 0.0168 -0.0558  0.00990         FALSE
+ 9:     1                   mode intercept     D2     code 1    code 2   -0.2780 0.0253 -0.3276 -0.22844          TRUE
+10:     2           D2      mode intercept     D8     code 1    code 2    0.1226 0.0229  0.0776  0.16754         FALSE
+11:     1                   mode   loading     D6     code 1    code 2   -0.0885 0.0216 -0.1309 -0.04608         FALSE
+12:     1                outcome   loading     D2 discontent   content   -0.0806 0.0286 -0.1367 -0.02463         FALSE
+
+Final effect sizes (SD of the latent response in the reference group):
+     grouping parameter   item      group reference effect_sd  se_sd     lower     upper freed_items            status
+       <char>    <char> <char>     <char>    <char>     <num>  <num>     <num>     <num>      <char>            <char>
+ 1:       sex intercept     D2        Man     Woman  0.126385 0.0156  0.095814  0.156957             within the margin
+ 2:       sex intercept     D4        Man     Woman -0.148497 0.0159 -0.179737 -0.117257             within the margin
+ 3:       sex intercept     D6        Man     Woman  0.227404 0.0152  0.197648  0.257161                          open
+ 4:       sex intercept     D8        Man     Woman -0.089480 0.0144 -0.117707 -0.061253             within the margin
+ 5:       sex intercept    D10        Man     Woman -0.036015 0.0187 -0.072740  0.000711             within the margin
+ 6:       sex intercept    D16        Man     Woman -0.076456 0.0153 -0.106476 -0.046437             within the margin
+ 7:       sex   loading     D2        Man     Woman  0.098187 0.0200  0.059073  0.137301             within the margin
+ 8:       sex   loading     D4        Man     Woman  0.022434 0.0173 -0.011452  0.056321             within the margin
+ 9:       sex   loading     D6        Man     Woman -0.063027 0.0146 -0.091640 -0.034413             within the margin
+10:       sex   loading     D8        Man     Woman  0.027640 0.0161 -0.003966  0.059245             within the margin
+11:       sex   loading    D10        Man     Woman -0.020920 0.0167 -0.053663  0.011824             within the margin
+12:       sex   loading    D16        Man     Woman -0.043601 0.0156 -0.074245 -0.012958             within the margin
+13: age_group intercept     D2      16-34     50-64 -0.043687 0.0188 -0.080469 -0.006904         D16 within the margin
+14: age_group intercept     D2      35-49     50-64 -0.005380 0.0172 -0.039066  0.028305         D16 within the margin
+15: age_group intercept     D4      16-34     50-64  0.036423 0.0178  0.001448  0.071397         D16 within the margin
+16: age_group intercept     D4      35-49     50-64  0.099778 0.0165  0.067487  0.132069         D16 within the margin
+17: age_group intercept     D6      16-34     50-64 -0.021982 0.0185 -0.058243  0.014278         D16 within the margin
+18: age_group intercept     D6      35-49     50-64 -0.044380 0.0166 -0.076988 -0.011771         D16 within the margin
+19: age_group intercept     D8      16-34     50-64  0.115617 0.0180  0.080280  0.150953         D16 within the margin
+20: age_group intercept     D8      35-49     50-64 -0.037007 0.0165 -0.069419 -0.004595         D16 within the margin
+21: age_group intercept    D10      16-34     50-64 -0.138068 0.0183 -0.173882 -0.102254         D16 within the margin
+22: age_group intercept    D10      35-49     50-64 -0.025278 0.0170 -0.058603  0.008046         D16 within the margin
+23: age_group intercept    D16      16-34     50-64  0.286344 0.0187  0.249616  0.323072         D16 beyond the margin
+24: age_group intercept    D16      35-49     50-64 -0.083003 0.0159 -0.114131 -0.051875         D16 within the margin
+25: age_group   loading     D2      16-34     50-64 -0.034379 0.0206 -0.074691  0.005932             within the margin
+26: age_group   loading     D2      35-49     50-64  0.019428 0.0197 -0.019175  0.058032             within the margin
+27: age_group   loading     D4      16-34     50-64 -0.024339 0.0194 -0.062369  0.013692             within the margin
+28: age_group   loading     D4      35-49     50-64 -0.000643 0.0175 -0.035005  0.033719             within the margin
+29: age_group   loading     D6      16-34     50-64 -0.046049 0.0190 -0.083247 -0.008852             within the margin
+30: age_group   loading     D6      35-49     50-64 -0.049418 0.0165 -0.081756 -0.017081             within the margin
+31: age_group   loading     D8      16-34     50-64  0.100965 0.0216  0.058637  0.143293             within the margin
+32: age_group   loading     D8      35-49     50-64 -0.022967 0.0168 -0.055837  0.009902             within the margin
+33: age_group   loading    D10      16-34     50-64  0.068816 0.0184  0.032739  0.104893             within the margin
+34: age_group   loading    D10      35-49     50-64  0.074901 0.0165  0.042547  0.107255             within the margin
+35: age_group   loading    D16      16-34     50-64 -0.046876 0.0206 -0.087239 -0.006514             within the margin
+36: age_group   loading    D16      35-49     50-64 -0.010251 0.0178 -0.045085  0.024582             within the margin
+37:      mode intercept     D2     code 1    code 2 -0.278024 0.0253 -0.327612 -0.228436          D2 beyond the margin
+38:      mode intercept     D4     code 1    code 2 -0.077076 0.0256 -0.127337 -0.026815          D2 within the margin
+39:      mode intercept     D6     code 1    code 2 -0.064745 0.0244 -0.112571 -0.016920          D2 within the margin
+40:      mode intercept     D8     code 1    code 2  0.122560 0.0229  0.077584  0.167536          D2 within the margin
+41:      mode intercept    D10     code 1    code 2  0.053817 0.0276 -0.000211  0.107846          D2 within the margin
+42:      mode intercept    D16     code 1    code 2 -0.034034 0.0226 -0.078378  0.010310          D2 within the margin
+43:      mode   loading     D2     code 1    code 2  0.072038 0.0296  0.013975  0.130101             within the margin
+44:      mode   loading     D4     code 1    code 2  0.009971 0.0258 -0.040667  0.060608             within the margin
+45:      mode   loading     D6     code 1    code 2 -0.088497 0.0216 -0.130917 -0.046078             within the margin
+46:      mode   loading     D8     code 1    code 2 -0.016446 0.0226 -0.060740  0.027848             within the margin
+47:      mode   loading    D10     code 1    code 2 -0.005017 0.0245 -0.052994  0.042960             within the margin
+48:      mode   loading    D16     code 1    code 2  0.051495 0.0242  0.003990  0.099001             within the margin
+49:   outcome   loading     D2 discontent   content -0.080644 0.0286 -0.136657 -0.024631             within the margin
+50:   outcome   loading     D4 discontent   content -0.031945 0.0195 -0.070129  0.006240             within the margin
+51:   outcome   loading     D6 discontent   content -0.026128 0.0189 -0.063248  0.010991             within the margin
+52:   outcome   loading     D8 discontent   content  0.032798 0.0231 -0.012485  0.078081             within the margin
+53:   outcome   loading    D10 discontent   content  0.039503 0.0172  0.005694  0.073312             within the margin
+54:   outcome   loading    D16 discontent   content  0.063767 0.0333 -0.001457  0.128991             within the margin
+     grouping parameter   item      group reference effect_sd  se_sd     lower     upper freed_items            status
+       <char>    <char> <char>     <char>    <char>     <num>  <num>     <num>     <num>      <char>            <char>
+
+Verdict per grouping and parameter, margin 0.20:
+    grouping parameter margin_sd n_effects largest_abs_effect effects_beyond_margin effects_open       status
+      <char>    <char>     <num>     <int>              <num>                <char>       <char>       <char>
+1:       sex intercept       0.2         6         0.22740436                  <NA>       D6 Man         open
+2:       sex   loading       0.2         6         0.09818701                  <NA>         <NA>    supported
+3: age_group intercept       0.2        12         0.28634377             D16 16-34         <NA> contradicted
+4: age_group   loading       0.2        12         0.10096514                  <NA>         <NA>    supported
+5:      mode intercept       0.2         6         0.27802405             D2 code 1         <NA> contradicted
+6:      mode   loading       0.2         6         0.08849738                  <NA>         <NA>    supported
+7:   outcome   loading       0.2         6         0.08064392                  <NA>         <NA>    supported
+
+lavaan 0.7.3, semTools 0.5.10; runtime 1.6 minutes.

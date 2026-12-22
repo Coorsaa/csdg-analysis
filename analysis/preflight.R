@@ -15,9 +15,9 @@ source(file.path(analysis_dir, "shared", "output.R"), local = FALSE)
 
 .assert_canonical_environment()
 .assert_packages(c(
-  "checkmate", "data.table", "devtools", "digest", "ggplot2", "glmnet", "jsonlite",
-  "mlr3", "mlr3learners", "mlr3measures", "mlr3misc", "mlr3pipelines", "png", "ranger", "rpart",
-  "testthat", "withr", "xgboost", "yaml"
+  "checkmate", "data.table", "digest", "ggplot2", "glmnet", "jsonlite",
+  "mlr3autoiml", "mlr3", "mlr3learners", "mlr3measures", "mlr3misc", "mlr3pipelines", "png", "ranger", "rpart",
+  "testthat", "withr", "xgboost", "yaml", "zip"
 ))
 
 project_root = .analysis_project_root()
@@ -28,12 +28,14 @@ suppressPackageStartupMessages({
   library(mlr3learners)
 })
 
-if (!identical(as.character(packageVersion("mlr3autoiml")), "0.1.1")) {
-  stop("The study scripts require mlr3autoiml 0.1.1: ",
-    "remotes::install_github(\"coorsaa/mlr3autoiml@v0.1.1\")", call. = FALSE)
+if (!identical(as.character(packageVersion("mlr3autoiml")), "0.4.0")) {
+  stop("The study scripts require mlr3autoiml 0.4.0. ",
+    "Run Rscript setup.R from the compendium root.", call. = FALSE)
 }
 
 required_api = c(
+  "csdg_fit", "csdg_importance", "csdg_check", "csdg_assess", "csdg_judge", "csdg_export_assessment",
+  "claim_order", "claim_relies_mainly", "csdg_claim_revision", "csdg_learner_pfi_interval", "csdg_pfi_mc_difference",
   "csdg_audit", "csdg_calibration", "csdg_claim", "csdg_claim_report", "csdg_config",
   "csdg_adjudicate_claim", "csdg_claim_matrix", "csdg_claim_relation", "csdg_evidence_record",
   "csdg_explanation", "csdg_explanation_sensitivity", "csdg_export",
@@ -44,7 +46,7 @@ required_api = c(
   "csdg_prediction_multiplicity", "csdg_rashomon", "csdg_rashomon_agreement", "csdg_report_card",
   "csdg_resample", "csdg_shapley_diagnostics", "csdg_subgroup_metrics", "csdg_summarize_local_fidelity"
 )
-missing_api = required_api[!vapply(required_api, exists, logical(1L), mode = "function", inherits = TRUE)]
+missing_api = setdiff(required_api, getNamespaceExports("mlr3autoiml"))
 if (length(missing_api)) {
   stop("Missing required CSDG API functions: ", paste(missing_api, collapse = ", "), call. = FALSE)
 }
@@ -106,6 +108,11 @@ metadata_probe_data = data.frame(
   y = seq_len(18L) + 0.5
 )
 metadata_probe_task = TaskRegr$new("metadata_probe", backend = metadata_probe_data, target = "y")
+# A learner can be registered even when its mlr3 wrapper and XGBoost backend use incompatible interfaces.
+# Fit a small model before starting either study and verify its predictions.
+xgb_probe = lrn("regr.xgboost", nrounds = 1L, nthread = 1L)
+xgb_probe$train(metadata_probe_task)
+stopifnot(all(is.finite(xgb_probe$predict(metadata_probe_task)$response)))
 metadata_probe_grouped = csdg_grouped_resampling(
   metadata_probe_task,
   group = rep(seq_len(9L), each = 2L),
@@ -174,7 +181,7 @@ settings_shild = .analysis_settings("SHILD")
 settings_pisa = .analysis_settings("PISA")
 cat("Preflight passed.\n")
 cat("  mlr3autoiml version: ", as.character(packageVersion("mlr3autoiml")), "\n", sep = "")
-cat("  loaded source: ", loaded_path, "\n", sep = "")
+cat("  installed package: ", find.package("mlr3autoiml"), "\n", sep = "")
 cat("  mode: ", settings_pisa$mode, "\n", sep = "")
 cat("  seed: ", settings_pisa$seed, "\n", sep = "")
 cat("  SHILD folds: ", settings_shild$folds, "\n", sep = "")

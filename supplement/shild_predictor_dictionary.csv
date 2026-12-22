@@ -1,0 +1,28 @@
+code,released_label_and_article_name,response_format_or_index_type,missing_percent_exploratory
+gender,Gender,"Man, woman",0.00
+age,Age,Years (16–64),0.00
+A2,How would you rate your health generally?,"Very well, well, average, poor, very poor",0.00
+C1,Do you suffer from a long-term physical health problem or disability?,"Yes, no",0.01
+D2,"… am depressed, dispirited","Always, often, sometimes, rarely, never",0.02
+D4,I see myself as a person who … is relaxed and handles stress well,As D2,0.05
+D6,I see myself as a person who … can be tense,As D2,0.08
+D8,I see myself as a person who … worry a lot,As D2,0.02
+D10,"I see myself as a person who … is emotionally stable, not easily excited",As D2,0.09
+D11,I see myself as a person who … does not give up until the task is completed,As D2,0.05
+D15,I see myself as a person who … prepares plans and implements them,As D2,0.05
+D16,I see myself as a person who … gets nervous easily,As D2,0.03
+D17,I see myself as a person who … is easily distracted,As D2,0.05
+E1,How tall are you? (number of centimetres),Centimeters (100–210),0.25
+E2,How much do you weigh? (kilos),Kilograms (35–196),0.33
+E5_a,"In the past year, have you consulted other practitioners or therapists than your …","Yes, no",0.01
+E17,Whom do you primarily talk to about personal and serious problems?,"Nine categories (e.g., partner, parents, friends or colleagues, no one)",0.03
+F15,"On a scale from 0-10, where 0 signifies very low and 10 signifies very high, how …",0–10,0.16
+G1,Do you have a boy-/girlfriend/partner/spouse?,"Yes, no",0.01
+J2,"In the past year, how often have you spent time with other relatives?","Daily, several times a week, once a week, several times a month, once a month, less frequently, never",1.93
+J4,"In the past year, how often have you spent time with acquaintances? (e.g. people …",As J2,2.26
+J9,"In the past year, how often have you been to the cinema, a concert, the theatre, …",As J2,0.00
+J14,"Not counting online newspapers, how often have you read a newspaper in the past …","As J2, plus don't know",0.00
+J17,"In the past year, how often have you been abroad on holiday or family visit?",Number (0–100),0.04
+M2,"What is your primary source of income, when considering all …","14 categories (e.g., salary or fee income, social security, don't know)",3.79
+M6,"In the past year, how much have you spent on medicine, nutritional supplement, …","Danish kroner (0–50,000)",0.64
+M8,How would you rate your current finances?,"Very good, good, average, bad, very bad, don't know",0.00

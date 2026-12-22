@@ -19,7 +19,7 @@ source(file.path(analysis_dir, "shared", "output_audit.R"), local = FALSE)
 
 .assert_canonical_environment()
 .assert_packages(c(
-  "data.table", "devtools", "digest", "ggplot2", "glmnet", "jsonlite", "mlr3",
+  "data.table", "digest", "ggplot2", "glmnet", "jsonlite", "mlr3",
   "mlr3learners", "mlr3measures", "mlr3misc", "mlr3pipelines", "png", "ranger", "rpart", "xgboost", "yaml"
 ))
 
@@ -92,9 +92,11 @@ upload_expected = c(
   "tables/pisa_model_pfi_all_pv.csv",
   "tables/pisa_near_equivalence_tolerance_sensitivity.csv",
   "tables/pisa_performance_explanation_sensitivity.csv",
-  "tables/pisa_claim_versions.csv",
-  "tables/pisa_claim_report_card.csv",
-  "tables/pisa_claim_evidence.csv",
+  if (!settings$quick) c(
+    "tables/pisa_claim_versions.csv",
+    "tables/pisa_claim_report_card.csv",
+    "tables/pisa_claim_evidence.csv"
+  ),
   "tables/pisa_multiplicity_status.csv",
   "tables/pisa_multiplicity_distribution.csv",
   "tables/pisa_multiplicity_bins.csv",
@@ -452,15 +454,15 @@ claim = csdg_claim(
   id = pisa_c0$claim_id,
   statement = pisa_c0$statement,
   claim_type = c("predictive_performance", "calibration", "global_explanation"),
-  target = pisa_c0$target,
-  semantics = pisa_c0$semantics,
+  quantity = pisa_c0$quantity,
+  meaning = "model_description",
   unit = "sampled student",
-  population = pisa_c0$analytic_distribution,
-  analytic_distribution = pisa_c0$analytic_distribution,
-  model_scope = pisa_c0$model_scope,
+  population = pisa_c0$data,
+  data = pisa_c0$data,
+  model = "learner",
   setting_scope = "analytic_sample",
-  scientific_use = pisa_c0$scientific_use,
-  explanation_design = pisa_c0$explanation_design,
+  use = pisa_c0$use,
+  procedure = pisa_c0$procedure,
   claim_level = "substantive",
   claim_version = "C0",
   revision_relation = pisa_c0$revision_relation,
@@ -542,6 +544,12 @@ config = csdg_config(
     top_k = 5L,
     min_top_k_overlap = 0.40
   ),
+  criteria = list(
+    generalization.rashomon_tolerance = list(
+      source = "PISA exploratory performance screen",
+      rationale = "Five score points define an interpretable RMSE allowance. Halving and doubling it checks how the candidate set changes."
+    )
+  ),
   generalization = list(
     rashomon_tolerance_absolute = 5,
     rashomon_tolerance_relative = 0
@@ -608,6 +616,8 @@ rashomon_checkpoint = .run_checkpoint(
       candidates,
       grouped,
       primary_measure = "regr.rmse",
+      tolerance_source = config$criteria$generalization.rashomon_tolerance$source,
+      tolerance_rationale = config$criteria$generalization.rashomon_tolerance$rationale,
       tolerance_absolute = config$generalization$rashomon_tolerance_absolute,
       tolerance_relative = config$generalization$rashomon_tolerance_relative,
       seed = settings$seed + 2000000L,
@@ -1150,6 +1160,8 @@ setorder(model_ranks, mean_score, learner_name)
 near_equivalence_tolerance_sensitivity = csdg_near_equivalence_sensitivity(
   model_ranks,
   tolerance_absolute = c(2.5, 5, 10),
+  tolerance_source = config$criteria$generalization.rashomon_tolerance$source,
+  tolerance_rationale = config$criteria$generalization.rashomon_tolerance$rationale,
   reference_learner = "xgboost",
   direction = "minimize",
   scenario_id = c("focal_plus_2_5_points", "focal_plus_5_points", "focal_plus_10_points")
@@ -1330,28 +1342,35 @@ performance_explanation_sensitivity[, interpretation := paste(
 )]
 performance_explanation_sensitivity[, claim_id := "PISA-C1"]
 
-pisa_claim_report_card = .analysis_pisa_claim_report_card()
-pisa_claim_evidence = .analysis_pisa_claim_evidence(
-  performance = pooled_performance,
-  calibration = calibration_descriptive,
-  recurrence = leading_importance_recurrence,
-  sensitivity = performance_explanation_sensitivity
-)
-linked_evidence_ids = unique(unlist(strsplit(
-  pisa_claim_versions$linked_evidence_ids,
-  "|",
-  fixed = TRUE
-)))
-if (!identical(pisa_claim_versions$claim_id, c("PISA-C0", "PISA-C1")) ||
-    !identical(pisa_claim_versions$decision, c("unresolved", "met")) ||
-    !identical(pisa_claim_report_card$claim_id, pisa_claim_versions$claim_id) ||
-    !identical(pisa_claim_report_card$decision, pisa_claim_versions$decision) ||
-    !setequal(pisa_claim_evidence$evidence_id, linked_evidence_ids) ||
-    anyDuplicated(pisa_claim_evidence$evidence_id) ||
-    pisa_claim_evidence[evidence_id == "PISA-E01", availability] != "unavailable" ||
-    pisa_claim_evidence[evidence_id == "PISA-E01", claim_consequence] != "unresolved" ||
-    !all(pisa_claim_evidence[evidence_id %in% c("PISA-E03", "PISA-E04"), result_direction] == "supports")) {
-  stop("The canonical PISA claim-version artifacts are internally inconsistent.", call. = FALSE)
+# The reduced smoke sample can yield different leading sets. Always check its recurrence table,
+# but adjudicate and publish the study descriptions only for the full reference design.
+stopifnot(nrow(leading_importance_recurrence) == 10L,
+  setequal(leading_importance_recurrence$outcome_id, pv_columns),
+  all(between(leading_importance_recurrence$leading_set_jaccard_vs_pv1, 0, 1)))
+if (!settings$quick) {
+  pisa_claim_report_card = .analysis_pisa_claim_report_card()
+  pisa_claim_evidence = .analysis_pisa_claim_evidence(
+    performance = pooled_performance,
+    calibration = calibration_descriptive,
+    recurrence = leading_importance_recurrence,
+    sensitivity = performance_explanation_sensitivity
+  )
+  linked_evidence_ids = unique(unlist(strsplit(
+    pisa_claim_versions$linked_evidence_ids,
+    "|",
+    fixed = TRUE
+  )))
+  if (!identical(pisa_claim_versions$claim_id, c("PISA-C0", "PISA-C1")) ||
+      !identical(pisa_claim_versions$decision, c("unresolved", "met")) ||
+      !identical(pisa_claim_report_card$claim_id, pisa_claim_versions$claim_id) ||
+      !identical(pisa_claim_report_card$decision, pisa_claim_versions$decision) ||
+      !setequal(pisa_claim_evidence$evidence_id, linked_evidence_ids) ||
+      anyDuplicated(pisa_claim_evidence$evidence_id) ||
+      pisa_claim_evidence[evidence_id == "PISA-E01", availability] != "unavailable" ||
+      pisa_claim_evidence[evidence_id == "PISA-E01", claim_consequence] != "unresolved" ||
+      !all(pisa_claim_evidence[evidence_id %in% c("PISA-E03", "PISA-E04"), result_direction] == "supports")) {
+    stop("The canonical PISA claim-version artifacts are internally inconsistent.", call. = FALSE)
+  }
 }
 
 # ---- Complete-case sensitivity ----
@@ -1675,14 +1694,10 @@ add_checkpoint(
   "matched_country_exclusion",
   "PV1READ"
 )
-if (nrow(matched_country_exclusion$summary) != 32L ||
-    any(matched_country_exclusion$summary$n_matched_repetitions != settings$matched_setting_repetitions)) {
-  stop("The PV1 matched country-exclusion control is incomplete.", call. = FALSE)
-}
-matched_control_contrasts = .analysis_pisa_matched_control_contrasts(
-  loco_country_pv_comparison,
-  matched_country_exclusion$summary
+matched_summary = .analysis_pisa_matched_summary(
+  matched_country_exclusion, nrow(dt), settings$matched_setting_repetitions
 )
+matched_control_contrasts = .analysis_pisa_matched_control_contrasts(loco_country_pv_comparison, matched_summary)
 checkpoint_inventory = rbindlist(checkpoint_inventory_state$items, fill = TRUE)
 evidence_scope = data.table(
   evidence_component = c(
@@ -1986,9 +2001,11 @@ run_mode = data.table(
   performance_explanation_sensitivity,
   file.path(run$dirs$tables, "pisa_performance_explanation_sensitivity.csv")
 )
-.write_table(pisa_claim_versions, file.path(run$dirs$tables, "pisa_claim_versions.csv"))
-.write_table(pisa_claim_report_card, file.path(run$dirs$tables, "pisa_claim_report_card.csv"))
-.write_table(pisa_claim_evidence, file.path(run$dirs$tables, "pisa_claim_evidence.csv"))
+if (!settings$quick) {
+  .write_table(pisa_claim_versions, file.path(run$dirs$tables, "pisa_claim_versions.csv"))
+  .write_table(pisa_claim_report_card, file.path(run$dirs$tables, "pisa_claim_report_card.csv"))
+  .write_table(pisa_claim_evidence, file.path(run$dirs$tables, "pisa_claim_evidence.csv"))
+}
 .write_table(multiplicity_status, file.path(run$dirs$tables, "pisa_multiplicity_status.csv"))
 .write_table(
   multiplicity_distribution,
@@ -2689,7 +2706,7 @@ write_run_checkpoint(
   "pisa_core_analysis",
   "completed",
   list(
-    overall_status = claim_support$overall_status,
+    overall_status = claim_support$assessment,
     n_loco_refits = 320L,
     n_loco_matched_comparisons = 320L
   )

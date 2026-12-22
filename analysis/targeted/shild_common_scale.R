@@ -7,10 +7,8 @@ run_shild_common_scale = function(workspace, private_output, project_root = getw
   stopifnot(dir.exists(dirname(private_output)), workers >= 1L, workers <= 2L)
   dir.create(private_output, recursive = TRUE, showWarnings = FALSE)
   stopifnot(!startsWith(normalizePath(private_output), paste0(normalizePath(project_root), "/")))
-  source_paths = file.path(project_root, c("analysis/targeted/shild_common_scale.R",
-    "analysis/targeted/local_helpers.R", "analysis/targeted/shild_contribution_stability.R",
-    "R/csdg_local_faithfulness.R", "R/csdg_local_fidelity_audit.R"))
-  source_hashes = setNames(vapply(source_paths, targeted_sha256, character(1L)), basename(source_paths))
+  scripts = c("shild_common_scale.R", "local_helpers.R", "shild_contribution_stability.R")
+  source_hashes = targeted_source_hashes(project_root, scripts)
   oof = verified$oof
   selected = verified$frame[selection_draw == 1L]
   stopifnot(nrow(selected) == 100L)
@@ -18,7 +16,7 @@ run_shild_common_scale = function(workspace, private_output, project_root = getw
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   previous_metadata_path = file.path(output, "shild_common_scale_metadata.json")
   previous_metadata = if (file.exists(previous_metadata_path)) jsonlite::read_json(previous_metadata_path) else NULL
-  signature = digest::digest(list(model = verified$model_sha256, frame = selected$case_label,
+  signature = digest::digest(list(sources = source_hashes, model = verified$model_sha256, frame = selected$case_label,
     helpers = targeted_sha256(file.path(project_root, "analysis/targeted/local_helpers.R")),
     contribution = targeted_sha256(file.path(project_root,
       "analysis/targeted/shild_contribution_stability.R")),
@@ -101,7 +99,7 @@ run_shild_common_scale = function(workspace, private_output, project_root = getw
   fwrite(native_summary, file.path(output, "shild_native_scale_replay_check.csv"))
   fwrite(contribution_summary, file.path(output, "shild_contribution_stability_summary.csv"))
   fwrite(contribution_overall, file.path(output, "shild_contribution_stability_overall.csv"))
-  jsonlite::write_json(list(date = "2026-09-10", status = "executed_on_verified_frozen_models",
+  jsonlite::write_json(list(date = as.character(Sys.Date()), status = "executed_on_verified_frozen_models",
     source_sha256 = as.list(source_hashes),
     model_sha256 = verified$model_sha256, cache_signature = signature, n_cases = 100L, replicates = 5L,
     evaluation_neighbors_per_replicate = 500L, outer_folds = 10L, crossfit_folds = 5L, kernel_width = .75,
@@ -126,7 +124,7 @@ run_shild_common_scale = function(workspace, private_output, project_root = getw
   ), file.path(output, "shild_common_scale_metadata.json"), pretty = TRUE, auto_unbox = TRUE)
   stopifnot(sum(file.info(list.files(private_output, pattern = "^paired_.*rds$", full.names = TRUE))$size) < 250e6)
   stopifnot(identical(source_hashes,
-    setNames(vapply(source_paths, targeted_sha256, character(1L)), basename(source_paths))))
+    targeted_source_hashes(project_root, scripts)))
   stopifnot(identical(verified$model_sha256, targeted_sha256(file.path(workspace,
     "paper_artifacts/current/shild/private/objects/shild_csdg_result_private.rds"))))
   message("Completed paired common-scale and contribution extensions for all 100 existing method cases.")

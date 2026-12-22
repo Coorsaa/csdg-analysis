@@ -1,15 +1,15 @@
 {
   "claim_id": "relies_mainly_A2_D2_xgboost",
-  "statement": "XGBoost relies mainly on self-rated health (A2) and depressed mood (D2).",
-  "assessment": "met",
-  "label": "met (exploratory)",
+  "statement": "XGBoost relies mainly on self-rated health (A2) and depressiveness (D2).",
+  "assessment": "unresolved",
+  "label": "unresolved (exploratory)",
   "origin": "retrospective_exploratory",
-  "decisive_gates": "",
-  "decisive_checks": "",
-  "decisive_property": null,
-  "decision_options": ["retain"],
-  "supported_gates": "G0a, G0b, G2, G5",
+  "decisive_gates": "G2",
+  "decisive_checks": "content (G2)",
+  "decisive_property": "On average over refits, XGBoost relies mainly on self-rated health (A2) and depressiveness (D2): each has at least 2 times the PFI of every other predictor.",
+  "decision_options": ["revise, withhold"],
+  "supported_gates": "G0a, G0b, G5",
   "contradicted_gates": "",
-  "open_gates": "",
-  "report": "XGBoost relies mainly on self-rated health (A2) and depressed mood (D2). Met (exploratory): on average, self-rated health (A2) and depressed mood (D2) have 8.25 and 6.37 times the PFI of the largest other predictor, M8; the result recurs in 10 of 10 folds. The claim was formulated after the explanation was inspected; it is established only after a test on new data (csdg_confirm())."
+  "open_gates": "G2",
+  "report": "XGBoost relies mainly on self-rated health (A2) and depressiveness (D2). Unresolved (exploratory): Content (G2) is open: on average, self-rated health (A2) and depressiveness (D2) have 8.25 and 6.37 times the PFI of the largest other predictor, M8; criterion: at least 2 times every other predictor; the margin of depressiveness (D2) over E17: Monte Carlo standard error 0.00029 above 0.1 times the doubled standard error 0.0027; compute PFI with 500 permutations per fold. Withhold the claim or supply the missing evidence, for example new data; where the claim matters, report it as unresolved."
 }

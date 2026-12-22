@@ -1,0 +1,5 @@
+claim,step,comparisons,comparisons_above_precision,largest_mc_ratio,content,assessment
+statement (a),20 permutations per item and fold,50,2,0.117142563019106,open,unresolved (exploratory)
+statement (a),"next step: 500 permutations per fold of D2, D8, E17",2,0,0.0211735472336308,supported,met (exploratory)
+stronger claim,20 permutations per item and fold,1,0,0.0435291167342977,open,unresolved (exploratory)
+stronger claim,next step: 500 permutations per fold of A2 and D2,1,0,0.00891935595331232,open,unresolved (exploratory)

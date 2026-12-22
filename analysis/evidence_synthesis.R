@@ -20,7 +20,7 @@ source(file.path(analysis_dir, "shared", "evidence_helpers.R"), local = FALSE)
 
 .assert_canonical_environment()
 .assert_packages(c(
-  "data.table", "devtools", "digest", "ggplot2", "jsonlite", "mlr3", "mlr3pipelines",
+  "data.table", "digest", "ggplot2", "jsonlite", "mlr3", "mlr3pipelines",
   "png", "yaml"
 ))
 
@@ -152,12 +152,10 @@ parent_readiness = .evidence_parent_readiness(
   parent_pisa_audit_summary_path
 )
 parent_source_manifest = fread(file.path(parent_shild, "provenance", "package_source_manifest.csv"))
-frozen_helper_paths = c(
-  "R/csdg_local_faithfulness.R",
-  "R/csdg_local_fidelity_audit.R",
-  "R/csdg_local_tree_comparator.R",
-  "R/csdg_utils.R"
-)
+# The local fidelity functions are part of the installed package. Verify the complete code database and
+# metadata against the study that produced the fold models before evaluating local explanations.
+frozen_helper_paths = file.path("installed/mlr3autoiml",
+  c("DESCRIPTION", "NAMESPACE", "R/mlr3autoiml.rdb", "R/mlr3autoiml.rdx"))
 frozen_helper_hash_check = merge(
   parent_source_manifest[path %in% frozen_helper_paths, .(path, parent_sha256 = sha256)],
   package_source$manifest[path %in% frozen_helper_paths, .(path, current_sha256 = sha256)],
@@ -167,7 +165,7 @@ frozen_helper_hash_check = merge(
 if (nrow(frozen_helper_hash_check) != length(frozen_helper_paths) || anyNA(frozen_helper_hash_check) ||
     any(frozen_helper_hash_check$parent_sha256 != frozen_helper_hash_check$current_sha256)) {
   stop(
-    "The current local-fidelity or prediction helper differs from the frozen SHILD parent source.",
+    "The SHILD parent and evidence synthesis require the same installation of mlr3autoiml. Run the primary studies first.",
     call. = FALSE
   )
 }

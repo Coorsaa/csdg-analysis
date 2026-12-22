@@ -36,9 +36,10 @@ inventory_local_resources = function(workspace, project_root = getwd()) {
   stopifnot(isTRUE(all.equal(as.data.frame(pfi), as.data.frame(artifact), check.attributes = FALSE)))
   resources = file.path(project_root, "analysis/targeted/resources")
   dir.create(resources, recursive = TRUE, showWarnings = FALSE)
+  dir.create(file.path(project_root, "analysis/targeted/qa"), recursive = TRUE, showWarnings = FALSE)
   stopifnot(file.copy(pfi_path, file.path(resources, "shild_selected_model_pfi_summary.csv"), overwrite = TRUE))
   jsonlite::write_json(list(
-    date = "2026-09-10", scientific_basis = "Archived study outputs of the primary SHILD run (paper_artifacts/current/)",
+    date = as.character(Sys.Date()), scientific_basis = "Archived study outputs of the primary SHILD run (paper_artifacts/current/)",
     scope = "Authorized retained author caches; no alternate scientific baseline",
     frozen_result = list(path = "paper_artifacts/current/shild/private/objects/shild_csdg_result_private.rds",
       sha256 = verified$model_sha256, n_outer_models = 10L, analytic_rows = 16971L, predictors = 27L,

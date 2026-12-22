@@ -2,6 +2,7 @@
 
 targeted_load_helpers = function(project_root = getwd()) {
   library(mlr3autoiml)
+  stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
   suppressPackageStartupMessages(library(data.table))
   helper = new.env(parent = globalenv())
   sys.source(file.path(project_root, "analysis/shared/evidence_helpers.R"), envir = helper)
@@ -9,6 +10,13 @@ targeted_load_helpers = function(project_root = getwd()) {
 }
 
 targeted_sha256 = function(path) digest::digest(file = path, algo = "sha256")
+
+targeted_source_hashes = function(project_root, scripts) {
+  package_files = c("DESCRIPTION", "NAMESPACE", "R/mlr3autoiml.rdb", "R/mlr3autoiml.rdx")
+  paths = c(file.path(project_root, "analysis/targeted", scripts),
+    file.path(find.package("mlr3autoiml"), package_files))
+  setNames(vapply(paths, targeted_sha256, character(1L)), basename(paths))
+}
 
 targeted_weighted_quantile = function(x, weights, probability) {
   stopifnot(length(x) == length(weights), all(is.finite(x)), all(is.finite(weights)), all(weights > 0))
@@ -116,7 +124,7 @@ targeted_verify_inputs = function(workspace, project_root = getwd()) {
   table_names = c("shild_g4_local_fidelity_summary.csv", "shild_g4_method_sensitivity_summary.csv",
     "shild_g4_coefficient_stability_summary.csv", "shild_g4_fidelity_by_prediction_score_decile.csv")
   table_checks = rbindlist(lapply(table_names, function(name) {
-    canonical = file.path(project_root, "baseline_evidence/EVIDENCE_SYNTHESIS/tables", name)
+    canonical = file.path(workspace, "paper_artifacts/current/evidence/upload/tables", name)
     retained = file.path(workspace, "paper_artifacts/current/evidence/private/tables", name)
     stopifnot(identical(targeted_sha256(canonical), targeted_sha256(retained)))
     data.table(table = name, sha256 = targeted_sha256(canonical), identical_to_canonical = TRUE)

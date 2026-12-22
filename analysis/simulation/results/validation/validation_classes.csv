@@ -1,0 +1,19 @@
+group,rule,claims,at_or_below,above_within_mc,exceeds
+L.4,frozen (.50),24,21,1,2
+"plan, other",frozen (.50),43,38,3,2
+"plan, random forest",frozen (.50),17,17,0,0
+"plan, XGBoost n = 20,000",frozen (.50),5,5,0,0
+added,frozen (.50),39,33,4,2
+L.4,"tie rule at .16, open",12,11,0,1
+"plan, other","tie rule at .16, open",19,19,0,0
+"plan, random forest","tie rule at .16, open",11,11,0,0
+"plan, XGBoost n = 20,000","tie rule at .16, open",1,1,0,0
+added,"tie rule at .16, open",39,33,4,2
+L.4,final,22,22,0,0
+"plan, random forest",final,19,19,0,0
+"plan, other",final,28,28,0,0
+"plan, XGBoost n = 20,000",final,7,7,0,0
+added,final,36,31,4,1
+"validation, total",frozen (.50),104,93,7,4
+"validation, total","tie rule at .16, open",70,64,4,2
+"validation, total",final,90,85,4,1

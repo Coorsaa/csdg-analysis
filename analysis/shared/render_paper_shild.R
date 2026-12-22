@@ -255,9 +255,6 @@ render_paper_shild = function(parent_dir, output_dir) {
   }
   root = .paper_shild_project_root()
   parent_dir = normalizePath(parent_dir, winslash = "/", mustWork = TRUE)
-  if (!requireNamespace("devtools", quietly = TRUE)) {
-    stop("Package `devtools` is required to render the SHILD paper figures.", call. = FALSE)
-  }
   library(mlr3autoiml)
   suppressPackageStartupMessages(library("data.table", character.only = TRUE))
   suppressPackageStartupMessages(library("ggplot2", character.only = TRUE))

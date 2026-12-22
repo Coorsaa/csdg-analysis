@@ -1,0 +1,5 @@
+cell,scenario,learner,n,b_C,error_sd,fits,minutes
+WeakA_xgboost,WeakA,xgboost,1000,,1.30441557795052,0,0
+WeakB_xgboost,WeakB,xgboost,1000,,1.31540868174115,0,0
+WeakA_xgboost_n5000,WeakA,xgboost,5000,,1.30441557795052,0,0
+WeakB_xgboost_n5000,WeakB,xgboost,5000,,1.31540868174115,0,0

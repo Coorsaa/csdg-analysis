@@ -47,7 +47,7 @@ verify_targeted_results = function(private_cache, project_root = getwd()) {
   stopifnot(max(differences) < 1e-10, max(aggregate_errors) < 1e-10)
   output = file.path(project_root, "analysis/targeted/qa")
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
-  report = list(status = "passed", date = "2026-09-10", private_case_caches = 100L,
+  report = list(status = "passed", date = as.character(Sys.Date()), private_case_caches = 100L,
     paired_replicates = 500L, common_scale_metric_checks = length(differences),
     maximum_pointwise_reconciliation_error = max(differences),
     maximum_paired_aggregate_reconciliation_error = max(aggregate_errors),

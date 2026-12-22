@@ -106,7 +106,7 @@ render_supplement_figures = function(project_root = getwd()) {
         stopifnot(inherits(y_title, "titleGrob"), identical(y_title$children[[1L]]$label, y_label))
         ggsave(
           file.path(supplement, row$pdf_path), plot = panel,
-          width = row$width_in, height = row$height_in, units = "in", device = cairo_pdf, bg = "white"
+          width = row$width_in, height = row$height_in, units = "in", device = helper$.analysis_pdf, bg = "white"
         )
         ggsave(
           file.path(supplement, row$png_path), plot = panel,
@@ -157,7 +157,7 @@ render_supplement_figures = function(project_root = getwd()) {
   for (extension in c("pdf", "png")) {
     path = file.path(supplement, row[[paste0(extension, "_path")]])
     ggsave(path, panel, width = row$width_in, height = row$height_in, units = "in",
-      device = if (extension == "pdf") cairo_pdf else "png", dpi = 320, bg = "white")
+      device = if (extension == "pdf") helper$.analysis_pdf else "png", dpi = 320, bg = "white")
     metadata[row_index, (paste0(extension, "_sha256")) := hash_file(path)]
   }
   metadata[row_index, `:=`(

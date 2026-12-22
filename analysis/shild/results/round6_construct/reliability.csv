@@ -1,0 +1,14 @@
+model,items,coefficient,estimate,lower,upper,n_bootstrap,decisive
+neuroticism_6,D2 D4 D6 D8 D10 D16,"categorical omega (Green & Yang, 2009; observed sum score)",0.783214558048343,0.776987520904588,0.788849114451187,500,TRUE
+neuroticism_6,D2 D4 D6 D8 D10 D16,"categorical omega (Green & Yang, 2009; observed sum score)",0.783214558048343,,,,FALSE
+neuroticism_6,D2 D4 D6 D8 D10 D16,omega of the latent responses (ord.scale = FALSE),0.825770898492264,,,,FALSE
+neuroticism_6,D2 D4 D6 D8 D10 D16,"coefficient alpha (Pearson, item scores 1-5)",0.769423472452568,,,,FALSE
+neuroticism_6_keying,D2 D4 D6 D8 D10 D16,"categorical omega (Green & Yang, 2009; observed sum score)",0.7680053323012,,,,FALSE
+neuroticism_6_keying,D2 D4 D6 D8 D10 D16,omega of the latent responses (ord.scale = FALSE),0.811606871396335,,,,FALSE
+neuroticism_6_keying,D2 D4 D6 D8 D10 D16,"coefficient alpha (Pearson, item scores 1-5)",0.769423472452568,,,,FALSE
+neuroticism_8,D2 D4 D6 D8 D10 D12 D14 D16,"categorical omega (Green & Yang, 2009; observed sum score)",0.832009451318218,,,,FALSE
+neuroticism_8,D2 D4 D6 D8 D10 D12 D14 D16,omega of the latent responses (ord.scale = FALSE),0.867711393412406,,,,FALSE
+neuroticism_8,D2 D4 D6 D8 D10 D12 D14 D16,"coefficient alpha (Pearson, item scores 1-5)",0.815148119131398,,,,FALSE
+conscientiousness_3,D11 D15 D17,"categorical omega (Green & Yang, 2009; observed sum score)",0.471204864406891,,,,FALSE
+conscientiousness_3,D11 D15 D17,omega of the latent responses (ord.scale = FALSE),0.559951342042764,,,,FALSE
+conscientiousness_3,D11 D15 D17,"coefficient alpha (Pearson, item scores 1-5)",0.399219754361669,,,,FALSE

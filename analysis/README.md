@@ -1,174 +1,105 @@
-# Reproducible CSDG manuscript analyses
+# Reproducing the SHILD and PISA analyses
 
-This directory contains the complete SHILD and PISA analyses for the Claim-Scoped Diagnostic Gates manuscript.
-The scripts are ordered as ordinary statistical R workflows and can be executed either as complete files or section
-by section in an interactive R session.
+Run commands from the compendium root in a working copy. The application scripts use `mlr3autoiml` 0.4.0.
+The scripts write session reports alongside the results when you run them. The distribution includes
+the aggregate tables and figures. Rebuilding summaries replaces the corresponding files in your working copy.
 
-## Analysis structure
+## Checking the published numbers
 
-- `shild/analysis.R` performs the SHILD data preparation, resampling, model fitting, diagnostic gates,
-  sensitivity analyses, reporting, and figure construction.
-- `pisa/analysis.R` performs the corresponding PISA analysis for all ten reading plausible values,
-  including the observed-country leave-one-country-out stress test.
-- `evidence_synthesis.R` performs the prespecified 300-case systematic SHILD local-fidelity audit, separates
-  perturbation and surrogate-partition variation on a complete crossed secondary seed grid, and derives the
-  cross-study claim-boundary summaries from verified SHILD and PISA study pairs.
-- `build_delivery.R` assembles manifest-checked sanitized outputs, analysis code, figure metadata, verification
-  records, a ZIP archive, and its SHA-256 checksum.
-- `shared/` contains only reusable workflow, diagnostic, output, and study-support functions.
-- `protocol.yml` records all publication settings, estimands, thresholds, and interpretation boundaries.
-- `preprocessing_review.md` records the coauthors' verification of the analytic cuts and preprocessing (2026-09-09).
-
-The main study scripts contain the complete sequence of substantive choices. Learned preprocessing is fitted inside
-training folds. Performance, calibration, permutation importance, local fidelity, subgroup estimates, and setting
-stress tests use held-out observations. Fold, plausible-value, model, and country variation is described according to
-the semantics recorded in each source table; it is not treated as independent-sample inferential uncertainty.
-
-One-dimensional ALE is the exception only where the protocol requests model-refit stability evidence: SHILD uses
-respondent resampling, and PISA resamples schools independently within country. These pointwise percentile intervals
-refit the complete fixed learner pipeline; they are not simultaneous bands or model-selection uncertainty.
-
-## Claim cards in the study scripts
-
-The study scripts configure the package's diagnostic audit with claim cards of the original runs (for example
-`claim_version = "C0"`). These cards steer which diagnostics the audit runs; they are not the claims assessed in the
-article. The application claims, their criteria, and their assessments are stated in the manuscript (Tables 5 and 6); the online
-supplement gives the records with criteria and observations in Tables S6 and S7 and the prespecified confirmatory claims in Table S22.
-
-## Runtime controls
-
-The two study analyses use five environment variables:
-
-- `CSDG_ANALYSIS_SEED`: non-negative integer; publication default `20260714`.
-- `CSDG_QUICK`: `0` for publication settings or `1` for a reduced nonpublication smoke test.
-- `CSDG_THREADS`: positive integer for supported learner backends; default `1`.
-- `CSDG_ALE_BOOTSTRAP_WORKERS`: positive integer number of forked model-refit bootstrap workers for publication
-  runs; default `4`. Quick runs remain serial. Use `1` on Windows.
-- `CSDG_RUN_ID`: portable run identifier used for output and compatible checkpoints.
-
-The evidence synthesis additionally accepts:
-
-- `CSDG_SHILD_PARENT`: a SHILD study-pair directory, private directory, or run directory with a matching upload.
-- `CSDG_PISA_PARENT`: a PISA study-pair directory, private directory, or run directory with a matching upload.
-- `CSDG_G4_WORKERS`: number of local-fidelity workers, capped at six.
-
-When the parent variables are omitted, the defaults pinned in `protocol.yml` are used.
-
-## Install and validate
-
-The analyses use the companion package `mlr3autoiml` in the version recorded for each step (see the repository
-README). The study scripts and `analysis/preflight.R` require the tagged version 0.1.1:
+To recompute the assessments from the supplied tables without reading any respondent or student records, run
 
 ```sh
-Rscript -e 'remotes::install_github("coorsaa/mlr3autoiml@v0.1.1")'
-Rscript analysis/preflight.R
+Rscript setup.R
+Rscript analysis/run_applications.R --stage=summaries
 ```
 
-Run the standalone analysis tests from a clean workspace:
+This command applies the five PISA criteria to both samples, repeats the comparison without Spain,
+recomputes the interval and tuning comparisons, checks pooling across plausible values and renders
+the socioeconomic importance figure. It also evaluates the stored SHILD Brier-score comparisons,
+checks the tie rule in both applications and derives the additional numbers reported in the article.
+The last step reads two SHILD tables from the primary upload or, in a clean copy, from
+`baseline_evidence/STUDY_RESULTS/SHILD/tables/`.
+
+## Rebuilding from study data
+
+Install the dependencies with `Rscript setup.R` and prepare both study inputs as described in the
+repository README. Check the installation, input files and learner interfaces before fitting models.
+The optional quick run exercises both study scripts on reduced settings. Its outputs are unsuitable
+for reporting.
 
 ```sh
-for test in analysis/tests/*.R; do Rscript "$test"; done
+Rscript analysis/preflight.R
+CSDG_QUICK=1 CSDG_RUN_ID=smoke Rscript analysis/run_all.R
+```
+
+For a complete run, start in a fresh working copy with no `paper_artifacts/current/` directory.
+Use a new run identifier and keep checkpoints in a private directory outside the compendium.
+Fit the primary models before running the application analyses, which include nested tuning and refits.
+The final command checks both ranking claims using permutation scores from xplainfi.
+
+```sh
+CSDG_QUICK=0 CSDG_ANALYSIS_SEED=20260714 CSDG_RUN_ID=publication \
+  Rscript analysis/run_all.R
+export CSDG_PRIVATE_DIR="$(mktemp -d)"
+Rscript analysis/run_applications.R --stage=all --workers=2
+Rscript analysis/shild/xplainfi_check.R
+```
+
+`run_all.R` runs the preflight, SHILD, PISA, evidence synthesis and delivery audit. It refuses to
+replace an existing primary run. Each study has separate private and upload directories under
+`paper_artifacts/current/`. The primary delivery archive is
+`paper_artifacts/current/delivery/CSDG_publication_results_upload.zip`. Its eligibility check covers
+preprocessing verification and the audit of public outputs. The application extensions run later
+and write their own aggregate files under `analysis/`. Keep private objects, case identifiers,
+predictions and checkpoints out of any public archive.
+
+`run_applications.R --plan` prints the ordered commands without starting analyses.
+Use `--stage=shild` or `--stage=pisa` to run a single application. After both stages, use
+`--stage=summaries` for the combined checks. SHILD requires the private primary study and evidence
+outputs. The PISA extension reads the prepared data directly. Use the same private directory to resume
+an interrupted run with unchanged inputs and settings. If `CSDG_PRIVATE_DIR` is unset, the runner
+uses a temporary directory for that session. The default is one worker. Some scripts cap parallel
+jobs or use several threads per learner. Use a single worker on Windows.
+
+## How the analyses fit together
+
+- `shild/analysis.R` and `pisa/analysis.R` fit preprocessing inside each training fold. Their original
+  claim cards select diagnostic checks. The article's claims have separate criteria and assessments.
+  The primary PISA study evaluates all ten reading plausible values and includes a leave-one-country-out
+  stress test. The ALE bootstrap refits the fixed learner after sampling SHILD respondents or PISA
+  schools within countries. Its intervals are pointwise and conditional on the learner specification.
+- `evidence_synthesis.R` takes the verified primary outputs and evaluates local fidelity for 300 SHILD
+  cases. It separates variation in the perturbations from variation in the surrogate partitions.
+  `targeted/run.R` uses the same fitted predictors for the paired comparisons on 100 cases and the
+  convergence check on 30 of them.
+- `shild/claim_extensions.R` supplies the primary importance estimates, refits with items omitted,
+  conditional permutations, nested item selection and local checks. `shild/package_check.R` checks
+  the two importance claims with a separate permutation draw on the same folds. Its initial
+  assessments use 20 permutations. The subsequent precision check uses 500 for the affected items.
+  `shild/round6_checks.R` applies the article's rules to the primary draws, repeats cross-validation,
+  checks alternative learners and evaluates leave-one-covariate-out importance. The construct scripts
+  then examine measurement, group differences and the latent-variable specification.
+- `pisa/ses_reanalysis.R` evaluates an exploratory sample and a second sample of different students
+  from the same countries. The two samples can share schools. `pisa/confirmatory_claims.md` and
+  `pisa/prespecification_push_log.json` preserve the criteria and their timing between stages.
+  `pisa/evaluate_confirmatory.R` applies those criteria. The interval, tuning and country-exclusion
+  checks are subsequent analyses. The earlier tuning budget is retained as the comparator for the
+  100-evaluation search.
+- `shared/interval_rule.R` defines the comparison-specific multipliers and the tie rule.
+  The historical K1 comparison uses the bound available from its original aggregates. A full rebuild
+  also saves the fold values needed for an exact sensitivity analysis. Its tables go to
+  `sensitivity/results/tie_rule_applications_k1_exact/`, separately from the published calculation.
+
+`protocol.yml` documents the primary settings and interpretation limits. `preprocessing_review.md`
+records the coauthors' verification of the analytic cuts and preprocessing on 2026-09-09.
+The primary controls are `CSDG_ANALYSIS_SEED` (20260714), `CSDG_QUICK` (0), `CSDG_THREADS` (1),
+`CSDG_ALE_BOOTSTRAP_WORKERS` (4) and `CSDG_RUN_ID`. Set `CSDG_ALE_BOOTSTRAP_WORKERS=1` on Windows.
+For separate evidence runs, set `CSDG_SHILD_PARENT` and `CSDG_PISA_PARENT` to the study pairs and
+`CSDG_G4_WORKERS` to the desired number of local-fidelity workers, up to six.
+
+## Verification
+
+```sh
+for test in analysis/tests/*.R; do Rscript "$test" || exit 1; done
 Rscript analysis/build_delivery.R --self-test
 ```
-
-## Execute the analyses
-
-Use quick mode only to validate the computational path:
-
-```sh
-CSDG_QUICK=1 CSDG_RUN_ID=smoke-shild Rscript analysis/shild/analysis.R
-CSDG_QUICK=1 CSDG_RUN_ID=smoke-pisa Rscript analysis/pisa/analysis.R
-```
-
-Run the complete analysis workflow with publication settings and one new run identifier:
-
-```sh
-CSDG_QUICK=0 CSDG_ANALYSIS_SEED=20260714 CSDG_RUN_ID=publication-current \
-  Rscript analysis/run_all.R
-```
-
-The complete workflow runs the preflight, both studies, the evidence synthesis, and the delivery audit. It writes
-the final private/upload pairs below `paper_artifacts/current/` and creates the shareable archive at
-`paper_artifacts/current/delivery/CSDG_publication_results_upload.zip`. It stops before computation if
-`paper_artifacts/current/` already exists, so a completed result is never overwritten. The archive records
-`ELIGIBLE` only after all release gates, including the recorded preprocessing verification and structural output
-audit, pass; otherwise it lists the unmet conditions.
-
-The study scripts can also be run separately when an individual analysis needs inspection:
-
-```sh
-CSDG_QUICK=0 CSDG_ANALYSIS_SEED=20260714 CSDG_RUN_ID=publication-shild \
-  Rscript analysis/shild/analysis.R
-CSDG_QUICK=0 CSDG_ANALYSIS_SEED=20260714 CSDG_RUN_ID=publication-pisa \
-  Rscript analysis/pisa/analysis.R
-```
-
-After verifying separately produced private/upload pairs, run the systematic audit and evidence synthesis:
-
-```sh
-CSDG_SHILD_PARENT=paper_artifacts/<shild-pair-or-private-run> \
-CSDG_PISA_PARENT=paper_artifacts/<pisa-pair-or-private-run> \
-CSDG_RUN_ID=publication-evidence \
-  Rscript analysis/evidence_synthesis.R
-```
-
-### PISA country-level summaries
-
-Two checkpointed focused runners extend the frozen PISA analysis without rerunning unrelated diagnostics. They read
-protected model or prediction objects in place and write aggregate-only tables; the protected objects, sampled row
-identifiers, and row-level predictions are never copied into the public outputs.
-
-Run 50 deterministic PV1 training-size-matched removals per observed country with:
-
-```sh
-CSDG_FOCAL_OOF_RDS=<private-all-PV-OOF-object> \
-CSDG_MATCHED_OUTPUT_DIR=analysis/pisa/results/pisa_matched_control_50 \
-CSDG_MATCHED_REPETITIONS=50 CSDG_MATCHED_WORKERS=10 \
-  Rscript analysis/pisa/run_pv1_matched_controls.R
-```
-
-Run 500 school-within-country bootstrap replicates for each stored LOCO country/plausible-value prediction set with:
-
-```sh
-CSDG_LOCO_PREDICTIONS_RDS=<private-LOCO-predictions-object> \
-CSDG_FOCAL_OOF_RDS=<private-all-PV-OOF-object> \
-CSDG_LOCO_CALIBRATION_OUTPUT_DIR=analysis/pisa/results/pisa_loco_country_calibration_500 \
-CSDG_LOCO_CALIBRATION_REPETITIONS=500 CSDG_LOCO_CALIBRATION_WORKERS=10 \
-  Rscript analysis/pisa/run_loco_country_calibration_bootstrap.R
-```
-
-The country-calibration intervals condition on the stored LOCO predictions. The pipeline is not refitted, and the
-intervals omit model-training, plausible-value-generation, survey-design, new-country, and future-cycle uncertainty.
-
-The public aggregates of both runners are stored in `analysis/pisa/results/` and summarized in `final_docs/`.
-
-Each script is deliberately written as a sequence of named objects and analysis sections, not as one enclosing
-function. To inspect intermediate objects, open the file in RStudio or another R editor and execute it section by
-section from the repository root. Execute the setup and run-contract sections once, then evaluate each complete
-top-level expression in order. The run logger remains active through the core analysis and is stopped before the
-transactional release finalization. After an unhandled error, start a fresh run contract before producing publication
-artifacts.
-
-## Figures
-
-Reusable table-backed graphics are produced by the package plotting API; the analysis scripts retain only
-study-specific graphics. Every component is saved as a separate PDF and PNG file without titles or captions, which
-belong in LaTeX. Figure metadata are written to each run's `upload/provenance/` folder. The repository README maps the
-figures of the article to their generators.
-
-## Assembling a results archive
-
-The private result contains fitted objects and restricted diagnostics. The corresponding `_upload` directory is the
-sanitized shareable result. Do not assemble an archive from selected screenshots or from a private directory.
-
-Before assembling an archive:
-
-1. verify each private manifest and sanitized upload manifest;
-2. inspect all warnings, source tables, plots, and interpretation boundaries;
-3. retain the dated responsible-co-author verification and run linkage in `preprocessing_review.md`;
-4. run the output audit and package tests; and
-5. build the archive from the complete sanitized directories.
-
-The archive builder verifies its result after construction and writes a ZIP archive plus a SHA-256 sidecar. Share
-the complete verified archive so that tables, figures, figure metadata, code, provenance, and verification records
-remain together.

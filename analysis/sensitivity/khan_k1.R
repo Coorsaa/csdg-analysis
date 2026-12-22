@@ -1,4 +1,4 @@
-# Claim K1 of Khan et al. (2024) in Supplement K (Table S41): self-rated health has the largest PFI, assessed for our
+# Claim K1 of Khan et al. (2024) in Supplement K (Table S38): self-rated health has the largest PFI, assessed for our
 # random forest learner. Compares self-rated health (A2) with depressiveness (D2) fold by fold, using the stored
 # per-fold PFI of that learner (10 permutations per fold) and the rules of Supplements A.2 and D.4. Run from the
 # repository root:

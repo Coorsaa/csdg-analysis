@@ -1,0 +1,32 @@
+quantity,result
+respondents (rows of the task),"16,971"
+items,27
+"held-out log loss, XGBoost",0.1222
+"held-out log loss, model without predictors",0.2285
+minimum importance and smallest relevant difference (1% of the improvement),0.001064
+statement (a): mean PFI of self-rated health (A2),0.04635
+statement (a): mean PFI of depressiveness (D2),0.03580
+statement (a): mean PFI of the largest other item,0.005621 (M8)
+"statement (a): weakest comparison A2 - 2 x other item (of 25), corrected 95% interval (SE doubled)","[0.02096, 0.04926] (M8)"
+"statement (a): weakest comparison D2 - 2 x other item (of 25), corrected 95% interval (SE doubled)","[0.01627, 0.03285] (M8)"
+"statement (a): smallest ratio to the largest other item of the fold, A2",5.120
+"statement (a): smallest ratio to the largest other item of the fold, D2",4.097
+"statement (a): folds that reproduce the claim (stability, G5)",10 of 10 (supported)
+"statement (a), interval rule alone (mc_precision = NULL): assessment",met (exploratory)
+"statement (a), precision rule, 20 permutations: comparisons with Monte Carlo SE above 0.1 x doubled SE","2 of 50 (largest ratio 0.117, D2 - 2 x D8)"
+"statement (a), default criteria (interval and precision rule), 20 permutations: assessment",unresolved (exploratory) (content open)
+"statement (a), precision rule, next step (500 permutations per fold of their items): these comparisons","D2 - 2 x D8 0.02820 [0.02208, 0.03431], ratio 0.0208, supported; D2 - 2 x E17 0.02714 [0.02096, 0.03331], ratio 0.0212, supported"
+"statement (a), precision rule after the next step: assessment",met (exploratory) (content supported)
+"stronger claim: mean difference A2 - D2, corrected 95% interval (SE doubled)","0.01055 [-0.007379, 0.02847]"
+stronger claim: content (G2),"open (lower bound -0.007379, below 0.001064)"
+"stronger claim: folds with A2 > D2 (stability, G5)",9 of 10 (supported)
+stronger claim: assessment,unresolved (exploratory)
+stronger claim: assessment by the same rule from the stored permutations of the primary run,"unresolved; difference 0.009657 [-0.008673, 0.02799]; 9 of 10 folds"
+stronger claim: further sets of 20 permutations per fold with the claim met,0 of 20 (lower bound from -0.009126 to -0.006025)
+"stronger claim, 500 permutations per fold: mean difference A2 - D2, corrected 95% interval (SE doubled)","0.01032 [-0.007540, 0.02818]"
+"stronger claim, 500 permutations per fold: folds with A2 > D2; failing folds",9 of 10; 1 failing
+"stronger claim, 500 permutations per fold: assessment","unresolved (content open, stability supported)"
+"stronger claim, 500 permutations per fold, SE not doubled: assessment","met (content supported, lower bound 0.001389)"
+"stronger claim, precision rule, 20 permutations: Monte Carlo SE over doubled SE; assessment",0.0435; unresolved (exploratory) (content open)
+"stronger claim, precision rule, 500 permutations per fold of A2 and D2: Monte Carlo SE over doubled SE; assessment",0.00892; unresolved (exploratory) (content open)
+"stronger claim, every fitted model: uncertainty of the reversal in fold 9",0.002388 (500 permutations) versus a held-out bootstrap SE of 0.007484: 0.319 SEs

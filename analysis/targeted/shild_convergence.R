@@ -19,16 +19,15 @@ run_shild_convergence = function(workspace, private_output, project_root = getwd
   dir.create(private_output, recursive = TRUE, showWarnings = FALSE)
   stopifnot(workers >= 1L, workers <= 2L,
     !startsWith(normalizePath(private_output), paste0(normalizePath(project_root), "/")))
-  source_paths = file.path(project_root, c("analysis/targeted/shild_convergence.R",
-    "analysis/targeted/local_helpers.R", "R/csdg_local_faithfulness.R", "R/csdg_local_fidelity_audit.R"))
-  source_hashes = setNames(vapply(source_paths, targeted_sha256, character(1L)), basename(source_paths))
+  scripts = c("shild_convergence.R", "local_helpers.R")
+  source_hashes = targeted_source_hashes(project_root, scripts)
   output = file.path(project_root, "analysis/targeted/results/shild")
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   previous_path = file.path(output, "shild_convergence_metadata.json")
   previous_metadata = if (file.exists(previous_path)) jsonlite::read_json(previous_path) else NULL
   settings = rbindlist(list(data.table(n = c(250L, 500L, 1000L, 2000L), lambda = .001, role = "size"),
     data.table(n = 1000L, lambda = c(.0001, .01), role = "regularization")))
-  signature = digest::digest(list(model = verified$model_sha256, cases = selected$case_label, settings = settings,
+  signature = digest::digest(list(sources = source_hashes, model = verified$model_sha256, cases = selected$case_label, settings = settings,
     helper = targeted_sha256(file.path(project_root, "analysis/targeted/local_helpers.R"))), algo = "sha256")
   start = proc.time()[["elapsed"]]
   cached_before = sum(file.exists(file.path(private_output, paste0("convergence_", selected$case_label, ".rds"))))
@@ -92,7 +91,7 @@ run_shild_convergence = function(workspace, private_output, project_root = getwd
   fwrite(summary, file.path(output, "shild_convergence_summary.csv"))
   fwrite(selected[, .N, by = .(fold, prediction_score_decile)],
     file.path(output, "shild_convergence_design_cells.csv"))
-  jsonlite::write_json(list(status = "executed_on_verified_frozen_models", date = "2026-09-10",
+  jsonlite::write_json(list(status = "executed_on_verified_frozen_models", date = as.character(Sys.Date()),
     source_sha256 = as.list(source_hashes),
     model_sha256 = verified$model_sha256, cache_signature = signature, n_cases = 30L, replicates = 5L,
     case_selection = paste("Three fixed cyclic fold offsets per decile;",
@@ -114,7 +113,7 @@ run_shild_convergence = function(workspace, private_output, project_root = getwd
     interpretation = "Retrospective bounded size and regularization sensitivity; no universal approximation claim"
   ), file.path(output, "shild_convergence_metadata.json"), pretty = TRUE, auto_unbox = TRUE)
   stopifnot(identical(source_hashes,
-    setNames(vapply(source_paths, targeted_sha256, character(1L)), basename(source_paths))))
+    targeted_source_hashes(project_root, scripts)))
   stopifnot(identical(verified$model_sha256, targeted_sha256(file.path(workspace,
     "paper_artifacts/current/shild/private/objects/shild_csdg_result_private.rds"))))
   message("Completed fixed-evaluation convergence and bounded penalty sensitivity for all 30 cases.")

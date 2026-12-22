@@ -1,15 +1,10 @@
-# Results of the primary study runs
+# Aggregate results of the primary studies
 
-Shareable aggregate outputs of the primary SHILD and PISA runs and of the evidence synthesis (`mlr3autoiml` 0.1.0,
-September 2026). Scripts in `analysis/` read these tables. Fitted models, predictions, and case-level records are not
-included.
+The tables in `STUDY_RESULTS/SHILD/` and `STUDY_RESULTS/PISA/` summarize the primary survey fits.
+`EVIDENCE_SYNTHESIS/` holds the local fidelity evaluation across 300 SHILD cases and cross-study summaries.
+The article archive includes the subset of these tables used by the analysis scripts. The claim register
+in [the supplement](../supplement/article_claim_records.csv) links the article's conclusions to their evidence.
 
-- `STUDY_RESULTS/SHILD/`, `STUDY_RESULTS/PISA/`: outputs of `analysis/shild/analysis.R` and `analysis/pisa/analysis.R`.
-- `EVIDENCE_SYNTHESIS/`: 300-case SHILD local-fidelity evaluation and cross-study summaries (`analysis/evidence_synthesis.R`).
-- `provenance/`: session information of the three runs (`shild_sessionInfo.txt`, `pisa_sessionInfo.txt`,
-  `evidence_synthesis_sessionInfo.txt`; R 4.5.1, `mlr3autoiml` 0.1.0), with local library paths redacted.
-
-The claim cards in these outputs configure the diagnostic audit of the runs; they are not the claims of the article.
-The G0b row of `STUDY_RESULTS/SHILD/tables/shild_report_card.csv` is `unresolved` because the run (September 8, 2026)
-recorded the preprocessing verification as not checked; the verification was recorded afterward
-(`analysis/preprocessing_review.md`, September 9, 2026), and the article assesses G0b for each claim, not from this row.
+The primary run scripts write separate private and public outputs. The [analysis guide](../analysis/README.md)
+describes how to reconstruct them from the study inputs. The preprocessing review is documented in
+[the study record](../analysis/preprocessing_review.md).

@@ -1,0 +1,19 @@
+n,truth,rule,procedure,numerator,denominator,estimate,lower,upper,unresolved_true,not_met_true,unresolved_false,not_met_false
+300,false,careful_practice,Unwidened interval,18,305,0.059016393442623,0.0376532484277454,0.0913497001168835,,,,
+1000,false,careful_practice,Unwidened interval,16,172,0.0930232558139535,0.0580711635654386,0.145757097761953,,,,
+5000,false,careful_practice,Unwidened interval,2,33,0.0606060606060606,0.0167808830871919,0.196062448086478,,,,
+300,false,csdg,CSDG (marginal permutation),0,305,0,0,0.0124382873833153,689,0,305,0
+1000,false,csdg,CSDG (marginal permutation),1,172,0.00581395348837209,0.00102704386014175,0.0321929877516903,767,0,171,0
+5000,false,csdg,CSDG (marginal permutation),0,33,0,0,0.104269997542452,476,0,33,0
+300,false,point,Point estimates,305,305,1,,,,,,
+1000,false,point,Point estimates,172,172,1,,,,,,
+5000,false,point,Point estimates,33,33,1,,,,,,
+300,true,careful_practice,Unwidened interval,120,695,0.172661870503597,0.146381544439119,0.202540883878428,,,,
+1000,true,careful_practice,Unwidened interval,315,828,0.380434782608696,0.347990104968319,0.413983768898577,,,,
+5000,true,careful_practice,Unwidened interval,792,967,0.819027921406412,0.79351521624534,0.842015945299291,,,,
+300,true,csdg,CSDG (marginal permutation),6,695,0.00863309352517986,0.00396245867517759,0.0187057139421523,689,0,305,0
+1000,true,csdg,CSDG (marginal permutation),61,828,0.0736714975845411,0.0577789297089082,0.0935016508467907,767,0,171,0
+5000,true,csdg,CSDG (marginal permutation),491,967,0.50775594622544,0.476277339906703,0.539173174555484,476,0,33,0
+300,true,point,Point estimates,695,695,1,,,,,,
+1000,true,point,Point estimates,828,828,1,,,,,,
+5000,true,point,Point estimates,967,967,1,,,,,,

@@ -10,7 +10,7 @@ script_path = if (length(file_argument)) {
 analysis_dir = dirname(dirname(normalizePath(script_path, winslash = "/", mustWork = FALSE)))
 project_root = normalizePath(file.path(analysis_dir, ".."), winslash = "/", mustWork = TRUE)
 
-required = c("data.table", "devtools", "ggplot2", "png")
+required = c("data.table", "ggplot2", "png")
 missing = required[!vapply(required, requireNamespace, logical(1L), quietly = TRUE)]
 if (length(missing)) {
   stop("Missing study-plot test packages: ", paste(missing, collapse = ", "), ".", call. = FALSE)

@@ -1,0 +1,66 @@
+application,claim,property,status_none,status_open,status_ratio,detail,status_selected
+SHILD,stronger claim,"G2 content, (i) 10 folds of the article; csdg_importance(), 20 permutations, seed 20260714",open,open,open,supported comparisons 25 / 23 / 25 of 26 (none/open/ratio); not supported under the ratio rule: D2,open
+SHILD,stronger claim,"G2 content, (i) 10 folds of the article; primary run, 2 x 10 permutations pooled",open,open,open,supported comparisons 25 / 23 / 25 of 26 (none/open/ratio); not supported under the ratio rule: D2,open
+SHILD,stronger claim,"G2 content, (ii) 10 x 10 repeated cross-validation; csdg_importance(), 20 permutations; variance 1/(rK) + n_test/n_train (comparison)",open,open,open,supported comparisons 25 / 23 / 25 of 26 (none/open/ratio); not supported under the ratio rule: D2,open
+SHILD,stronger claim,"G2 content, (ii) 10 x 10 repeated cross-validation; csdg_importance(), 20 permutations; variance 1/K + n_test/n_train",open,open,open,supported comparisons 25 / 23 / 25 of 26 (none/open/ratio); not supported under the ratio rule: D2,open
+SHILD (K1),"K1, brier",G2 content,open,open,open,not supported under the ratio rule: C1 D2 F15,open
+SHILD (K1),"K1, log_loss",G2 content,open,open,open,not supported under the ratio rule: C1 D2 F15,open
+PISA,C1,"all decisive comparisons, exploratory (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 1,open
+PISA,C2,"all decisive comparisons, exploratory (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 4,open
+PISA,C2 with the complete family,"all decisive comparisons, exploratory (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 4,open
+PISA,C4,"all decisive comparisons, exploratory (Rubin)",supported,supported,supported,fold-level: supported / supported / supported (none/open/ratio); covered comparisons 0,supported
+PISA,C1,"all decisive comparisons, confirmatory (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 1,open
+PISA,C2,"all decisive comparisons, confirmatory (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 0,open
+PISA,C2 with the complete family,"all decisive comparisons, confirmatory (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 0,open
+PISA,C4,"all decisive comparisons, confirmatory (Rubin)",supported,supported,supported,fold-level: supported / supported / supported (none/open/ratio); covered comparisons 0,supported
+PISA,C1,"all decisive comparisons, exploratory_without_spain (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 1,open
+PISA,C2,"all decisive comparisons, exploratory_without_spain (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 4,open
+PISA,C2 with the complete family,"all decisive comparisons, exploratory_without_spain (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 4,open
+PISA,C4,"all decisive comparisons, exploratory_without_spain (Rubin)",supported,supported,supported,fold-level: supported / supported / supported (none/open/ratio); covered comparisons 0,supported
+PISA,C1,"all decisive comparisons, confirmatory_without_spain (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 1,open
+PISA,C2,"all decisive comparisons, confirmatory_without_spain (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 0,open
+PISA,C2 with the complete family,"all decisive comparisons, confirmatory_without_spain (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 0,open
+PISA,C4,"all decisive comparisons, confirmatory_without_spain (Rubin)",supported,supported,supported,fold-level: supported / supported / supported (none/open/ratio); covered comparisons 0,supported
+PISA,C3,"all decisive comparisons, exploratory (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 0,open
+PISA,C3,"all decisive comparisons, confirmatory (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 0,open
+PISA,C3,"all decisive comparisons, exploratory_without_spain (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 0,open
+PISA,C3,"all decisive comparisons, confirmatory_without_spain (Rubin)",open,open,open,fold-level: open / open / open (none/open/ratio); covered comparisons 0,open
+PISA,C2,"per learner, xgboost, exploratory (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2 with the complete family,"per learner, xgboost, exploratory (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2,"per learner, random_forest, exploratory (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2 with the complete family,"per learner, random_forest, exploratory (Rubin)",open,open,open,not supported under the ratio rule: METASUM ses_family,open
+PISA,C2,"per learner, ridge_fixed, exploratory (Rubin)",open,open,open,not supported under the ratio rule: ESCS HOMEPOS WEALTH,open
+PISA,C2 with the complete family,"per learner, ridge_fixed, exploratory (Rubin)",supported,open,supported,not supported under the ratio rule: ,supported
+PISA,C2,"per learner, ridge_cv, exploratory (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2 with the complete family,"per learner, ridge_cv, exploratory (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2,"per learner, xgboost, confirmatory (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2 with the complete family,"per learner, xgboost, confirmatory (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2,"per learner, random_forest, confirmatory (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2 with the complete family,"per learner, random_forest, confirmatory (Rubin)",open,open,open,not supported under the ratio rule: ses_family,open
+PISA,C2,"per learner, ridge_fixed, confirmatory (Rubin)",open,open,open,not supported under the ratio rule: ESCS HOMEPOS WEALTH,open
+PISA,C2 with the complete family,"per learner, ridge_fixed, confirmatory (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2,"per learner, ridge_cv, confirmatory (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2 with the complete family,"per learner, ridge_cv, confirmatory (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2,"per learner, xgboost, exploratory_without_spain (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2 with the complete family,"per learner, xgboost, exploratory_without_spain (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2,"per learner, random_forest, exploratory_without_spain (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2 with the complete family,"per learner, random_forest, exploratory_without_spain (Rubin)",open,open,open,not supported under the ratio rule: METASUM ses_family,open
+PISA,C2,"per learner, ridge_fixed, exploratory_without_spain (Rubin)",open,open,open,not supported under the ratio rule: ESCS HOMEPOS WEALTH METASUM,open
+PISA,C2 with the complete family,"per learner, ridge_fixed, exploratory_without_spain (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2,"per learner, ridge_cv, exploratory_without_spain (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2 with the complete family,"per learner, ridge_cv, exploratory_without_spain (Rubin)",supported,open,open,not supported under the ratio rule: METASUM,open
+PISA,C2,"per learner, xgboost, confirmatory_without_spain (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2 with the complete family,"per learner, xgboost, confirmatory_without_spain (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2,"per learner, random_forest, confirmatory_without_spain (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2 with the complete family,"per learner, random_forest, confirmatory_without_spain (Rubin)",open,open,open,not supported under the ratio rule: ses_family,open
+PISA,C2,"per learner, ridge_fixed, confirmatory_without_spain (Rubin)",open,open,open,not supported under the ratio rule: ESCS HOMEPOS WEALTH,open
+PISA,C2 with the complete family,"per learner, ridge_fixed, confirmatory_without_spain (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2,"per learner, ridge_cv, confirmatory_without_spain (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,C2 with the complete family,"per learner, ridge_cv, confirmatory_without_spain (Rubin)",supported,supported,supported,not supported under the ratio rule: ,supported
+PISA,model agreement (initial learners),G6a models (Rubin),open,open,open,"contradictions (three learners / with ridge): none 0/0, open 0/0, ratio 0/0",open
+PISA tuned learners,C1 analog,"analogue status (Rubin), admitted default_10pct",open,open,open,not supported under the ratio rule: HOMEPOS - ST001D01T; HOMEPOS - ESCS; HOMEPOS - WEALTH; HOMEPOS - ICTRES; HOMEPOS - JOYREAD; HOMEPOS - UNDREM; HOMEPOS - EFFORT1; HOMEPOS - EFFORT2; METASUM - ST001D01T; METASUM - ESCS; METASUM - WEALTH; METASUM - JOYREAD; METASUM - UNDREM; SCREADCOMP - ST001D01T; SCREADCOMP - ESCS; SCREADCOMP - WEALTH; SCREADCOMP - JOYREAD; SCREADDIFF - ST001D01T; SCREADDIFF - ESCS; SCREADDIFF - WEALTH; SCREADDIFF - JOYREAD; SCREADDIFF - DIRINS; SCREADDIFF - EFFORT1; SCREADDIFF - EFFORT2,open
+PISA tuned learners,C2 analog,"analogue status (Rubin), admitted default_10pct",supported,open,open,not supported under the ratio rule: xgboost_tuned METASPAM - METASUM,open
+PISA tuned learners,C1 analog,"analogue status (Rubin), admitted points_5",open,open,open,not supported under the ratio rule: HOMEPOS - ST001D01T; HOMEPOS - ESCS; HOMEPOS - WEALTH; HOMEPOS - ICTRES; HOMEPOS - JOYREAD; HOMEPOS - UNDREM; HOMEPOS - EFFORT1; HOMEPOS - EFFORT2; METASUM - ST001D01T; METASUM - ESCS; METASUM - WEALTH; METASUM - JOYREAD; METASUM - UNDREM; SCREADCOMP - ST001D01T; SCREADCOMP - ESCS; SCREADCOMP - WEALTH; SCREADCOMP - JOYREAD; SCREADDIFF - ST001D01T; SCREADDIFF - ESCS; SCREADDIFF - WEALTH; SCREADDIFF - JOYREAD; SCREADDIFF - DIRINS; SCREADDIFF - EFFORT1; SCREADDIFF - EFFORT2,open
+PISA tuned learners,C2 analog,"analogue status (Rubin), admitted points_5",supported,open,open,not supported under the ratio rule: xgboost_tuned METASPAM - METASUM; random_forest_tuned METASPAM - METASUM,open
+PISA tuned learners,model-agreement analogue (5-point tolerance),"G6a models (Rubin), complete family as one unit",open,open,open,contradictions none/open/ratio: 0/0/0,open
+PISA tuned learners,model-agreement analogue (5-point tolerance),"G6a models (Rubin), 41 single predictors, overlapping indices open",open,open,open,contradictions none/open/ratio: 0/0/0,open

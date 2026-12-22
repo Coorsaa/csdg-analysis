@@ -1,0 +1,14 @@
+check,learner,outcome_id,design,fold,quantity,reference,value,difference,n_compared
+PV1 fold RMSE vs tuning check,random_forest_tuned,PV1READ,full,1,rmse,72.8688202946741,72.8688202946741,-4.2632564145606e-14,
+PV1 fold RMSE vs tuning check,random_forest_tuned,PV1READ,full,2,rmse,71.1999439435928,71.1999439435928,-2.8421709430404e-14,
+PV1 fold RMSE vs tuning check,random_forest_tuned,PV1READ,full,3,rmse,71.9173539916806,71.9173539916806,-1.4210854715202e-14,
+PV1 fold RMSE vs tuning check,random_forest_tuned,PV1READ,full,4,rmse,73.0441416296724,73.0441416296724,-1.4210854715202e-14,
+PV1 fold RMSE vs tuning check,random_forest_tuned,PV1READ,full,5,rmse,72.3725981452373,72.3725981452373,-2.8421709430404e-14,
+PV1 fold RMSE vs tuning check,xgboost_tuned,PV1READ,full,1,rmse,67.4148072553866,67.4242041456231,0.00939689023648782,
+PV1 fold RMSE vs tuning check,xgboost_tuned,PV1READ,full,2,rmse,66.0546972600862,66.0506013376697,-0.00409592241648227,
+PV1 fold RMSE vs tuning check,xgboost_tuned,PV1READ,full,3,rmse,66.2473512807997,66.1938436962895,-0.0535075845102142,
+PV1 fold RMSE vs tuning check,xgboost_tuned,PV1READ,full,4,rmse,67.590331083902,67.51394680461,-0.0763842792919718,
+PV1 fold RMSE vs tuning check,xgboost_tuned,PV1READ,full,5,rmse,67.0398767911351,67.0976673411769,0.0577905500417586,
+unchanged learners taken from the exploratory stage,ridge_fixed,,,,"fold rmse, fold pfi, coefficients, ale",,,,150
+unchanged learners taken from the exploratory stage,ridge_cv,,,,"fold rmse, fold pfi, coefficients, ale",,,,150
+unchanged learners taken from the exploratory stage,featureless,,,,"fold rmse, fold pfi, coefficients, ale",,,,50

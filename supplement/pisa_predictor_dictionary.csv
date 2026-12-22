@@ -1,0 +1,42 @@
+code,released_label_and_article_name,response_format_or_index_type,missing_percent_exploratory
+ADAPTIVITY,Adaptation of instruction (WLE),WLE index,5.6
+AGE,Age,Years,0.0
+ATTLNACT,Attitude towards school: learning activities (WLE),WLE index,6.9
+BELONG,Subjective well-being: Sense of belonging to school (WLE),WLE index,9.4
+CULTPOSS,Cultural possessions at home (WLE); cultural possessions,WLE index,3.5
+DIRINS,Teacher-directed instruction (WLE),WLE index,7.5
+DISCLIMA,Disciplinary climate in test language lessons (WLE),WLE index,3.1
+EFFORT1,How much effort did you put into this test?,Rating (1–10),10.7
+EFFORT2,How much effort would you have invested?,Rating (1–10),11.1
+ESCS,"Index of economic, social and cultural status; ESCS",Composite index,3.2
+GFOFAIL,General fear of failure (WLE),WLE index,12.2
+HEDRES,Home educational resources (WLE); home educational resources,WLE index,2.8
+HISEI,Index highest parental occupational status; parental occupation,Numeric,8.2
+HOMEPOS,Home possessions (WLE); home possessions,WLE index,2.4
+ICTRES,ICT resources (WLE); ICT resources,WLE index,2.6
+IMMIG,Index Immigration status,Categorical (3),6.9
+ISCEDD,ISCED designation,Categorical (4),3.1
+ISCEDL,ISCED level,Categorical (2),3.1
+ISCEDO,ISCED orientation,Categorical (4),3.1
+JOYREAD,Joy/Like reading (WLE); enjoyment of reading,WLE index,3.8
+LANGN,Language at home (3-digit code); language at home,Categorical (113 codes),2.5
+MASTGOAL,Mastery goal orientation (WLE),WLE index,9.1
+METASPAM,Meta-cognition: assess credibility; assessing credibility,Index,10.9
+METASUM,Meta-cognition: summarising; summarizing strategies,Index,9.8
+PARED,Index highest parental education in years of schooling; parental education,Years of schooling,4.0
+PERFEED,Perceived feedback (WLE),WLE index,8.2
+RESILIENCE,Resilience (WLE),WLE index,13.1
+SCREADCOMP,Self-concept of reading: Perception of competence (WLE); perceived reading competence,WLE index,6.8
+SCREADDIFF,Self-concept of reading: Perception of difficulty (WLE); perceived reading difficulty,WLE index,6.7
+ST001D01T,Student International Grade (Derived); grade,Categorical (8 codes),0.0
+ST004D01T,Student (Standardized) Gender,Categorical (2),0.0
+STIMREAD,Teacher's stimulation of reading engagement perceived by student (WLE),WLE index,5.4
+TEACHINT,Perceived teacher's interest (WLE),WLE index,7.9
+TEACHSUP,Teacher support in test language lessons (WLE),WLE index,6.2
+UNDREM,Meta-cognition: understanding and remembering; understanding and remembering,Index,9.5
+WEALTH,Family wealth (WLE); family wealth,WLE index,2.5
+WORKMAST,Work mastery (WLE),WLE index,11.5
+SCH_EDUSHORT,Shortage of educational material (WLE),WLE index,4.6
+SCH_STAFFSHORT,Shortage of educational staff (WLE),WLE index,4.8
+SCH_STUBEHA,Student behaviour hindering learning (WLE),WLE index,4.2
+SCH_TEACHBEHA,Teacher behaviour hindering learning (WLE),WLE index,4.3

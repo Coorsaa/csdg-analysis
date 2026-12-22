@@ -7,6 +7,7 @@ suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
 #   Rscript analysis/sensitivity/render_paired_difference_figure.R [OUTPUT_PDF]
 # The default output is written to analysis/sensitivity/results/; copy it to the manuscript's
 # v5/analysis_figs/ folder.
+source("analysis/shared/study_helpers.R")
 args = commandArgs(trailingOnly = TRUE)
 root = getwd()
 stopifnot(file.exists(file.path(root, "analysis", "sensitivity", "render_paired_difference_figure.R")))
@@ -29,4 +30,4 @@ plot = ggplot(data, aes(x = factor(prediction_score_decile), y = median)) +
   scale_y_continuous(limits = c(-.035, .005), breaks = seq(-.03, 0, .01)) +
   labs(x = "Decile of predicted probability", y = "RMSE difference\n(log-odds minus probability)") + theme
 
-ggsave(output_pdf, plot, width = 4, height = 3.2, device = cairo_pdf, bg = "white")
+ggsave(output_pdf, plot, width = 4, height = 3.2, device = .analysis_pdf, bg = "white")

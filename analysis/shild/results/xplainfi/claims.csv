@@ -1,0 +1,5 @@
+method,claim,shuffles,comparisons,supported,need_more,assessment,lead,lower,upper
+xplainfi,relies_mainly,20,50,50,0,met,,,
+xplainfi,order,20,1,0,0,unresolved,0.0103096759191021,-0.00835021833240341,0.0289695701706075
+mlr3autoiml,relies_mainly,20,50,48,2,unresolved,,,
+mlr3autoiml,order,20,1,0,0,unresolved,0.0105462287480399,-0.00737887582914095,0.0284713333252207

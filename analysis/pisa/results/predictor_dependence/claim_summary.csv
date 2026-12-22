@@ -1,0 +1,11 @@
+claim,sample,n_comparisons,n_dependent,n_dependent_outside_ses_family,largest_r2_outside_ses_family
+C1: XGBoost top five (initial settings),confirmatory,180,0,0,0.226478143014327
+C2: assessing credibility is the most important predictor (every admitted learner),confirmatory,40,0,0,0.154149300018074
+"Exploratory: model agreement, linear regression",exploratory,180,5,1,0.517356523523464
+Tuned XGBoost top five,exploratory,180,3,0,0.237737860045996
+Exploratory: XGBoost top five across plausible values (initial settings),exploratory,180,0,0,0.237737860045996
+"Exploratory: model agreement, XGBoost (initial settings)",exploratory,180,0,0,0.237737860045996
+"Exploratory: model agreement, random forest (initial settings)",exploratory,180,0,0,0.193935420741557
+C1 in the exploratory sample,exploratory,180,0,0,0.237737860045996
+Tuned random forest top five,exploratory,180,0,0,0.193935420741557
+C2: assessing credibility is the most important predictor (every admitted learner),exploratory,40,0,0,0.1605106951538

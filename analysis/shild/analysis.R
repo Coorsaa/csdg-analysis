@@ -18,7 +18,7 @@ source(file.path(analysis_dir, "shared", "output_audit.R"), local = FALSE)
 
 .assert_canonical_environment()
 .assert_packages(c(
-  "data.table", "devtools", "digest", "ggplot2", "glmnet", "jsonlite", "mlr3",
+  "data.table", "digest", "ggplot2", "glmnet", "jsonlite", "mlr3",
   "mlr3learners", "mlr3measures", "mlr3misc", "mlr3pipelines", "png", "ranger", "rpart", "xgboost", "yaml"
 ))
 
@@ -359,15 +359,15 @@ claim_original = csdg_claim(
   id = "SHILD-C0",
   statement = c0$statement,
   claim_type = c("local_explanation", "decision"),
-  target = c0$target,
-  semantics = "fitted_model_description",
+  quantity = c0$quantity,
+  meaning = "model_description",
   unit = "SHILD respondent",
   population = "Supplied Danish SHILD respondents aged 16-64 with an observed extreme-response label",
-  analytic_distribution = c0$analytic_distribution,
-  model_scope = "cross_fitted_pipeline",
+  data = c0$data,
+  model = "learner",
   setting_scope = "analytic_sample",
-  scientific_use = c0$scientific_use,
-  explanation_design = c0$explanation_design,
+  use = c0$use,
+  procedure = c0$procedure,
   claim_level = "substantive",
   use_claim = TRUE,
   claim_version = "C0",
@@ -390,19 +390,19 @@ claim = csdg_claim_revision(
   claim_original,
   id = "SHILD-C1",
   claim_version = "C1",
-  revision_relation = "alternative_or_incomparable",
+  revision_relation = "incomparable",
   statement = c1$statement,
   claim_type = c("predictive_performance", "local_explanation"),
-  target = c1$target,
-  analytic_distribution = c1$analytic_distribution,
-  model_scope = "cross_fitted_pipeline",
+  quantity = c1$quantity,
+  data = c1$data,
+  model = "learner",
   intended_users = "Methods researchers evaluating the local-surrogate procedure",
   action = NULL,
   thresholds = NULL,
   consequences = NULL,
   subgroup_variables = NULL,
-  scientific_use = c1$scientific_use,
-  explanation_design = c1$explanation_design,
+  use = c1$use,
+  procedure = c1$procedure,
   claim_level = "substantive",
   use_claim = FALSE
 )
@@ -413,16 +413,16 @@ claim_stronger_excluded = csdg_claim_revision(
   revision_relation = "narrower",
   statement = c2$statement,
   claim_type = "local_explanation",
-  target = c2$target,
-  analytic_distribution = c2$analytic_distribution,
-  model_scope = "cross_fitted_pipeline",
+  quantity = c2$quantity,
+  data = c2$data,
+  model = "learner",
   intended_users = "Users of a specified individual-level interpretation workflow",
   action = NULL,
   thresholds = NULL,
   consequences = NULL,
   subgroup_variables = NULL,
-  scientific_use = c2$scientific_use,
-  explanation_design = c2$explanation_design,
+  use = c2$use,
+  procedure = c2$procedure,
   claim_level = "substantive",
   use_claim = TRUE
 )
@@ -469,7 +469,7 @@ measurement = csdg_measurement(
     )
   ),
   audit_variables = c("audit_gender", "audit_age_group"),
-  weights = "No analysis weights were supplied",
+  weights = "Unweighted primary analysis. The population sensitivity analysis weights held-out losses with pervgt.",
   notes = "Raw age and gender remain predictors; derived audit duplicates do not."
 )
 explanation = csdg_explanation(
@@ -510,6 +510,12 @@ config = csdg_config(
     loss = "logloss",
     top_k = 5L,
     min_top_k_overlap = NULL
+  ),
+  criteria = list(
+    generalization.rashomon_tolerance = list(
+      source = "SHILD exploratory performance screen",
+      rationale = "A 10% allowance scales the loss difference to the focal log loss. Halving and doubling it checks how the candidate set changes."
+    )
   ),
   generalization = list(
     rashomon_tolerance_absolute = 0,
@@ -806,6 +812,8 @@ model_ranks = copy(result$artifacts$rashomon$candidates)
 near_equivalence_tolerance_sensitivity = csdg_near_equivalence_sensitivity(
   result$artifacts$rashomon,
   tolerance_relative = c(0.05, 0.10, 0.20),
+  tolerance_source = config$criteria$generalization.rashomon_tolerance$source,
+  tolerance_rationale = config$criteria$generalization.rashomon_tolerance$rationale,
   reference_learner = "xgboost",
   scenario_id = c("focal_plus_5_percent", "focal_plus_10_percent", "focal_plus_20_percent")
 )
@@ -2030,7 +2038,7 @@ write_run_checkpoint(
   run,
   "shild_core_analysis",
   "completed",
-  list(overall_status = claim_support$overall_status, n_analytic = nrow(dt))
+  list(overall_status = claim_support$assessment, n_analytic = nrow(dt))
 )
 stop_run_logging(run_logging)
 

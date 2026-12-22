@@ -1,0 +1,5 @@
+learner,label,designs_fitted,n_fits,full_fits_probability_0,full_fits_probability_1,full_fits_outcome_at_bound,all_fits_probability_0,all_fits_probability_1,all_fits_outcome_at_bound,fits_with_outcome_at_bound,min_probability_dissatisfied,max_probability_satisfied
+xgboost,"XGBoost, fixed settings",28,280,0,0,0,0,0,0,0,0.0030556065030396,0.942562341690063
+xgboost_tuned,"XGBoost, tuned",28,280,0,0,0,0,0,0,0,0.0024146675132215,0.969768166542053
+ridge_logistic,Ridge logistic regression,28,280,0,0,0,0,0,0,0,0.00595443964929631,0.938000375994995
+random_forest_tuned,"Random forest, tuned",1,10,278,0,1,278,0,1,1,0,0.774619447821664

@@ -1,0 +1,6 @@
+cell,minutes,workers,replications
+WeakA_xgboost,1.49927395184835,3,300
+WeakB_xgboost,1.53406165043513,3,300
+WeakA_xgboost_n5000,10.744771750768,3,300
+WeakB_xgboost_n5000,10.6707501490911,3,300
+truth,0,3,

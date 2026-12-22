@@ -13,6 +13,8 @@ and prediction multiplicity for SHILD and PISA (15 components per study). `compu
 distributed as `publication.pdf`) assembles the components into a captioned reading copy with 28 figures, numbered
 CS1–CS28 so that they are distinct from the figures of the online supplement (S1, S2, ...).
 
+The [editable claim record](claim_record_template.csv), [19 decisions](article_claim_records.csv), and [evidence index](article_evidence_index.csv) accompany the article.
+
 ## Files
 
 - `computational_supplement.pdf`: the assembled supplement; `publication.tex` is its LaTeX source, written by

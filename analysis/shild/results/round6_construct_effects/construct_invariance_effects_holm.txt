@@ -1,0 +1,75 @@
+Holm across the 24 invariance effects of (c3) and (e), keying model, margin 0.20 SD, one-sided level 0.025
+    holm_rank criterion grouping parameter   item  effect     se             ci95 z_beyond p_beyond holm_threshold   p_holm holm_inner_limit contradicts_unadjusted                 decision
+        <int>    <char>   <char>    <char> <char>   <num>  <num>           <char>    <num>    <num>          <num>    <num>            <num>                 <lgcl>                   <char>
+ 1:         1        c3  outcome intercept     D2  0.5105 0.0366   [0.439, 0.582]     8.49 1.07e-17        0.00104 2.57e-16           0.3979                   TRUE beyond the margin (Holm)
+ 2:         2        c3  outcome intercept    D16 -0.3189 0.0338 [-0.385, -0.253]     3.52 2.15e-04        0.00109 4.93e-03          -0.2154                   TRUE beyond the margin (Holm)
+ 3:         3         e     mode intercept     D2 -0.2780 0.0253 [-0.328, -0.228]     3.08 1.02e-03        0.00114 2.25e-02          -0.2008                   TRUE beyond the margin (Holm)
+ 4:         4        c3  outcome intercept     D6 -0.1240 0.0377 [-0.198, -0.050]    -2.02 9.78e-01        0.00119 1.00e+00          -0.0096                  FALSE        within the margin
+ 5:         5        c3  outcome intercept     D8  0.0715 0.0389  [-0.005, 0.148]    -3.30 1.00e+00        0.00125 1.00e+00          -0.0462                  FALSE        within the margin
+ 6:         6         e     mode intercept     D8  0.1226 0.0229   [0.078, 0.168]    -3.37 1.00e+00        0.00132 1.00e+00           0.0535                  FALSE        within the margin
+ 7:         7        c3  outcome intercept    D10  0.0955 0.0304   [0.036, 0.155]    -3.44 1.00e+00        0.00139 1.00e+00           0.0044                  FALSE        within the margin
+ 8:         8        c3  outcome   loading    D16  0.0638 0.0333  [-0.001, 0.129]    -4.09 1.00e+00        0.00147 1.00e+00          -0.0352                  FALSE        within the margin
+ 9:         9        c3  outcome   loading     D2 -0.0806 0.0286 [-0.137, -0.025]    -4.18 1.00e+00        0.00156 1.00e+00           0.0038                  FALSE        within the margin
+10:        10        c3  outcome intercept     D4 -0.0401 0.0377  [-0.114, 0.034]    -4.24 1.00e+00        0.00167 1.00e+00           0.0706                  FALSE        within the margin
+11:        11         e     mode   loading     D2  0.0720 0.0296   [0.014, 0.130]    -4.32 1.00e+00        0.00179 1.00e+00          -0.0143                  FALSE        within the margin
+12:        12         e     mode intercept     D4 -0.0771 0.0256 [-0.127, -0.027]    -4.79 1.00e+00        0.00192 1.00e+00          -0.0030                  FALSE        within the margin
+13:        13         e     mode   loading     D6 -0.0885 0.0216 [-0.131, -0.046]    -5.15 1.00e+00        0.00208 1.00e+00          -0.0265                  FALSE        within the margin
+14:        14         e     mode intercept    D10  0.0538 0.0276  [-0.000, 0.108]    -5.30 1.00e+00        0.00227 1.00e+00          -0.0244                  FALSE        within the margin
+15:        15         e     mode intercept     D6 -0.0647 0.0244 [-0.113, -0.017]    -5.54 1.00e+00        0.00250 1.00e+00           0.0037                  FALSE        within the margin
+16:        16         e     mode   loading    D16  0.0515 0.0242   [0.004, 0.099]    -6.13 1.00e+00        0.00278 1.00e+00          -0.0157                  FALSE        within the margin
+17:        17        c3  outcome   loading     D8  0.0328 0.0231  [-0.012, 0.078]    -7.24 1.00e+00        0.00312 1.00e+00          -0.0304                  FALSE        within the margin
+18:        18         e     mode intercept    D16 -0.0340 0.0226  [-0.078, 0.010]    -7.34 1.00e+00        0.00357 1.00e+00           0.0268                  FALSE        within the margin
+19:        19         e     mode   loading     D4  0.0100 0.0258  [-0.041, 0.061]    -7.36 1.00e+00        0.00417 1.00e+00          -0.0582                  FALSE        within the margin
+20:        20         e     mode   loading    D10 -0.0050 0.0245  [-0.053, 0.043]    -7.97 1.00e+00        0.00500 1.00e+00           0.0580                  FALSE        within the margin
+21:        21         e     mode   loading     D8 -0.0164 0.0226  [-0.061, 0.028]    -8.12 1.00e+00        0.00625 1.00e+00           0.0400                  FALSE        within the margin
+22:        22        c3  outcome   loading     D4 -0.0319 0.0195  [-0.070, 0.006]    -8.63 1.00e+00        0.00833 1.00e+00           0.0147                  FALSE        within the margin
+23:        23        c3  outcome   loading     D6 -0.0261 0.0189  [-0.063, 0.011]    -9.18 1.00e+00        0.01250 1.00e+00           0.0163                  FALSE        within the margin
+24:        24        c3  outcome   loading    D10  0.0395 0.0172   [0.006, 0.073]    -9.30 1.00e+00        0.02500 1.00e+00           0.0057                  FALSE        within the margin
+    holm_rank criterion grouping parameter   item  effect     se             ci95 z_beyond p_beyond holm_threshold   p_holm holm_inner_limit contradicts_unadjusted                 decision
+        <int>    <char>   <char>    <char> <char>   <num>  <num>           <char>    <num>    <num>          <num>    <num>            <num>                 <lgcl>                   <char>
+
+Holm variants (rejections): per grouping, and with the 36 sex and age effects (context) added
+                         family  grouping parameter   item  effect holm_inner_limit
+                         <char>    <char>    <char> <char>   <num>            <num>
+1:    outcome classes only (12)   outcome intercept     D2  0.5105           0.4057
+2:    outcome classes only (12)   outcome intercept    D16 -0.3189          -0.2231
+3:       survey modes only (12)      mode intercept     D2 -0.2780          -0.2055
+4: with sex and age groups (60)   outcome intercept     D2  0.5105           0.3882
+5: with sex and age groups (60) age_group intercept    D16  0.2863           0.2238
+6: with sex and age groups (60)   outcome intercept    D16 -0.3189          -0.2064
+
+Margin sensitivity (grid step 0.0001 SD): contradicted for margins below / supported from
+Index: <criterion>
+   criterion contradicted_holm_below contradicted_unadjusted_below supported_from
+      <char>                   <num>                         <num>          <num>
+1:        c3                  0.3978                        0.4387         0.5822
+2:         e                  0.2008                        0.2284         0.3277
+(c3) in closed form (rank-1 Holm limit, unadjusted limit, largest absolute 95% limit):
+   holm_rank1 unadjusted supported_from
+        <num>      <num>          <num>
+1:  0.3978646  0.4387746      0.5821986
+
+Mode intercept shift of D2: Holm-adjusted inner limit -0.2008, beyond -0.20 by 0.0008 SD
+
+One item free at a time (no sequential anchor selection): shifts and SEs beyond the margin
+         model   item  shift     se               ci z_beyond
+        <char> <char>  <num>  <num>           <char>    <num>
+ 1: one_factor     D2  0.600 0.0359   [0.530, 0.671]    11.15
+ 2: one_factor     D4 -0.086 0.0360 [-0.157, -0.015]    -3.16
+ 3: one_factor     D6 -0.115 0.0353 [-0.184, -0.045]    -2.42
+ 4: one_factor     D8  0.060 0.0355  [-0.010, 0.129]    -3.96
+ 5: one_factor    D10  0.028 0.0308  [-0.033, 0.088]    -5.60
+ 6: one_factor    D16 -0.416 0.0347 [-0.484, -0.348]     6.24
+ 7:     keying     D2  0.589 0.0359   [0.518, 0.659]    10.83
+ 8:     keying     D4 -0.062 0.0363  [-0.133, 0.009]    -3.80
+ 9:     keying     D6 -0.135 0.0353 [-0.204, -0.065]    -1.85
+10:     keying     D8  0.038 0.0355  [-0.032, 0.108]    -4.56
+11:     keying    D10  0.079 0.0309   [0.019, 0.140]    -3.91
+12:     keying    D16 -0.438 0.0347 [-0.506, -0.370]     6.86
+
+Context (predictors): D6 across sex and D16 at ages 16-34 (group_shifts_final.csv)
+    grouping parameter   item  group  effect                 ci            status
+      <char>    <char> <char> <char>   <num>             <char>            <char>
+1:       sex intercept     D6    Man  0.2274   [0.1976, 0.2572]              open
+2: age_group intercept    D16  16-34  0.2863   [0.2496, 0.3231] beyond the margin
+3: age_group intercept    D16  35-49 -0.0830 [-0.1141, -0.0519] within the margin

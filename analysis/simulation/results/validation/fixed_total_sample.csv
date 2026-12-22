@@ -1,0 +1,277 @@
+tie_rule_r2,scenario,N,procedure,rule,stage,cell,claim,truth,numerator,denominator,estimate,mc_se,lower,upper,class
+0.16,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,R,true,6,497,0.0120724346076459,0.00489871065250046,0.00554432960540331,0.0260853578769293,
+0.16,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,R,false,0,3,0,0,0,0.561497031755045,at or below
+0.16,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,R,boundary,0,0,,,,,
+0.16,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,O,true,24,379,0.0633245382585752,0.0125101057949072,0.0429197820646934,0.0924925606329515,
+0.16,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,O,false,1,121,0.00826446280991736,0.00823024128482594,0.00146037338541984,0.0453306436042489,at or below
+0.16,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,O,boundary,0,0,,,,,
+0.16,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,R,true,0,456,0,0,0,0.00835387663945286,
+0.16,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,R,false,0,44,0,0,0,0.0802956037584806,at or below
+0.16,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,R,boundary,0,0,,,,,
+0.16,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,O,true,11,349,0.0315186246418338,0.00935225957443572,0.0176889740126746,0.0555491848677028,
+0.16,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,O,false,0,151,0,0,0,0.0248089810697439,at or below
+0.16,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,O,boundary,0,0,,,,,
+0.16,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,R,true,0,456,0,0,0,0.00835387663945286,
+0.16,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,R,false,0,44,0,0,0,0.0802956037584806,at or below
+0.16,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,R,boundary,0,0,,,,,
+0.16,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,O,true,0,349,0,0,0,0.0108872093249287,
+0.16,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,O,false,0,151,0,0,0,0.0248089810697439,at or below
+0.16,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,O,boundary,0,0,,,,,
+0.16,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,R,true,0,456,0,0,0,0.00835387663945286,
+0.16,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,R,false,0,44,0,0,0,0.0802956037584806,at or below
+0.16,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,R,boundary,0,0,,,,,
+0.16,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,O,true,12,349,0.0343839541547278,0.00975365596747412,0.0197765464945636,0.0591298805272182,
+0.16,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,O,false,1,151,0.00662251655629139,0.00660055126673936,0.00116999492785569,0.0365554234787128,at or below
+0.16,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,O,boundary,0,0,,,,,
+0.16,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,R,true,288,500,0.576,0.022100859711785,0.532265218043708,0.618575882206136,
+0.16,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,R,false,0,0,,,,,
+0.16,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,R,boundary,0,0,,,,,
+0.16,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,O,true,91,467,0.194860813704497,0.0183290222228712,0.161486468264522,0.233214243278949,
+0.16,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,O,false,0,33,0,0,0,0.104269997542452,at or below
+0.16,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,O,boundary,0,0,,,,,
+0.16,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,R,true,107,500,0.214,0.0183414285157945,0.180302999987595,0.252058122756413,
+0.16,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,R,false,0,0,,,,,
+0.16,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,R,boundary,0,0,,,,,
+0.16,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,O,true,24,414,0.0579710144927536,0.0114851695983972,0.0392625013400747,0.0848071852032622,
+0.16,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,O,false,0,86,0,0,0,0.0427581972857422,at or below
+0.16,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,O,boundary,0,0,,,,,
+0.16,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,R,true,29,500,0.058,0.0104533248299285,0.0406837291117572,0.082056187856255,
+0.16,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,R,false,0,0,,,,,
+0.16,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,R,boundary,0,0,,,,,
+0.16,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,O,true,4,414,0.00966183574879227,0.00480752346148649,0.00376353344361613,0.0245760641973532,
+0.16,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,O,false,0,86,0,0,0,0.0427581972857422,at or below
+0.16,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,O,boundary,0,0,,,,,
+0.16,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,R,true,229,500,0.458,0.0222816516443463,0.414814609774851,0.501825834823919,
+0.16,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,R,false,0,0,,,,,
+0.16,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,R,boundary,0,0,,,,,
+0.16,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,O,true,57,414,0.13768115942029,0.0169344471961178,0.107806686512588,0.174217646719656,
+0.16,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,O,false,0,86,0,0,0,0.0427581972857422,at or below
+0.16,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,O,boundary,0,0,,,,,
+0.16,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,R,true,0,0,,,,,
+0.16,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.16,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,R,boundary,0,0,,,,,
+0.16,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,O,true,37,449,0.0824053452115813,0.0129771689436086,0.0603745896021969,0.111521020449523,
+0.16,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,O,false,0,51,0,0,0,0.0700466198985314,at or below
+0.16,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,O,boundary,0,0,,,,,
+0.16,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,R,true,0,0,,,,,
+0.16,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.16,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,R,boundary,0,0,,,,,
+0.16,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,O,true,27,377,0.0716180371352785,0.0132801774751819,0.0496839524384415,0.102194099388701,
+0.16,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,O,false,0,123,0,0,0,0.0302855143453096,at or below
+0.16,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,O,boundary,0,0,,,,,
+0.16,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,R,true,0,0,,,,,
+0.16,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.16,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,R,boundary,0,0,,,,,
+0.16,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,O,true,0,377,0,0,8.67361737988404e-19,0.0100867663740957,
+0.16,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,O,false,0,123,0,0,0,0.0302855143453096,at or below
+0.16,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,O,boundary,0,0,,,,,
+0.16,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,R,true,0,0,,,,,
+0.16,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.16,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,R,boundary,0,0,,,,,
+0.16,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,O,true,23,377,0.0610079575596817,0.0123268900901499,0.0409934302576998,0.0898785052060287,
+0.16,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,O,false,0,123,0,0,0,0.0302855143453096,at or below
+0.16,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,O,boundary,0,0,,,,,
+0.16,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,R,true,0,0,,,,,
+0.16,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.16,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,R,boundary,0,0,,,,,
+0.16,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,O,true,400,500,0.8,0.0178885438199983,0.762710894694826,0.832714501028243,
+0.16,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,O,false,0,0,,,,,
+0.16,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,O,boundary,0,0,,,,,
+0.16,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,R,true,0,0,,,,,
+0.16,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.16,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,R,boundary,0,0,,,,,
+0.16,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,O,true,271,497,0.545271629778672,0.0223359424476451,0.501313581441839,0.588535210441243,
+0.16,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,O,false,0,3,0,0,0,0.561497031755045,at or below
+0.16,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,O,boundary,0,0,,,,,
+0.16,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,R,true,0,0,,,,,
+0.16,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.16,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,R,boundary,0,0,,,,,
+0.16,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,O,true,92,497,0.185110663983903,0.0174215520254811,0.153425815996824,0.221625920460847,
+0.16,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,O,false,0,3,0,0,0,0.561497031755045,at or below
+0.16,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,O,boundary,0,0,,,,,
+0.16,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,R,true,0,0,,,,,
+0.16,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.16,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,R,boundary,0,0,,,,,
+0.16,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,O,true,362,497,0.728370221327968,0.019952006904024,0.687624301611909,0.765612937442752,
+0.16,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,O,false,0,3,0,0,0,0.561497031755045,at or below
+0.16,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,O,boundary,0,0,,,,,
+0.16,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,R,true,290,500,0.58,0.0220726074581142,0.536289456803554,0.622490648722598,
+0.16,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,R,false,0,0,,,,,
+0.16,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,R,boundary,0,0,,,,,
+0.16,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,O,true,23,410,0.0560975609756098,0.01136432421866,0.037668346422867,0.0827677717048942,
+0.16,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,O,false,0,90,0,0,0,0.0409356255643268,at or below
+0.16,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,O,boundary,0,0,,,,,
+0.16,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,R,true,44,499,0.0881763527054108,0.0126934950542136,0.0663400075082512,0.116304953860066,
+0.16,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,R,false,0,1,0,0,0,0.793450685622763,at or below
+0.16,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,R,boundary,0,0,,,,,
+0.16,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,O,true,10,360,0.0277777777777778,0.0086612439508656,0.0151569825371452,0.0503700711910654,
+0.16,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,O,false,0,140,0,0,0,0.026706200369413,at or below
+0.16,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,O,boundary,0,0,,,,,
+0.16,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,R,true,5,499,0.0100200400801603,0.00445859123777407,0.00428734337266129,0.0232391435108114,
+0.16,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,R,false,0,1,0,0,0,0.793450685622763,at or below
+0.16,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,R,boundary,0,0,,,,,
+0.16,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,O,true,1,360,0.00277777777777778,0.00277391707017505,0.000490514392087504,0.0155644421805577,
+0.16,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,O,false,0,140,0,0,0,0.026706200369413,at or below
+0.16,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,O,boundary,0,0,,,,,
+0.16,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,R,true,170,499,0.340681362725451,0.0212163949450157,0.300456374005635,0.383340581852181,
+0.16,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,R,false,0,1,0,0,0,0.793450685622763,at or below
+0.16,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,R,boundary,0,0,,,,,
+0.16,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,O,true,20,360,0.0555555555555556,0.0120725970466716,0.0362482046000723,0.0842478459676552,
+0.16,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,O,false,0,140,0,0,0,0.026706200369413,at or below
+0.16,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,O,boundary,0,0,,,,,
+0.16,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,R,true,497,500,0.994,0.00345369367489359,0.982509747895947,0.99795740372804,
+0.16,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,R,false,0,0,,,,,
+0.16,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,R,boundary,0,0,,,,,
+0.16,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,O,true,57,453,0.125827814569536,0.0155825208899327,0.098399309764992,0.159548948969874,
+0.16,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,O,false,0,47,0,0,0,0.0755576041639963,at or below
+0.16,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,O,boundary,0,0,,,,,
+0.16,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,R,true,493,500,0.986,0.00525433154644813,0.971386930862215,0.993202210209157,
+0.16,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,R,false,0,0,,,,,
+0.16,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,R,boundary,0,0,,,,,
+0.16,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,O,true,8,453,0.0176600441501104,0.00618839028928079,0.00897518257074716,0.0344566435859978,
+0.16,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,O,false,0,47,0,0,0,0.0755576041639963,at or below
+0.16,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,O,boundary,0,0,,,,,
+0.16,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,R,true,500,500,1,0,0.992375659538448,1,
+0.16,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,R,false,0,0,,,,,
+0.16,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,R,boundary,0,0,,,,,
+0.16,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,O,true,111,453,0.245033112582781,0.0202081817583779,0.20767839973474,0.286675723473974,
+0.16,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,O,false,1,47,0.0212765957446809,0.0210490320281805,0.00376576803859679,0.111129810416293,at or below
+0.16,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,O,boundary,0,0,,,,,
+0.5,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,R,true,6,497,0.0120724346076459,0.00489871065250046,0.00554432960540331,0.0260853578769293,
+0.5,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,R,false,0,3,0,0,0,0.561497031755045,at or below
+0.5,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,R,boundary,0,0,,,,,
+0.5,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,O,true,24,379,0.0633245382585752,0.0125101057949072,0.0429197820646934,0.0924925606329515,
+0.5,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,O,false,1,121,0.00826446280991736,0.00823024128482594,0.00146037338541984,0.0453306436042489,at or below
+0.5,S1,1000,"Defaults, whole sample",csdg,explore,S1_n1000_K10,O,boundary,0,0,,,,,
+0.5,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,R,true,0,456,0,0,0,0.00835387663945286,
+0.5,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,R,false,0,44,0,0,0,0.0802956037584806,at or below
+0.5,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,R,boundary,0,0,,,,,
+0.5,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,O,true,11,349,0.0315186246418338,0.00935225957443572,0.0176889740126746,0.0555491848677028,
+0.5,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,O,false,0,151,0,0,0,0.0248089810697439,at or below
+0.5,S1,1000,"Select-then-test, halves",select_then_test,both,S1_n500_K10,O,boundary,0,0,,,,,
+0.5,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,R,true,0,456,0,0,0,0.00835387663945286,
+0.5,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,R,false,0,44,0,0,0,0.0802956037584806,at or below
+0.5,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,R,boundary,0,0,,,,,
+0.5,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,O,true,0,349,0,0,0,0.0108872093249287,
+0.5,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,O,false,0,151,0,0,0,0.0248089810697439,at or below
+0.5,S1,1000,"Defaults, both halves",csdg,both,S1_n500_K10,O,boundary,0,0,,,,,
+0.5,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,R,true,0,456,0,0,0,0.00835387663945286,
+0.5,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,R,false,0,44,0,0,0,0.0802956037584806,at or below
+0.5,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,R,boundary,0,0,,,,,
+0.5,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,O,true,12,349,0.0343839541547278,0.00975365596747412,0.0197765464945636,0.0591298805272182,
+0.5,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,O,false,1,151,0.00662251655629139,0.00660055126673936,0.00116999492785569,0.0365554234787128,at or below
+0.5,S1,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n500_K10,O,boundary,0,0,,,,,
+0.5,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,R,true,288,500,0.576,0.022100859711785,0.532265218043708,0.618575882206136,
+0.5,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,R,false,0,0,,,,,
+0.5,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,R,boundary,0,0,,,,,
+0.5,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,O,true,91,467,0.194860813704497,0.0183290222228712,0.161486468264522,0.233214243278949,
+0.5,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,O,false,0,33,0,0,0,0.104269997542452,at or below
+0.5,S1,5000,"Defaults, whole sample",csdg,explore,S1_n5000_K10,O,boundary,0,0,,,,,
+0.5,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,R,true,107,500,0.214,0.0183414285157945,0.180302999987595,0.252058122756413,
+0.5,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,R,false,0,0,,,,,
+0.5,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,R,boundary,0,0,,,,,
+0.5,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,O,true,24,414,0.0579710144927536,0.0114851695983972,0.0392625013400747,0.0848071852032622,
+0.5,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,O,false,0,86,0,0,0,0.0427581972857422,at or below
+0.5,S1,5000,"Select-then-test, halves",select_then_test,both,S1_n2500_K10,O,boundary,0,0,,,,,
+0.5,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,R,true,29,500,0.058,0.0104533248299285,0.0406837291117572,0.082056187856255,
+0.5,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,R,false,0,0,,,,,
+0.5,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,R,boundary,0,0,,,,,
+0.5,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,O,true,4,414,0.00966183574879227,0.00480752346148649,0.00376353344361613,0.0245760641973532,
+0.5,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,O,false,0,86,0,0,0,0.0427581972857422,at or below
+0.5,S1,5000,"Defaults, both halves",csdg,both,S1_n2500_K10,O,boundary,0,0,,,,,
+0.5,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,R,true,229,500,0.458,0.0222816516443463,0.414814609774851,0.501825834823919,
+0.5,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,R,false,0,0,,,,,
+0.5,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,R,boundary,0,0,,,,,
+0.5,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,O,true,57,414,0.13768115942029,0.0169344471961178,0.107806686512588,0.174217646719656,
+0.5,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,O,false,0,86,0,0,0,0.0427581972857422,at or below
+0.5,S1,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S1_n2500_K10,O,boundary,0,0,,,,,
+0.5,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,R,true,0,0,,,,,
+0.5,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.5,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,R,boundary,0,0,,,,,
+0.5,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,O,true,37,449,0.0824053452115813,0.0129771689436086,0.0603745896021969,0.111521020449523,
+0.5,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,O,false,0,51,0,0,0,0.0700466198985314,at or below
+0.5,S2,1000,"Defaults, whole sample",csdg,explore,S2_n1000_K10,O,boundary,0,0,,,,,
+0.5,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,R,true,0,0,,,,,
+0.5,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.5,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,R,boundary,0,0,,,,,
+0.5,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,O,true,27,377,0.0716180371352785,0.0132801774751819,0.0496839524384415,0.102194099388701,
+0.5,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,O,false,0,123,0,0,0,0.0302855143453096,at or below
+0.5,S2,1000,"Select-then-test, halves",select_then_test,both,S2_n500_K10,O,boundary,0,0,,,,,
+0.5,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,R,true,0,0,,,,,
+0.5,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.5,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,R,boundary,0,0,,,,,
+0.5,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,O,true,0,377,0,0,8.67361737988404e-19,0.0100867663740957,
+0.5,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,O,false,0,123,0,0,0,0.0302855143453096,at or below
+0.5,S2,1000,"Defaults, both halves",csdg,both,S2_n500_K10,O,boundary,0,0,,,,,
+0.5,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,R,true,0,0,,,,,
+0.5,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.5,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,R,boundary,0,0,,,,,
+0.5,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,O,true,23,377,0.0610079575596817,0.0123268900901499,0.0409934302576998,0.0898785052060287,
+0.5,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,O,false,0,123,0,0,0,0.0302855143453096,at or below
+0.5,S2,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n500_K10,O,boundary,0,0,,,,,
+0.5,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,R,true,0,0,,,,,
+0.5,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.5,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,R,boundary,0,0,,,,,
+0.5,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,O,true,400,500,0.8,0.0178885438199983,0.762710894694826,0.832714501028243,
+0.5,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,O,false,0,0,,,,,
+0.5,S2,5000,"Defaults, whole sample",csdg,explore,S2_n5000_K10,O,boundary,0,0,,,,,
+0.5,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,R,true,0,0,,,,,
+0.5,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.5,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,R,boundary,0,0,,,,,
+0.5,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,O,true,271,497,0.545271629778672,0.0223359424476451,0.501313581441839,0.588535210441243,
+0.5,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,O,false,0,3,0,0,0,0.561497031755045,at or below
+0.5,S2,5000,"Select-then-test, halves",select_then_test,both,S2_n2500_K10,O,boundary,0,0,,,,,
+0.5,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,R,true,0,0,,,,,
+0.5,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.5,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,R,boundary,0,0,,,,,
+0.5,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,O,true,92,497,0.185110663983903,0.0174215520254811,0.153425815996824,0.221625920460847,
+0.5,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,O,false,0,3,0,0,0,0.561497031755045,at or below
+0.5,S2,5000,"Defaults, both halves",csdg,both,S2_n2500_K10,O,boundary,0,0,,,,,
+0.5,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,R,true,0,0,,,,,
+0.5,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,R,false,0,500,0,0,0,0.00762434046155224,at or below
+0.5,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,R,boundary,0,0,,,,,
+0.5,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,O,true,362,497,0.728370221327968,0.019952006904024,0.687624301611909,0.765612937442752,
+0.5,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,O,false,0,3,0,0,0,0.561497031755045,at or below
+0.5,S2,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S2_n2500_K10,O,boundary,0,0,,,,,
+0.5,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,R,true,290,500,0.58,0.0220726074581142,0.536289456803554,0.622490648722598,
+0.5,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,R,false,0,0,,,,,
+0.5,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,R,boundary,0,0,,,,,
+0.5,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,O,true,23,410,0.0560975609756098,0.01136432421866,0.037668346422867,0.0827677717048942,
+0.5,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,O,false,0,90,0,0,0,0.0409356255643268,at or below
+0.5,S3,1000,"Defaults, whole sample",csdg,explore,S3_n1000_K10,O,boundary,0,0,,,,,
+0.5,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,R,true,44,499,0.0881763527054108,0.0126934950542136,0.0663400075082512,0.116304953860066,
+0.5,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,R,false,0,1,0,0,0,0.793450685622763,at or below
+0.5,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,R,boundary,0,0,,,,,
+0.5,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,O,true,10,360,0.0277777777777778,0.0086612439508656,0.0151569825371452,0.0503700711910654,
+0.5,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,O,false,0,140,0,0,0,0.026706200369413,at or below
+0.5,S3,1000,"Select-then-test, halves",select_then_test,both,S3_n500_K10,O,boundary,0,0,,,,,
+0.5,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,R,true,5,499,0.0100200400801603,0.00445859123777407,0.00428734337266129,0.0232391435108114,
+0.5,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,R,false,0,1,0,0,0,0.793450685622763,at or below
+0.5,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,R,boundary,0,0,,,,,
+0.5,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,O,true,1,360,0.00277777777777778,0.00277391707017505,0.000490514392087504,0.0155644421805577,
+0.5,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,O,false,0,140,0,0,0,0.026706200369413,at or below
+0.5,S3,1000,"Defaults, both halves",csdg,both,S3_n500_K10,O,boundary,0,0,,,,,
+0.5,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,R,true,170,499,0.340681362725451,0.0212163949450157,0.300456374005635,0.383340581852181,
+0.5,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,R,false,0,1,0,0,0,0.793450685622763,at or below
+0.5,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,R,boundary,0,0,,,,,
+0.5,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,O,true,20,360,0.0555555555555556,0.0120725970466716,0.0362482046000723,0.0842478459676552,
+0.5,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,O,false,0,140,0,0,0,0.026706200369413,at or below
+0.5,S3,1000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n500_K10,O,boundary,0,0,,,,,
+0.5,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,R,true,497,500,0.994,0.00345369367489359,0.982509747895947,0.99795740372804,
+0.5,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,R,false,0,0,,,,,
+0.5,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,R,boundary,0,0,,,,,
+0.5,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,O,true,57,453,0.125827814569536,0.0155825208899327,0.098399309764992,0.159548948969874,
+0.5,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,O,false,0,47,0,0,0,0.0755576041639963,at or below
+0.5,S3,5000,"Select-then-test, halves",select_then_test,both,S3_n2500_K10,O,boundary,0,0,,,,,
+0.5,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,R,true,493,500,0.986,0.00525433154644813,0.971386930862215,0.993202210209157,
+0.5,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,R,false,0,0,,,,,
+0.5,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,R,boundary,0,0,,,,,
+0.5,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,O,true,8,453,0.0176600441501104,0.00618839028928079,0.00897518257074716,0.0344566435859978,
+0.5,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,O,false,0,47,0,0,0,0.0755576041639963,at or below
+0.5,S3,5000,"Defaults, both halves",csdg,both,S3_n2500_K10,O,boundary,0,0,,,,,
+0.5,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,R,true,500,500,1,0,0.992375659538448,1,
+0.5,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,R,false,0,0,,,,,
+0.5,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,R,boundary,0,0,,,,,
+0.5,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,O,true,111,453,0.245033112582781,0.0202081817583779,0.20767839973474,0.286675723473974,
+0.5,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,O,false,1,47,0.0212765957446809,0.0210490320281805,0.00376576803859679,0.111129810416293,at or below
+0.5,S3,5000,"Defaults without doubling, both halves",csdg_undoubled,both,S3_n2500_K10,O,boundary,0,0,,,,,

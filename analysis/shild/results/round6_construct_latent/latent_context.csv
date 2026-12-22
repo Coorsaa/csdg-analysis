@@ -1,0 +1,24 @@
+quantity,value
+"held-out log loss, score model",0.132268033295368
+"held-out log loss, item model (refitted, equals --part=pfi)",0.122188545027771
+"held-out log loss, model without predictors",0.228543688338503
+"improvement, score model",0.0962756550431344
+"improvement, item model",0.106355143310732
+smallest relevant difference and minimum importance (1% of the improvement of the score model),0.000962756550431344
+"score model minus item model, log loss: mean",0.0100794882675974
+"score model minus item model, log loss: lower (SE doubled)",0.00390306910275214
+"score model minus item model, log loss: upper (SE doubled)",0.0162559074324427
+"score model minus item model, log loss: lower (SE undoubled)",0.00699127868517479
+"score model minus item model, log loss: upper (SE undoubled)",0.0131676978500201
+"score model minus item model, log loss: folds with the score model worse",10
+share of the improvement of the item model kept by the score model,0.905228012921305
+mean PFI of the score (decisive permutations),0.0349869203807726
+"mean PFI of the six items jointly, item model (decisive)",0.0516606616489144
+PFI of the score / PFI of the six items in the item model,0.677244914487227
+mean PFI of D2 alone in the score model / mean PFI of the score (20 permutations),0.196368056139611
+score minus A2: mean,-0.0146345674397788
+score minus A2: lower,-0.0338260739235796
+score minus A2: upper,0.00455693904402197
+score minus A2: folds with score larger,1
+largest pairwise R^2 of the score with an other item (over folds),0.246502894922842
+keying model in training folds: largest number of residual correlations above .10,0

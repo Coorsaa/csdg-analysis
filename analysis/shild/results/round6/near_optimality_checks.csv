@@ -1,0 +1,4 @@
+check,observation,smallest_relevant_difference,met
+(i) fixed XGBoost within the smallest relevant difference of tuned XGBoost,tuned minus fixed -0.0004 (refit); -0.0004 (tuning check),0.00106355143310728,TRUE
+(ii) no library member or stacked ensemble lower by more than the smallest relevant difference,xgboost_tuned -0.0004; ridge_logistic 0.0038; random_forest_tuned 0.0073 (log loss undefined; clipped value); stack -0.0008,0.00106355143310728,TRUE
+(iii) learning curve: loss changes by less than the smallest relevant difference from 50% to 100%,50% minus 100%: 0.0038; 75% minus 100%: 0.0018,0.00106355143310728,FALSE

@@ -1,0 +1,7 @@
+model,items,coefficient,estimate,lower,upper,n_bootstrap,decisive,status
+neuroticism_6,D2 D4 D6 D8 D10 D16,"coefficient H (Hancock & Mueller, 2001; latent responses, from the standardized loadings)",0.841363812732345,,,,FALSE,
+neuroticism_6,D2 D4 D6 D8 D10 D16,maximal reliability with the residual covariance (optimally weighted composite of the latent responses),0.841363812732345,,,,FALSE,
+neuroticism_6,D2 D4 D6 D8 D10 D16,"categorical omega (Green & Yang, 2009; observed sum score)",0.783214558048343,,,,FALSE,
+neuroticism_6_keying,D2 D4 D6 D8 D10 D16,"coefficient H (Hancock & Mueller, 2001; latent responses, from the standardized loadings)",0.841130457735552,0.83633862908821,0.845923256048214,500,TRUE,supported
+neuroticism_6_keying,D2 D4 D6 D8 D10 D16,maximal reliability with the residual covariance (optimally weighted composite of the latent responses),0.83889207645527,0.834144344724606,0.843872220698042,500,FALSE,
+neuroticism_6_keying,D2 D4 D6 D8 D10 D16,"categorical omega (Green & Yang, 2009; observed sum score)",0.7680053323012,0.761045530165741,0.774493580925168,500,FALSE,

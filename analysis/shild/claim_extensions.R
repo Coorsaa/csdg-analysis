@@ -24,15 +24,6 @@
 # Aggregates are written to analysis/shild/results/claim_extensions/; case-level tables only to CSDG_PRIVATE_DIR.
 # Usage (from the repository root): Rscript analysis/shild/claim_extensions.R --part=loco --workers=6
 
-suppressPackageStartupMessages({
-  library(data.table)
-  library(mlr3)
-  library(mlr3learners)
-  library(mlr3pipelines)
-  library(mlr3autoiml)
-})
-lgr::get_logger("mlr3")$set_threshold("warn")
-
 args = commandArgs(trailingOnly = TRUE)
 arg_value = function(name, default = NULL) {
   hit = grep(paste0("^--", name, "="), args, value = TRUE)
@@ -40,6 +31,20 @@ arg_value = function(name, default = NULL) {
 }
 part = arg_value("part", "importance")
 stopifnot(part %in% c("importance", "loco", "conditional", "selection", "local", "export"))
+suppressPackageStartupMessages({
+  library(data.table)
+  if (part == "selection") {
+    library(xgboost)
+    setDTthreads(1L)
+  } else {
+    library(mlr3)
+    library(mlr3learners)
+    library(mlr3pipelines)
+    library(mlr3autoiml)
+    stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
+    lgr::get_logger("mlr3")$set_threshold("warn")
+  }
+})
 workers = as.integer(arg_value("workers", "1"))
 root = normalizePath(arg_value("root", "."), mustWork = TRUE)
 output_dir = file.path(root, "analysis/shild/results/claim_extensions")
@@ -141,11 +146,19 @@ make_task = function(features) {
   backend = dt[, c(features, "life_satisfaction"), with = FALSE]
   TaskClassif$new("shild", backend = backend, target = "life_satisfaction", positive = "discontent")
 }
-full_task = make_task(items)
-split = .stratified_resampling(full_task, dt$life_satisfaction, folds, seed)
-fold_of_row = split$assignment$fold
-stored_folds = fread(file.path(frozen, "shild/private/tables/shild_fold_assignment.csv"))
-stopifnot(identical(as.integer(stored_folds$fold), as.integer(fold_of_row)))
+# The selection check can regenerate the primary folds from the survey alone.
+if (part == "selection") {
+  fold_of_row = .stratified_assignment(nrow(dt), dt$life_satisfaction, folds, seed)
+} else {
+  full_task = make_task(items)
+  split = .stratified_resampling(full_task, dt$life_satisfaction, folds, seed)
+  fold_of_row = split$assignment$fold
+}
+fold_path = file.path(frozen, "shild/private/tables/shild_fold_assignment.csv")
+if (part != "selection" || file.exists(fold_path)) {
+  stored_folds = fread(fold_path)
+  stopifnot(identical(as.integer(stored_folds$fold), as.integer(fold_of_row)))
+}
 train_rows = lapply(seq_len(folds), function(fold) which(fold_of_row != fold))
 test_rows = lapply(seq_len(folds), function(fold) which(fold_of_row == fold))
 log_loss = function(truth_positive, probability) {
@@ -350,10 +363,6 @@ if (part == "selection") {
     values = pool[[column]]
     if (is.character(values) || uniqueN(values[!is.na(values)]) <= 15L) set(pool, j = column, value = factor(values))
   }
-  item_of_column = function(matrix_names, columns) {
-    ordered = columns[order(-nchar(columns))]
-    vapply(matrix_names, function(name) ordered[startsWith(name, ordered)][[1L]], character(1L))
-  }
   xgb_fit = function(x, y) {
     xgboost::xgb.train(params = list(objective = "binary:logistic", max_depth = 3L, eta = 0.05, subsample = 1,
       colsample_bytree = 1, nthread = 1L, eval_metric = "logloss"), data = xgboost::xgb.DMatrix(x, label = y, missing = NA),
@@ -363,8 +372,19 @@ if (part == "selection") {
     ranks = rank(p)
     (sum(ranks[y == 1L]) - sum(y == 1L) * (sum(y == 1L) + 1) / 2) / (sum(y == 1L) * sum(y == 0L))
   }
-  full_matrix = stats::model.matrix(~ . - 1, model.frame(~ ., as.data.frame(pool), na.action = na.pass))
-  column_item = item_of_column(colnames(full_matrix), candidates)
+  # Factor levels may share their matrix name with another survey item (e.g. J1 level 7 and J17).
+  # Link columns to their source terms before giving XGBoost unambiguous column identifiers.
+  frame = as.data.frame(pool)
+  form = stats::terms(~ . - 1, data = frame)
+  full_matrix = stats::model.matrix(form, stats::model.frame(form, frame, na.action = stats::na.pass))
+  term_names = attr(form, "term.labels")
+  index = attr(full_matrix, "assign")
+  stopifnot(identical(term_names, candidates), nrow(full_matrix) == nrow(dt),
+    length(index) == ncol(full_matrix), all(index %in% seq_along(term_names)))
+  column_item = term_names[index]
+  colnames(full_matrix) = sprintf("x%04d", seq_len(ncol(full_matrix)))
+  stopifnot(!anyDuplicated(colnames(full_matrix)), setequal(column_item, candidates),
+    setequal(column_item[column_item %in% items], items))
   run_fold = function(fold) {
     train = train_rows[[fold]]
     test = test_rows[[fold]]
@@ -382,7 +402,9 @@ if (part == "selection") {
       gain = xgboost::xgb.importance(model = model)
       item_gain = setNames(numeric(length(selected)), selected)
       if (nrow(gain)) {
-        by_item = tapply(gain$Gain, column_item[match(gain$Feature, colnames(full_matrix))], sum)
+        matched = match(gain$Feature, colnames(full_matrix))
+        stopifnot(!anyNA(matched), all(matched %in% columns))
+        by_item = tapply(gain$Gain, column_item[matched], sum)
         item_gain[names(by_item)] = by_item
       }
       n_drop = min(length(selected) - 27L, max(1L, floor(0.2 * length(selected))))

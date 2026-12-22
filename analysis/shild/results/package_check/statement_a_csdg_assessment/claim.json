@@ -1,6 +1,6 @@
 {
   "id": "relies_mainly_A2_D2_xgboost",
-  "statement": "XGBoost relies mainly on self-rated health (A2) and depressed mood (D2).",
+  "statement": "XGBoost relies mainly on self-rated health (A2) and depressiveness (D2).",
   "claim_type": "global_explanation",
   "target": "Learner PFI of each predictor under marginal permutation, which includes combinations absent from the data: the expected increase in held-out log loss for XGBoost fitted to training sets of 15,274 rows (9/10 of the sample).",
   "semantics": "fitted_model_description",
@@ -26,9 +26,9 @@
   "notes": null,
   "provenance": {
     "origin": "retrospective_exploratory",
-    "date": "2026-10-25",
+    "date": "2026-12-22",
     "time_basis": "date the claim was derived from the results",
-    "selection_basis": "Formulated after inspecting the held-out PFI of XGBoost; self-rated health (A2) and depressed mood (D2) are its two leading predictors on average.",
+    "selection_basis": "Formulated after inspecting the held-out PFI of XGBoost; self-rated health (A2) and depressiveness (D2) are its two leading predictors on average.",
     "evidence_ids": []
   },
   "scope": {

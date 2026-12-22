@@ -1,0 +1,13 @@
+quantity,value
+mean PFI of D2 / mean PFI of the neuroticism group,0.696459675960208
+mean PFI of D2 / mean PFI of the neuroticism group (decisive permutations),0.693018095521854
+fold minimum of PFI(D2) / PFI(group),0.647489020377603
+fold maximum of PFI(D2) / PFI(group),0.726026192482804
+neuroticism group minus A2: mean,0.00505737654134314
+neuroticism group minus A2: lower,-0.0146583186755114
+neuroticism group minus A2: upper,0.0247730717581977
+neuroticism group minus A2: folds with group larger,8
+improvement over the model without predictors,0.106355143310732
+"held-out log loss, XGBoost",0.122188545027771
+"held-out log loss, model without predictors",0.228543688338503
+smallest relevant difference and minimum importance,0.00106355143310732

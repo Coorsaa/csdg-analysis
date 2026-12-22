@@ -1,0 +1,11 @@
+stage,learner,mean_rmse,admitted,retained_share
+exploratory,random_forest,72.9686949204839,TRUE,0.976469647838513
+exploratory,xgboost,72.2794526392449,TRUE,1
+exploratory,ridge_fixed,73.2998836207279,TRUE,0.965163047879732
+exploratory,ridge_cv,73.6416336068051,TRUE,0.953495891434941
+exploratory,featureless,101.571078897483,FALSE,0
+confirmatory,random_forest,73.1877024713248,TRUE,0.975983551430146
+confirmatory,xgboost,72.4948045566335,TRUE,1
+confirmatory,ridge_fixed,73.8101550918784,TRUE,0.954408798451773
+confirmatory,ridge_cv,74.1176792481709,TRUE,0.943749741862062
+confirmatory,featureless,101.345777783418,FALSE,0

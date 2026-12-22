@@ -1,0 +1,21 @@
+Construct claim, reliability of the six neuroticism items (analysis/shild/construct_reliability.R)
+
+                  model                                                                                             coefficient estimate  lower  upper
+                 <char>                                                                                                  <char>    <num>  <num>  <num>
+1:        neuroticism_6               coefficient H (Hancock & Mueller, 2001; latent responses, from the standardized loadings)   0.8414     NA     NA
+2:        neuroticism_6 maximal reliability with the residual covariance (optimally weighted composite of the latent responses)   0.8414     NA     NA
+3:        neuroticism_6                                              categorical omega (Green & Yang, 2009; observed sum score)   0.7832     NA     NA
+4: neuroticism_6_keying               coefficient H (Hancock & Mueller, 2001; latent responses, from the standardized loadings)   0.8411 0.8363 0.8459
+5: neuroticism_6_keying maximal reliability with the residual covariance (optimally weighted composite of the latent responses)   0.8389 0.8341 0.8439
+6: neuroticism_6_keying                                              categorical omega (Green & Yang, 2009; observed sum score)   0.7680 0.7610 0.7745
+   n_bootstrap decisive    status
+         <int>   <lgcl>    <char>
+1:          NA    FALSE      <NA>
+2:          NA    FALSE      <NA>
+3:          NA    FALSE      <NA>
+4:         500     TRUE supported
+5:         500    FALSE      <NA>
+6:         500    FALSE      <NA>
+
+Bootstrap resamples converged: 500 of 500.
+lavaan 0.7.3, semTools 0.5.10; runtime 3.1 minutes.

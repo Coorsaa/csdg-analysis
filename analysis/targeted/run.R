@@ -15,6 +15,7 @@ targeted_main = function(arguments = commandArgs(trailingOnly = TRUE)) {
   if (!file.exists("analysis/targeted/run.R")) stop("Run from the analysis repository root.")
   suppressPackageStartupMessages(library(data.table))
   library(mlr3autoiml)
+  stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
   load_module = function(name) source(file.path(root, "analysis/targeted", paste0(name, ".R")))
   run_script = function(script, args = character()) {
     status = system2(file.path(R.home("bin"), "Rscript"), c(shQuote(script), shQuote(args)))
@@ -51,8 +52,10 @@ targeted_main = function(arguments = commandArgs(trailingOnly = TRUE)) {
       load_module(module)
     }
     run_script("analysis/targeted/inventory_local_resources.R", workspace)
-    run_shild_common_scale(workspace, private_normalized, root)
-    run_shild_convergence(workspace, private_normalized, root)
+    workers = as.integer(option("workers", "2"))
+    stopifnot(workers %in% 1:2)
+    run_shild_common_scale(workspace, private_normalized, root, workers)
+    run_shild_convergence(workspace, private_normalized, root, workers)
   }
   invisible(mode)
 }

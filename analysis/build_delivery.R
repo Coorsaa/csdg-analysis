@@ -169,36 +169,10 @@
 
 .delivery_project_source_state = function(project_root) {
   project_root = .delivery_existing_directory(project_root, "project root")
-  relative = c("DESCRIPTION", "NAMESPACE", "_pkgdown.yml")
-  rules = list(
-    R = "r",
-    inst = c("r", "md", "yml", "yaml", "json", "csv"),
-    "tests/testthat" = "r",
-    analysis = c("r", "md", "yml", "yaml", "example")
-  )
-  for (root in names(rules)) {
-    directory = file.path(project_root, root)
-    if (!dir.exists(directory)) {
-      next
-    }
-    paths = .delivery_files(directory)
-    paths = paths[tolower(tools::file_ext(paths)) %in% rules[[root]]]
-    entries = vapply(paths, .delivery_relative_path, character(1L), root = directory)
-    relative = c(relative, file.path(root, entries))
-  }
-  relative = unique(gsub("\\\\", "/", relative))
-  relative = relative[!basename(relative) %in% c(".DS_Store", "Rplots.pdf")]
-  paths = file.path(project_root, relative)
-  keep = file.exists(paths) & file.info(paths)$isdir %in% FALSE
-  relative = relative[keep]
-  paths = paths[keep]
-  index = order(relative)
-  data.frame(
-    path = relative[index],
-    bytes = as.numeric(file.info(paths[index])$size),
-    sha256 = unname(.delivery_sha256(paths[index])),
-    stringsAsFactors = FALSE
-  )
+  # Match the exact file selection, installed-package identity and ordering used by both studies.
+  sys.source(file.path(.delivery_default_project_root(), "analysis/shared/study_helpers.R"), envir = environment())
+  manifest = .package_source_manifest(project_root)$manifest
+  as.data.frame(manifest[, c("path", "bytes", "sha256"), with = FALSE])
 }
 
 .delivery_validate_producer_sources = function(root, bundle_id, project_source) {
@@ -555,6 +529,7 @@
   exact = c(
     ".Rbuildignore",
     "DESCRIPTION",
+    "setup.R",
     "LICENSE",
     "NAMESPACE",
     "NEWS.md",
@@ -574,6 +549,7 @@
   )
 
   relative = exact[file.exists(file.path(project_root, exact))]
+  producer = .delivery_project_source_state(project_root)
   for (directory in names(rules)) {
     root = file.path(project_root, directory)
     if (!dir.exists(root)) {
@@ -581,7 +557,11 @@
     }
     files = .delivery_files(root)
     extensions = tolower(tools::file_ext(files))
-    files = files[extensions %in% rules[[directory]]]
+    if (directory == "analysis") {
+      files = files[files %in% file.path(project_root, producer$path)]
+    } else {
+      files = files[extensions %in% rules[[directory]]]
+    }
     if (length(files)) {
       relative = c(relative, vapply(files, .delivery_relative_path, character(1L), root = project_root))
     }

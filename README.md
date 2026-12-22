@@ -2,68 +2,83 @@
 
 Analysis code, public aggregate results, figure sources, and the computational supplement of the article
 *Which Conclusions Does an Explanation Support? Claim-Scoped Diagnostic Gates for Interpretable Machine Learning
-in Psychology* (manuscript submitted for publication; see [Citation](#citation)). The repository reproduces the SHILD
+in Psychology* (see [Citation](#citation)). The repository reproduces the SHILD
 and PISA applications, the controlled examples, and the simulations of the decision criteria and of the workflow. The workflow itself is implemented in the R package
 [`mlr3autoiml`](https://github.com/coorsaa/mlr3autoiml).
 
 All tables and figures in the repository are aggregates. Data files, fitted models, predictions, and case-level
 results are not included (see [Data](#data)).
 
-## Repository layout
+## Read the article evidence
 
-| Path | Content |
+The [claim register](supplement/article_claim_records.csv) gives all 19 decisions, their criteria, timing, and deciding observations. The [evidence index](supplement/article_evidence_index.csv) links each analysis to its scripts and aggregate tables.
+
+| Article or supplement | Starting point |
 |---|---|
-| `analysis/shild/analysis.R`, `analysis/pisa/analysis.R`, `analysis/run_all.R` | Primary SHILD and PISA analyses (data preparation, resampling, models, diagnostics); `run_all.R` runs both studies and the evidence synthesis. |
-| `analysis/evidence_synthesis.R` | 300-case systematic SHILD local-fidelity evaluation and cross-study summaries. |
-| `analysis/shild/claim_extensions.R` | SHILD claim records: learner-level global importance from the stored permutation feature importance (PFI) (`--part=importance`), leave-one-covariate-out (LOCO) importance with refits, in log loss and Brier score, with the number of held-out outcomes predicted with probability 0 (`--part=loco`), conditional PFI of the XGBoost fits, permuting within subgroups of similar respondents (`--part=conditional`), nested check of the predictor selection (`--part=selection`), repeated local surrogates of the 300 evaluated cases (`--part=local`), and aggregate tables from the frozen primary outputs (`--part=export`: local fidelity, item missingness, fold-level PFI per run). Results and column definitions: `analysis/shild/results/claim_extensions/`. |
-| `analysis/pisa/ses_reanalysis.R` | PISA reanalysis of the reliance on socioeconomic indices across four learners, 10 plausible values, and refit-based designs. Stages: `exploratory` (the equal-country sample of the primary analysis), `confirmatory` (1,500 new students per country), and `tuned_xgboost` (run with `--learners=xgboost_tuned`: XGBoost with the median configuration of the nested tuning check, on the exploratory sample). Results: `analysis/pisa/results/ses_reanalysis/<stage>/`. |
-| `analysis/pisa/confirmatory_claims.md` | Claims and criteria of the PISA confirmatory stage, committed before that stage was run (see [Prespecification](#prespecification-of-the-pisa-confirmatory-stage)). |
-| `analysis/pisa/evaluate_confirmatory.R` | Applies the prespecified criteria to the confirmatory stage (and, for comparison, to the exploratory stage); writes `analysis/pisa/results/ses_reanalysis/confirmatory_*.csv`. |
-| `analysis/pisa/render_ses_figure.R` | Figure 3 of the article (panels a and b) from the aggregates of `ses_reanalysis.R`. |
-| `analysis/pisa/tuning_check.R` | Nested tuning of XGBoost and random forest (PV1) compared with the fixed learner settings; results in `analysis/pisa/results/ses_reanalysis/tuning_check/`. |
-| `analysis/shild/tuning_check.R` | Nested tuning of XGBoost and random forest on the 10 primary SHILD folds compared with the fixed settings, and Statement (a) for the tuned XGBoost; results in `analysis/shild/results/tuning_check/`. |
-| `analysis/shild/package_check.R` | Statement (a) and the stronger claim “Self-rated health is the most important item,” checked as the order claim that XGBoost relies more on self-rated health than on depressiveness, the second-ranked item, rederived with the analysis-first interface of `mlr3autoiml` 0.3.0 (`csdg_fit()`, `csdg_importance()`, `claim_relies_mainly()`, `claim_order()`, `csdg_check()`, `csdg_assess()`) on the 10 primary SHILD folds, with the stronger claim also from 500 permutations per fold, under neighboring criteria, and with a bootstrap of each fold's held-out respondents; results in `analysis/shild/results/package_check/`. |
-| `analysis/pisa/preprocess_PISA_v2.R`, `analysis/pisa/pisa2018_reading_compactv2_manifest.csv` | Extraction of the 32-country analytic extract from the public OECD PISA 2018 files, and the variable table of the extract used in the article. |
-| `analysis/pisa/run_pv1_matched_controls.R`, `analysis/pisa/run_loco_country_calibration_bootstrap.R`, `analysis/pisa/results/` | PISA matched-control summaries of the primary run (Table S28, country exclusion; `analysis/pisa/results/pisa_matched_control_50/`) and country-calibration summaries (retained; not reported in the article). |
-| `analysis/targeted/` | Probability versus log-odds surrogates and number of perturbed points in SHILD, the three-model PISA importance summary across plausible values, and the controlled examples (`controlled_examples.R`, Supplement G); controller `run.R`; public results in `analysis/targeted/results/`. |
-| `analysis/simulation/criteria_simulation.R` | Simulation of the operating characteristics of the decision criteria (Supplement L); design and outputs in `analysis/simulation/README.md`. |
-| `analysis/simulation/workflow_simulation.R` | Simulation of the workflow from the exploratory claim to its test on new data, compared with reporting from point estimates and with each component of the default rule alone (Figure 2 of the article, Supplement L); design, verification against `mlr3autoiml` 0.3.0, and outputs in `analysis/simulation/README.md`. |
-| `analysis/sensitivity/` | Sensitivity analyses of Supplement I, Figure S2b, numerical checks of statements in the article (`article_checks.R`), the numbers the article derives from fold-level aggregates (`article_derivations.R`), and the fold-level check of claim K1 of Khan et al. (`khan_k1.R`, Table S41). |
-| `analysis/render_*.R` | Figure rendering from stored aggregates. |
-| `analysis/shared/`, `analysis/tests/` | Shared helpers and tests. |
-| `baseline_evidence/`, `final_docs/` | Public aggregate result tables and figures of the primary study runs. |
-| `supplement/` | Computational supplement (`computational_supplement.pdf`, Figures CS1–CS28), its components, source tables, and builder. |
+| Figure 1, SHILD claim record | See the [final check of all 50 comparisons](analysis/shild/results/round6/pfi_escalation_summary.csv) and [individual contrasts](analysis/shild/results/round6/pfi_escalation_comparisons.csv). |
+| Figure 2, PISA socioeconomic indices | [Figure source data](analysis/pisa/results/ses_reanalysis/exploratory/pisa_ses_figure_source.csv) |
+| Figure 3, true and false order claims | [Counts and intervals](analysis/simulation/results/workflow_round6/workflow_simulation_main_data.csv) |
+| Supplement A, form, criteria and reliability | [Editable claim record](supplement/claim_record_template.csv) and [controlled comparisons](analysis/targeted/results/controlled) |
+| Supplement B, applications | [SHILD measurement](analysis/shild/results/round6_construct_effects), [PISA planned decisions](analysis/pisa/results/ses_reanalysis/confirmatory_assessment.csv), [later interval assessments](analysis/pisa/results/posthoc_intervals/claim_status.csv), [final dependence checks](analysis/sensitivity/results/tie_rule_applications) |
+| Supplement C, simulations and calibration | [Written plan](analysis/simulation/validation_plan.md), [65 planned comparisons summarized two ways](analysis/simulation/results/validation/planned_interval_counts.csv), [package-matched power](analysis/simulation/results/validation/tie_rule_validation/corrected_escalation/escalation_package_call.csv) |
+| Supplement D, reproduction | [Evidence index](supplement/article_evidence_index.csv), [SHILD dictionary](supplement/shild_predictor_dictionary.csv), [PISA dictionary](supplement/pisa_predictor_dictionary.csv), [country counts](supplement/pisa_country_counts.csv) |
 
-## Package versions
+## Reproduce the results
 
-The table lists the tagged `mlr3autoiml` release to install for each group of scripts.
+The code archive includes a single R source package, `mlr3autoiml_0.4.0.tar.gz`. Keep it beside this directory.
+Run the commands below from this directory in a fresh copy of the archive. A new run can replace the aggregate
+tables and figures in that copy.
 
-| Scripts | `mlr3autoiml` |
-|---|---|
-| Primary SHILD and PISA results (`baseline_evidence/`, `final_docs/`) | produced with [`v0.1.0`](https://github.com/coorsaa/mlr3autoiml/releases/tag/v0.1.0) (session information of the three runs in `baseline_evidence/provenance/`) |
-| Study scripts as provided (`analysis/run_all.R`, `analysis/shild/analysis.R`, `analysis/pisa/analysis.R`, `analysis/evidence_synthesis.R`; checked by `analysis/preflight.R`) | [`v0.1.1`](https://github.com/coorsaa/mlr3autoiml/releases/tag/v0.1.1) |
-| Targeted comparisons, PISA runners, and figure rendering (`analysis/targeted/` except `controlled_examples.R`, `analysis/pisa/run_*.R`, `analysis/render_*.R`) | [`v0.1.4`](https://github.com/coorsaa/mlr3autoiml/releases/tag/v0.1.4) |
-| Sensitivity summaries and article checks (`analysis/sensitivity/`) | [`v0.1.5`](https://github.com/coorsaa/mlr3autoiml/releases/tag/v0.1.5) |
-| PISA reanalysis and confirmatory stage (`analysis/pisa/ses_reanalysis.R`, `evaluate_confirmatory.R`, `render_ses_figure.R`, `tuning_check.R`), SHILD claim extensions (`analysis/shild/claim_extensions.R`) and tuning check (`analysis/shild/tuning_check.R`), criteria simulation (`analysis/simulation/criteria_simulation.R`), and controlled examples (`analysis/targeted/controlled_examples.R`) | [`v0.2.0`](https://github.com/coorsaa/mlr3autoiml/releases/tag/v0.2.0) |
-| SHILD package check (`analysis/shild/package_check.R`) | [`v0.3.0`](https://github.com/coorsaa/mlr3autoiml/releases/tag/v0.3.0) |
-
-The results of the `v0.2.0` group were produced with the development version 0.1.5.9000 (recorded in their session
-information). In the functions these scripts use, it matches releases 0.1.6 to 0.2.0 except for an added squared-error
-loss option (0.1.6) and two error-message texts (0.1.7), which do not affect the results. `evaluate_confirmatory.R`,
-`render_ses_figure.R`, `criteria_simulation.R`, `analysis/shild/tuning_check.R`, and `workflow_simulation.R` (except
-`--mode=verify`, which needs `v0.3.0`) do not load `mlr3autoiml`, and
-`analysis/sensitivity/article_derivations.R` and `analysis/sensitivity/khan_k1.R` need only `data.table`;
-`controlled_examples.R` also uses `jsonlite` and is usually run through `analysis/targeted/run.R`, which loads
-`mlr3autoiml`. Running the scripts rewrites tracked PDF figures with identical content but different bytes; restore
-them with `git checkout -- '*.pdf'` if needed.
+### Check the evidence with base R
 
 ```sh
-Rscript -e 'remotes::install_github("coorsaa/mlr3autoiml@v0.2.0")'   # replace the tag for other script groups
+Rscript verify.R
 ```
 
-The analyses were run with R 4.5.1. `DESCRIPTION` lists the dependencies of the analyses, including the learner
-back ends `xgboost`, `ranger`, and `glmnet` and `mlr3tuning` for the tuning checks; the PISA extraction also needs
-`haven`, `dplyr`, `stringr`, `readr`, `tibble`, and `vctrs`.
+This checks the evidence paths for all 19 claims, the 50 SHILD contrasts and direct comparison, the independent
+permutation check, the five planned PISA assessments, the counts behind Figure 3, and the two summaries of the
+65 calibration comparisons. It requires no survey files.
+
+### Set up the analysis environment
+
+Use R 4.5.1 and a separate library for this project. The following shell commands create a library beside the
+compendium and select it for the current terminal session. In a new terminal, set `R_LIBS` again.
+
+```sh
+mkdir -p ../study-library
+export R_LIBS="$(cd ../study-library && pwd)"
+Rscript setup.R
+Rscript setup.R --check
+```
+
+The installer uses CRAN and the supplied source archive. Building archived packages such as XGBoost can
+require a C++ compiler, Fortran, and OpenMP support. Run `Rscript setup.R --survey` to include the readers for
+the raw survey files. The setup script pins the mlr3 interfaces, XGBoost, and xplainfi. For exact comparisons,
+see the computing environment in [the simulation guide](analysis/simulation/README.md).
+The package works without xplainfi for analyses that compute importance directly.
+
+### Regenerate summaries and figures without survey data
+
+```sh
+Rscript analysis/run_applications.R --stage=summaries
+Rscript analysis/simulation/run_simulations.R --mode=summary --work-dir=../simulation-runs
+python3 supplement/build_supplement.py --verify
+```
+
+The simulation guide describes the short `smoke` checks and the `full` and `verify` runs. The full simulations
+can take several days. The distributed tables contain aggregate study results. The commands above reproduce
+the reported summaries from them. Dated plans are preserved as written to identify which criteria preceded the
+analyses. Software references in those plans document their timing. All executable checks use the supplied package.
+
+### Reuse a permutation analysis
+
+After preparing SHILD, `Rscript analysis/shild/xplainfi_check.R` fits the ten models once, imports
+5,400 held-out loss differences through `as_csdg_importance()`, and calculates a second set of scores
+from the same models with independent shuffles. [Feature means](analysis/shild/results/xplainfi/importance.csv)
+include the Monte Carlo standard error of each difference. The [assessments](analysis/shild/results/xplainfi/claims.csv)
+refer to the first 20 shuffles per item and fold. The [precision check](analysis/shild/results/package_check/precision_rule_summary.csv)
+records the additional shuffles when the native estimates need them. The two runs use the same respondents,
+so agreement checks the procedure without providing independent confirmation of a claim.
 
 ## Data
 
@@ -101,118 +116,29 @@ back ends `xgboost`, `ranger`, and `glmnet` and `mlr3tuning` for the tuning chec
 `data/`, `paper_artifacts/`, `private/`, and all `.rds` files are excluded by `.gitignore` and must never be
 committed.
 
-## Reproducing the article
+## Refit the studies
 
-Run all commands from the repository root.
-
-### From the stored aggregates (no data needed)
+Prepare both samples as described above. For the primary fits and application checks, run
 
 ```sh
-Rscript analysis/pisa/render_ses_figure.R exploratory          # Figure 3a and 3b
-Rscript analysis/pisa/evaluate_confirmatory.R                   # PISA confirmatory assessment
-Rscript analysis/sensitivity/run_sensitivities.R                # Supplement I tables
-Rscript analysis/sensitivity/render_paired_difference_figure.R  # Figure S2b
-Rscript analysis/sensitivity/article_checks.R                   # numerical checks of statements in the article
-Rscript analysis/sensitivity/article_derivations.R              # numbers derived from fold-level aggregates
-Rscript analysis/sensitivity/khan_k1.R                          # claim K1 of Khan et al. (Table S41)
-Rscript analysis/targeted/run.R --mode=aggregate                # three-model PISA summary (Table S34), Figures S1 and S3
-Rscript analysis/targeted/run.R --mode=synthetic                # controlled examples (Supplement G)
-Rscript analysis/simulation/criteria_simulation.R --workers=3   # criteria simulation (Supplement L)
-Rscript analysis/simulation/workflow_simulation.R --workers=6   # workflow simulation (Figure 2, Supplement L), about 15 minutes
-python3 supplement/build_supplement.py --verify                 # computational supplement: checksums and privacy checks
-python3 supplement/assemble_publication.py --output build/supplement   # computational supplement PDF (XeLaTeX)
+mkdir -p ../study-private
+export CSDG_PRIVATE_DIR="$(cd ../study-private && pwd)"
+Rscript analysis/preflight.R
+Rscript analysis/run_all.R
+Rscript analysis/run_applications.R --stage=all --workers=2
+Rscript analysis/shild/xplainfi_check.R
 ```
 
-One installation of `mlr3autoiml` v0.2.0 suffices for all commands in this section. They were checked with the
-development version 0.1.5.9000 and reproduce the stored CSV and JSON outputs exactly. `run.R --mode=aggregate` renders
-three figures with leading zeros in the axis labels (`shild_common_probability_weighted_r2.pdf`,
-`shild_convergence_weighted_r2.pdf`, and `shild_g4_systematic_local_audit__relative_fidelity_by_prediction.pdf`); the
-stored versions carry the APA labels written by `analysis/render_decimal_figures.R` (see below).
-`article_checks.R` also re-derives the fold-level summary of the paired SHILD comparison when `CSDG_PRIVATE_DIR`
-points to the private case files; otherwise it keeps the stored aggregate
-`analysis/sensitivity/results/shild_scale_paired_by_fold.csv`.
-
-### With the public PISA data
+Use a fresh private directory for each full run. The [study guide](analysis/README.md) describes separate runs,
+input checks, and reduced tests. Append `--plan` to the applications command to list each step without fitting
+models. To regenerate the simulations independently, use
 
 ```sh
-Rscript analysis/pisa/ses_reanalysis.R --stage=exploratory --workers=12
-Rscript analysis/pisa/ses_reanalysis.R --stage=confirmatory --workers=12
-Rscript analysis/pisa/ses_reanalysis.R --stage=exploratory --learners=xgboost_tuned --designs=full \
-  --output-dir=analysis/pisa/results/ses_reanalysis/tuned_xgboost --workers=12
-Rscript analysis/pisa/tuning_check.R --workers=5
-Rscript analysis/pisa/evaluate_confirmatory.R
-Rscript analysis/pisa/render_ses_figure.R exploratory
+Rscript analysis/simulation/run_simulations.R --mode=full --work-dir=../simulation-runs --workers=4
 ```
 
-Add `--quick` to `ses_reanalysis.R` or `tuning_check.R` for a smoke test (written to a `_quick` folder). The primary
-PISA analysis is run with `analysis/pisa/analysis.R` (see `analysis/README.md`).
-
-### With the SHILD data
-
-```sh
-Rscript analysis/shild/claim_extensions.R --part=importance
-Rscript analysis/shild/claim_extensions.R --part=loco --workers=6
-Rscript analysis/shild/claim_extensions.R --part=conditional --workers=5
-Rscript analysis/shild/claim_extensions.R --part=selection --workers=6
-Rscript analysis/shild/claim_extensions.R --part=local --workers=6
-Rscript analysis/shild/claim_extensions.R --part=export
-Rscript analysis/shild/tuning_check.R --workers=8
-Rscript analysis/shild/package_check.R                          # needs mlr3autoiml v0.3.0
-```
-
-`tuning_check.R`, `package_check.R`, and the parts of `claim_extensions.R` other than `export` check the folds against
-the stored fold assignment of the primary SHILD run in `paper_artifacts/current/`; `importance` and `local` also read
-its stored PFI and local-fidelity results, and `package_check.R` its stored fold scores and PFI permutations. `export`
-reads only the frozen outputs of the primary SHILD run and the evidence synthesis and writes aggregates of at least 10
-cases or respondents per row. The primary SHILD analysis and the evidence synthesis are run with `analysis/run_all.R`
-(see `analysis/README.md`).
-
-### Article elements, scripts, and outputs
-
-| Article element | Script | Output |
-|---|---|---|
-| Figure 1 (workflow; panel b applies it to Statement (a)) | values from `analysis/shild/claim_extensions.R --part=importance` | `analysis/shild/results/claim_extensions/importance_{item_means,fold_ratios}.csv` |
-| Numerical example (main text; claim records in Table S29) | exact values in the text; Monte Carlo check by `analysis/targeted/controlled_examples.R` (`run.R --mode=synthetic`) | `analysis/targeted/results/controlled/controlled_pfi_results.csv` |
-| Figure 3a and 3b | `analysis/pisa/ses_reanalysis.R --stage=exploratory`, then `analysis/pisa/render_ses_figure.R exploratory` | `analysis/pisa/results/ses_reanalysis/exploratory/pisa_ses_figure_{a,b}.pdf`; plotted values in `pisa_ses_figure_source.csv` |
-| Table 5 (SHILD claim records) | `analysis/shild/analysis.R` (predictive performance), `analysis/evidence_synthesis.R` (fidelity), `analysis/targeted/run.R --mode=protected_extension` (scale comparison), `analysis/shild/claim_extensions.R` (global importance, conditional PFI, LOCO with Brier score and clipped predictions, selection check, repeated local surrogates), `analysis/shild/tuning_check.R` (tuned learners) | `baseline_evidence/STUDY_RESULTS/SHILD/tables/`, `baseline_evidence/EVIDENCE_SYNTHESIS/`, `analysis/targeted/results/shild/`, `analysis/shild/results/claim_extensions/` |
-| Table 6 and Table S7 (PISA claim records of the confirmatory and exploratory stages) | `analysis/pisa/ses_reanalysis.R` (both stages and `tuned_xgboost`), `analysis/pisa/evaluate_confirmatory.R`, `analysis/pisa/tuning_check.R` | `analysis/pisa/results/ses_reanalysis/{exploratory,confirmatory,tuned_xgboost,tuning_check}/`, `analysis/pisa/results/ses_reanalysis/confirmatory_{assessment,admission,detail_c2..c5}.csv` |
-| Numbers derived from fold-level aggregates in the text and in Tables S26, S33, and S34 (admission differences, top three, five, and ten including the top five selected anew in each fold and plausible value, minimum-importance shares of the improvement over the model without predictors, block ratios, Rubin's total variance, C2 margins, C3 fold ratios, LOCO fold shares, Monte Carlo and Holm thresholds) | `analysis/sensitivity/article_derivations.R` | `analysis/sensitivity/results/article_derivations.{csv,txt}` |
-| Tables S18, S19, S24, and S25 (LOCO and its checks, fold-level PFI, local surrogates by decile) | `analysis/shild/claim_extensions.R --part=loco`, `--part=importance`, `--part=local` | `analysis/shild/results/claim_extensions/` |
-| SHILD aggregates behind fidelity, missingness, and fold-level statements (Supplements F and H, Table S14) | `analysis/shild/claim_extensions.R --part=export` (needs the frozen primary outputs) | `analysis/shild/results/claim_extensions/export_*.csv` |
-| Figure S1 (fidelity by decile) | `analysis/render_retained_figures.R`; APA labels of panel a by `analysis/render_decimal_figures.R` | `final_docs/EVIDENCE_FIGURES/figures/shild_g4_systematic_local_audit__{relative_fidelity_by_prediction,absolute_fidelity_by_prediction}.pdf`; plotted values in `supplement/plot_data/shild_g4_decile_plot_summary.csv` |
-| Figure S2a | `analysis/evidence_synthesis.R`; rendered by `analysis/render_decimal_figures.R` (needs the private case table) | `final_docs/EVIDENCE_FIGURES/figures/shild_g4_systematic_local_audit__apparent_vs_cross_fitted.pdf`; summary in `analysis/shild/results/claim_extensions/export_local_fidelity_summary.csv` |
-| Figure S2b | `analysis/sensitivity/render_paired_difference_figure.R` | `analysis/sensitivity/results/shild_common_probability_paired_rmse_difference.pdf` |
-| Figure S3 (panels a to d) | `analysis/targeted/render_targeted_figures.R`; APA labels of panels b and c by `analysis/render_decimal_figures.R` | `analysis/targeted/results/shild/shild_{common_probability_weighted_rmse,common_probability_weighted_r2,convergence_weighted_r2,convergence_weighted_rmse}.pdf` |
-| Table S41, claim K1 of Khan et al. (our random forest learner: fold-level comparison of self-rated health and depressiveness) | `analysis/sensitivity/khan_k1.R` | `analysis/sensitivity/results/khan_k1_random_forest_{folds,summary}.csv` |
-| Figure S4, Table S42, and Supplement L (simulation of the decision criteria) | `analysis/simulation/criteria_simulation.R` | `analysis/simulation/results/criteria_simulation.pdf`, `criteria_summary.csv` |
-| Figure 2, Tables S43 and S44, and Supplement L (simulation of the workflow) | `analysis/simulation/workflow_simulation.R` (`--mode=verify` with `mlr3autoiml` 0.3.0; `--mode=figure` redraws the figure) | `analysis/simulation/results/workflow/` |
-| Stronger SHILD claim with 500 permutations per fold, its neighboring criteria, and the bootstrap of the held-out folds (Supplements D and I; Table 5) | `analysis/shild/package_check.R` | `analysis/shild/results/package_check/stronger_claim_{precise_folds,precise_summary,fold_bootstrap,permutations}.csv` |
-| Table S13 (SHILD sample) | primary SHILD run (`analysis/run_all.R`; `analysis/shild/analysis.R`) | sample flow, class balance, and missingness tables of the run |
-| Tables S15 and S16 (PISA predictors and countries) | `analysis/pisa/preprocess_PISA_v2.R` (extraction) and `analysis/pisa/prepare_data.R` | `analysis/pisa/pisa2018_reading_compactv2_manifest.csv` and the prepared data |
-| Table S20 (PISA permutation and refit designs) | `analysis/pisa/ses_reanalysis.R` | `analysis/pisa/results/ses_reanalysis/` |
-| Supplement D.11 and Table S21 (tuning checks; Table S21 lists the configurations chosen in PISA) | `analysis/shild/tuning_check.R`, `analysis/pisa/tuning_check.R` | `analysis/shild/results/tuning_check/`, `analysis/pisa/results/ses_reanalysis/tuning_check/` |
-| Tables S27 and S28 (diagnostics on which no claim depends) | primary runs (`analysis/run_all.R`); matched controls: `analysis/pisa/run_pv1_matched_controls.R` | `supplement/shild/tables/`, `supplement/pisa/tables/`, `analysis/pisa/results/pisa_matched_control_50/`, `final_docs/PISA_LOCO_MATCHED_CONTROL_CONTEXT_BY_PV.csv` |
-| Table S22 (claims and criteria of the PISA confirmatory stage as fixed in advance) | `analysis/pisa/confirmatory_claims.md`, quoted word for word | — |
-| Supplement G (numerical example and unequal reliability) | `analysis/targeted/run.R --mode=synthetic` | `analysis/targeted/results/controlled/` |
-| Supplement I (sensitivity to tolerance, aggregation, and criteria; the three-model PISA importance across plausible values behind Table S34) | `analysis/sensitivity/run_sensitivities.R`; `analysis/targeted/pisa_synthesis.R` (`run.R --mode=aggregate`) | `analysis/sensitivity/results/`, `analysis/targeted/results/pisa/` |
-| Computational supplement, Figures CS1–CS28 | `supplement/assemble_publication.py` (components: `analysis/render_supplement_figures.R` and the primary runs) | `supplement/computational_supplement.pdf` |
-| Retained displays and summaries not reported in the article (PISA country calibration, locality curve, performance-explanation sensitivity) | `analysis/render_retained_figures.R`; `analysis/pisa/run_loco_country_calibration_bootstrap.R` (needs private model objects) | `final_docs/figures/pisa_pv1_loco_*.pdf`, `final_docs/EVIDENCE_FIGURES/figures/shild_g4_systematic_local_audit__locality_curve.pdf`, `final_docs/EVIDENCE_FIGURES/figures/performance_explanation_sensitivity__*.pdf`, `analysis/pisa/results/pisa_loco_country_calibration_500/`, `final_docs/PISA_*.csv` except `PISA_MATCHED_CONTROL_*.csv` and `PISA_LOCO_MATCHED_CONTROL_CONTEXT_BY_PV.csv` |
-
-`analysis/render_decimal_figures.R` writes APA-labeled versions of selected figures (for example ".75" instead of
-"0.75") into a manuscript folder:
-`Rscript analysis/render_decimal_figures.R <manuscript_dir> <reference_dir> [private_case_table]`, where
-`<reference_dir>` receives the unlabeled reference renderings.
-
-## Prespecification of the PISA confirmatory stage
-
-The claims and criteria of the PISA confirmatory stage are stated in `analysis/pisa/confirmatory_claims.md`. The file
-was committed in commit `893b053` (2026-09-28, 17:50 UTC), together with the exploratory results, before the
-confirmatory stage was run; its results and their assessment were committed afterward in commit `e5a554f`. The
-record can be checked with:
-
-```sh
-git log --format='%h %ad %s' --date=iso -- analysis/pisa/confirmatory_claims.md analysis/pisa/results/ses_reanalysis/confirmatory
-```
+The decision criteria for the second PISA sample appear in [the written plan](analysis/pisa/confirmatory_claims.md).
+We recorded the five point-estimate criteria before analyzing that sample. The interval assessments are exploratory.
 
 ## Tests
 
@@ -228,10 +154,9 @@ The tests use synthetic data or public aggregates and do not require restricted 
 If you use this code, please cite the article and the repository (see `CITATION.cff`):
 
 - Coors, S., Vetter, C. S., Hauck, J., Bischl, B., & Hilbert, S. (2026). *Which conclusions does an explanation
-  support? Claim-Scoped Diagnostic Gates for interpretable machine learning in psychology* [Manuscript submitted for
-  publication].
+  support? Claim-Scoped Diagnostic Gates for interpretable machine learning in psychology* [Unpublished manuscript].
 - Coors, S., Vetter, C. S., Hauck, J., Bischl, B., & Hilbert, S. (2026). *Analyses for "Which Conclusions Does an
-  Explanation Support?" (CSDG)* (Version 1.0.5) [Computer software]. GitHub. <https://github.com/coorsaa/csdg-analysis>
+  Explanation Support?" (CSDG)* (Version 1.1.0) [Computer software]. Supplemental material accompanying the article.
 
 ## License
 
