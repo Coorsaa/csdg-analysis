@@ -60,7 +60,7 @@ folders = c(calibration = "out_of_design", additional = "out_of_design/xgboost_a
 ties = folders[["ties"]]
 weak = folders[["weak"]]
 summarize = function() {
-  run("workflow_simulation_figure2")
+  run("render_workflow_simulation")
   run("validation_summary")
   run("summarize_planned_intervals")
   run("tie_rule_validation_summary")

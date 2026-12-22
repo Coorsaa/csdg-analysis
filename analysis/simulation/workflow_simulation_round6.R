@@ -48,7 +48,7 @@
 #   Rscript analysis/simulation/workflow_simulation_round6.R --mode=verify
 #   Rscript analysis/simulation/workflow_simulation_round6.R \
 #     --mode=verify_dependence   # the rule for dependent predictors against csdg_check(dependence_scope = ...)
-# Run workflow_simulation_figure2.R on the resulting table for Figure 3.
+# Run render_workflow_simulation.R on the resulting table for Figure 4.
 # Options: --cells=<cell ids, comma-separated> runs only these cells, in this order (results are written once all
 # cells are in the cache); --replications (default 500); --replications-expensive (replications of the three 10 x 10
 # cells and of B0.9 at n = 5,000; default 250; the reported run used --cell-replications=B1.0_n5000_K10:250,

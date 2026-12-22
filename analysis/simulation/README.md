@@ -1,4 +1,4 @@
-# Simulations for Figure 3 and Supplement C
+# Simulations for Figure 4 and Supplement C
 
 The [evidence index](../../supplement/article_evidence_index.csv) links each analysis to its tables.
 Use [run_simulations.R](run_simulations.R) from the root of `csdg-analysis`. The suffix `_round6`
@@ -6,7 +6,7 @@ keeps the paths used in the dated plans. There is one implementation of each stu
 
 ## Running the analyses
 
-To check the reported counts and redraw Figure 3 from the archived tables, install `data.table` and run
+To check the reported counts and redraw Figure 4 from the archived tables, install `data.table` and run
 
 ```sh
 Rscript analysis/simulation/run_simulations.R --mode=summary --work-dir=../simulation-runs
@@ -51,7 +51,7 @@ the supplied package. The three dated plans retain their original wording to doc
 |---|---|
 | Known reference values under least squares | [criteria_round6/criteria_boundary.csv](results/criteria_round6/criteria_boundary.csv) and [criteria_rates.csv](results/criteria_round6/criteria_rates.csv) |
 | Selected orders and twofold leads | [workflow_round6/workflow_operating_characteristics.csv](results/workflow_round6/workflow_operating_characteristics.csv) and [workflow_truth_summary.csv](results/workflow_round6/workflow_truth_summary.csv) |
-| Figure 3 | [workflow_simulation_main_data.csv](results/workflow_round6/workflow_simulation_main_data.csv), plotted by [workflow_simulation_figure2.R](workflow_simulation_figure2.R) |
+| Figure 4 | [workflow_simulation_main_data.csv](results/workflow_round6/workflow_simulation_main_data.csv), plotted by [render_workflow_simulation.R](render_workflow_simulation.R) |
 | Planning and fixed total sample size | [planning/planning_power.csv](results/planning/planning_power.csv) and [validation/fixed_total_sample.csv](results/validation/fixed_total_sample.csv) |
 | Initial calibration designs | [out_of_design](results/out_of_design/) and [xgboost_and_design_p](results/out_of_design/xgboost_and_design_p/) |
 | Planned and added comparisons | [validation/validation_cells.csv](results/validation/validation_cells.csv), [planned_interval_counts.csv](results/validation/planned_interval_counts.csv) and [validation_n_trend.csv](results/validation/validation_n_trend.csv) |
@@ -66,7 +66,7 @@ In the workflow tables, `O` denotes the proposed order of the two highest-ranked
 The suffix `_fixed` identifies comparisons specified before selection. The `explore` stage applies
 the rule to the sample that suggested the claim. The `both` stage also uses an independent sample.
 For the pooled counts select `S1+S2`, `K10`, `n = 0`, `O`, `explore` and the quantities
-`among_true` and `among_false`. The rows at each actual sample size give the points in Figure 3.
+`among_true` and `among_false`. The rows at each actual sample size give the points in Figure 4.
 
 | Rule | Interpretation |
 |---|---|

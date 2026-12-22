@@ -79,6 +79,8 @@ if (shild) {
   run("sensitivity/render_paired_difference_figure.R")
 }
 
+if (shild || summaries) run("shild/figure_shild.R")
+
 without_spain = "analysis/pisa/results/ses_reanalysis/without_spain"
 budget = "analysis/pisa/results/tuned_learners_budget100"
 if (pisa) {
@@ -107,6 +109,7 @@ if (pisa || summaries) {
   run("pisa/tuned_budget100_comparison.R")
   run("pisa/rubin_barnard_rubin.R")
   run("pisa/render_ses_figure.R", "exploratory")
+  run("pisa/render_country_exclusion.R")
 }
 if (summaries) {
   if (!shild) run("sensitivity/khan_k1_brier.R", "--from-stored")

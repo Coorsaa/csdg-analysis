@@ -16,8 +16,11 @@ The [claim register](supplement/article_claim_records.csv) gives all 19 decision
 | Article or supplement | Starting point |
 |---|---|
 | Figure 1, SHILD claim record | See the [final check of all 50 comparisons](analysis/shild/results/round6/pfi_escalation_summary.csv) and [individual contrasts](analysis/shild/results/round6/pfi_escalation_comparisons.csv). |
-| Figure 2, PISA socioeconomic indices | [Figure source data](analysis/pisa/results/ses_reanalysis/exploratory/pisa_ses_figure_source.csv) |
-| Figure 3, true and false order claims | [Counts and intervals](analysis/simulation/results/workflow_round6/workflow_simulation_main_data.csv) |
+| Figure 2, SHILD item ranking and paired comparisons | [Item means](analysis/shild/results/claim_extensions/importance_item_means.csv), [twofold contrasts](analysis/shild/results/round6/pfi_escalation_comparisons.csv) and [direct comparison](analysis/shild/results/round6/pfi_stronger_claim_summary.csv) |
+| Figure 3, PISA socioeconomic indices | [Figure source data](analysis/pisa/results/ses_reanalysis/exploratory/pisa_ses_figure_source.csv) |
+| Figure 4, true and false order claims | [Counts and intervals](analysis/simulation/results/workflow_round6/workflow_simulation_main_data.csv) |
+| Figure S1, PISA predictor ranks | [Importance estimates for each plausible value](analysis/pisa/results/ses_reanalysis/exploratory/pfi_summary.csv) |
+| Figure S2, PISA country exclusion | [School and country holdout errors for all ten plausible values](baseline_evidence/STUDY_RESULTS/PISA/tables/pisa_loco_country_pv_comparison.csv) |
 | Supplement A, form, criteria and reliability | [Editable claim record](supplement/claim_record_template.csv) and [controlled comparisons](analysis/targeted/results/controlled) |
 | Supplement B, applications | [SHILD measurement](analysis/shild/results/round6_construct_effects), [PISA planned decisions](analysis/pisa/results/ses_reanalysis/confirmatory_assessment.csv), [later interval assessments](analysis/pisa/results/posthoc_intervals/claim_status.csv), [final dependence checks](analysis/sensitivity/results/tie_rule_applications) |
 | Supplement C, simulations and calibration | [Written plan](analysis/simulation/validation_plan.md), [65 planned comparisons summarized two ways](analysis/simulation/results/validation/planned_interval_counts.csv), [package-matched power](analysis/simulation/results/validation/tie_rule_validation/corrected_escalation/escalation_package_call.csv) |
@@ -36,8 +39,25 @@ Rscript verify.R
 ```
 
 This checks the evidence paths for all 19 claims, the 50 SHILD contrasts and direct comparison, the independent
-permutation check, the five planned PISA assessments, the counts behind Figure 3, and the two summaries of the
-65 calibration comparisons. It requires no survey files.
+permutation check, the five planned PISA assessments, the exploratory PISA ranks and all 320 country comparisons,
+the counts behind Figure 4, and the two summaries of the 65 calibration comparisons. It requires no survey files.
+
+### Redraw the figures
+
+From the compendium root, the following commands use only the supplied aggregate results.
+Only the socioeconomic and ranking figures require the data.table package. The other scripts use base R.
+
+```sh
+Rscript analysis/shild/figure_shild.R
+Rscript analysis/pisa/render_ses_figure.R
+Rscript analysis/pisa/render_country_exclusion.R
+Rscript analysis/simulation/render_workflow_simulation.R
+```
+
+For Figure S2, the primary PISA script fits XGBoost ten times per country, once per plausible value,
+and compares predictions for the same students with those from school-grouped cross-validation.
+The renderer uses the primary upload table when present and the supplied aggregate table otherwise.
+The change in RMSE is computed within each country and plausible value before averaging.
 
 ### Set up the analysis environment
 

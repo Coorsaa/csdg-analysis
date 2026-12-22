@@ -15,7 +15,8 @@ Rscript analysis/run_applications.R --stage=summaries
 
 This command applies the five PISA criteria to both samples, repeats the comparison without Spain,
 recomputes the interval and tuning comparisons, checks pooling across plausible values and renders
-the socioeconomic importance figure. It also evaluates the stored SHILD Brier-score comparisons,
+the grouped PISA contrasts, individual rankings and country-exclusion comparison. It redraws the SHILD
+item comparisons, evaluates the stored SHILD Brier-score comparisons,
 checks the tie rule in both applications and derives the additional numbers reported in the article.
 The last step reads two SHILD tables from the primary upload or, in a clean copy, from
 `baseline_evidence/STUDY_RESULTS/SHILD/tables/`.
