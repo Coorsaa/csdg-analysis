@@ -66,8 +66,6 @@ if (mode == "run") {
       estimate - z * sigma >= delta, "supported", "open"))
   }
   worst = function(s) if (any(s == "contradicted")) "contradicted" else if (any(s == "open")) "open" else "supported"
-  decision = function(forward, mirror) if (forward == "supported") "supported" else if (mirror == "supported")
-    "contradicted" else "open"
   # Seed of the full-sample analysis, as in run_replication() of out_of_design_simulation.R.
   full_seed = function(cell, r, n) {
     if (cell$scenario %in% ood$tie_designs) return(ood$tie_seed("fit", cell$scenario, n, cell$learner) + 100L * r)
@@ -138,7 +136,7 @@ if (mode == "run") {
       named = if (identical(cl$kind, "order")) c(cl$first, cl$second) else cl$predictors
       r2 = cor(smp$x)^2
       dependent = if (identical(cl$kind, "order")) r2[cl$first, cl$second] >= 0.16 - 1e-12 else
-        identical(cl$kind, "top_k") && any(r2[named, setdiff(ood$predictors, named)] >= 0.16 - 1e-12)
+        ood$rules$uses_mirrored_set(cl) && any(r2[named, setdiff(ood$predictors, named)] >= 0.16 - 1e-12)
       content = if (escalated) final$content_2 else first$content_2_precision
       content_ratio = if (escalated) final$content_ratio_2 else first$content_ratio_2_precision
       content_default = if (dependent) content_ratio else content
@@ -149,7 +147,8 @@ if (mode == "run") {
         fw = cc[first == named[[1L]] & second == setdiff(c("X1", "X2"), named[[1L]])[[1L]]]
         if (identical(cl$kind, "top_k")) fw = cc[first == cl$predictors[[1L]]]
         mr = cc[first != fw$first[[1L]]]
-        pair_cz = decision(fw$status_cz[[1L]], mr$status_cz[[1L]])
+        pair_cz = ood$rules$.order_from_contrasts(fw$status_cz[[1L]] == "supported",
+          mr$status_cz[[1L]] == "supported", fw$estimate[[1L]], mr$estimate[[1L]])
         if (identical(cl$kind, "top_k")) {
           # Other comparisons of the top-1 claim as in the defaults (interval rule and Monte Carlo rule).
           oc = final$comparisons[versus != setdiff(c("X1", "X2"), cl$predictors[[1L]])]

@@ -2,7 +2,7 @@
 # comparators of a careful analyst, a scenario with a learnable signal in small samples, near-boundary scenarios for
 # XGBoost, and K-fold and repeated cross-validation.
 #
-# The simulations implement the article's decisions directly. Verification compares them with mlr3autoiml 0.4.0.
+# The simulations implement the article's decisions directly. Verification compares them with mlr3autoiml 0.4.1.
 # Each interval uses the Nadeau and Bengio (2003) correction. The standard error multiplier is two for a
 # minimum-importance check and two or three for a comparison, depending on the squared correlation.
 # A shortfall in fold recurrence leaves the property open. The simulation's rule for requesting additional
@@ -89,6 +89,9 @@ tie_open = function(content, dependent, ratio = NULL) {
   }
   fifelse(dependent, "open", content)
 }
+uses_mirrored_set = function(claim) {
+  identical(claim$kind, "top_k") || (identical(claim$kind, "relies_mainly") && claim$factor < 2 - 1e-12)
+}
 # Content, minimum importance, and assessment of a check_claim() result for the comparison with csdg_check(): the
 # wording ("marginal_only" or "default", with the extrapolation screen), the Monte Carlo rule, and the tie rule for a
 # claim whose comparison is between dependent predictors.
@@ -100,9 +103,7 @@ script_property_statuses = function(mine, precision, wording, dependent = FALSE,
   if (dependent && !use_ratio) {
     content = mine[[paste0(if (default) "content_broad_default_" else "content_broad_", key)]]
   } else if (dependent) {
-    ratio = mine[[paste0("content_ratio_", key)]]
-    # The extrapolation screen also opens a contradiction by the ratio comparison of a flagged predictor.
-    if (default && !is.null(ratio) && identical(ratio, "contradicted") && length(mine$flagged_named)) ratio = "open"
+    ratio = mine[[paste0(if (default) "content_ratio_default_" else "content_ratio_", key)]]
     content = tie_open(content, TRUE, ratio)
   }
   g2 = worst_status(c(content, minimum, "supported"))
@@ -113,6 +114,7 @@ stopifnot(dependence_settings$r2 > 0, dependence_settings$r2 <= 1)
 mode = arg_value("mode", "run")
 workers = as.integer(arg_value("workers", "1"))
 root = normalizePath(arg_value("root", "."), mustWork = TRUE)
+sys.source(file.path(root, "analysis/shared/interval_rule.R"), envir = environment())
 # --design-set=validation runs the cells of the validation simulation (validation_plan.md, Part B) instead of the
 # reported cells: S1 and S2 at n = 500 and 2,500, and S3 at n = 1,000, 2,500, and 5,000 (10-fold).
 design_set = arg_value("design-set", "reported")
@@ -151,7 +153,7 @@ settings = list(
   xgb_params = list(objective = "binary:logistic", max_depth = 3L, eta = 0.1, subsample = 1, colsample_bytree = 1,
     nthread = 1L),
   clip = 1e-15,
-  # Defaults of csdg_check() in mlr3autoiml 0.4.0 and the factor of claim_relies_mainly().
+  # Defaults of csdg_check() in mlr3autoiml 0.4.1 and the factor of claim_relies_mainly().
   min_importance = 0.01,
   stability = 0.9,
   factor = 2,
@@ -424,7 +426,7 @@ extend_permutations = function(cv, x, y, which = predictors, total = settings$pe
   cv
 }
 
-# ---- Default criteria of mlr3autoiml 0.4.0 ----
+# ---- Default criteria of mlr3autoiml 0.4.1 ----
 
 q_level = function(df) qt(1 - (1 - settings$level) / 2, df)
 
@@ -581,30 +583,34 @@ check_claim = function(cv, claim, variance = "bouckaert_frank") {
   }
   ratio = NULL
   if (!relies && !topk) ratio = ratio_table(list(c(a, b), c(b, a)))
-  # Top-k claim: each comparison of a named predictor with a predictor of R^2 >= dependence_settings$r2 is decided by
-  # its two ratio comparisons (rows 2 i - 1 and 2 i of `ratio` for the i-th such comparison).
+  # Within a top set or a claim with a stated factor below two, the mirrored decision applies
+  # separately to each dependent pair. Larger stated factors keep their direct contrasts.
+  compare_set = uses_mirrored_set(claim)
   tie_rows = integer(0L)
-  if (topk && !is.null(cv$cor)) {
+  if (compare_set && !is.null(cv$cor)) {
     tie_rows = which(cv$cor[cbind(comp$predictor, comp$versus)]^2 >= dependence_settings$r2 - 1e-12)
     if (length(tie_rows)) {
       ratio = ratio_table(unlist(lapply(tie_rows, function(i) list(c(comp$predictor[[i]], comp$versus[[i]]),
         c(comp$versus[[i]], comp$predictor[[i]]))), recursive = FALSE))
     }
   }
-  # The Monte Carlo rule also calls for 500 permutations when a ratio comparison that decides the claim under the tie
-  # rule (an order claim, or a top-k comparison, within a pair with R^2 >= dependence_settings$r2) would be supported
-  # but is open only by the Monte Carlo rule. The exception is kept: no further permutations when a precise comparison
-  # already contradicts the content.
+  # The forward and reverse rows for a pair are adjacent. Use the means from the original fold scores.
+  ratio_decision = function(k) {
+    if (is.null(ratio)) return(NA_character_)
+    j = seq.int(1L, nrow(ratio), by = 2L)
+    pass = ratio[[paste0("status_", k)]] == "supported"
+    .mirrored_order(pass[j], pass[j + 1L], unname(avg[ratio$predictor[j]]), unname(avg[ratio$versus[j]]))
+  }
+  decisions = lapply(c("1", "2", "2_precision"), ratio_decision)
+  names(decisions) = c("1", "2", "2_precision")
+  # Only a uniquely supported direction with a positive, larger mean can trigger extra
+  # permutations when precision alone prevents the order from being decided.
   ratio_blocked = FALSE
   if (!is.null(ratio)) {
-    deciding = topk || (!is.null(cv$cor) && cv$cor[a, b]^2 >= dependence_settings$r2 - 1e-12)
-    ratio_blocked = deciding && any(ratio$status_2 == "supported" & ratio$status_2_precision == "open")
+    deciding = compare_set || (!is.null(cv$cor) && cv$cor[a, b]^2 >= dependence_settings$r2 - 1e-12)
+    ratio_blocked = deciding && any(decisions[["2"]] != "open" & decisions[["2_precision"]] == "open")
   }
   escalate = (!precise || ratio_blocked) && worst_status(comp$status_2_precision) != "contradicted"
-  ratio_decision = function(status) {
-    if (is.null(status)) return(NA_character_)
-    if (status[[1L]] == "supported") "supported" else if (status[[2L]] == "supported") "contradicted" else "open"
-  }
   # The weakest comparison (.csdg_weakest_order with the interval of the rule).
   weakest = comp[order(match(status_2_precision, c("contradicted", "open", "supported")),
     estimate - rule_factor * q * se, estimate)][1L]
@@ -665,15 +671,13 @@ check_claim = function(cv, claim, variance = "bouckaert_frank") {
       threshold = vapply(floor_named, function(j) mc_average(raw[, j, ])[["threshold"]], numeric(1L))))
   # Default wording (without "under marginal permutation"): the extrapolation screen is an unresolved threat if a named
   # predictor is flagged; it bears on the marginal PFI of the flagged predictors, so a contradicted comparison of a
-  # flagged predictor and a contradicted minimum importance of a flagged predictor are open (mlr3autoiml 0.4.0), and
+  # flagged predictor and a contradicted minimum importance of a flagged predictor are open (mlr3autoiml 0.4.1), and
   # the claim is open unless another property contradicts it.
   extrapolation_open = function(status, first, second) {
     fifelse(status == "contradicted" & (first %in% flagged_named | second %in% flagged_named), "open", status)
   }
   floor_default = fifelse(floor_statuses == "contradicted" & floor_named %in% flagged_named, "open", floor_statuses)
   out$minimum_default = if (has_scale) worst_status(floor_default) else "open"
-  for (k in c("1", "2", "2_precision")) out[[paste0("content_ratio_", k)]] = ratio_decision(ratio[[paste0("status_",
-    k)]])
   out$ratio_comparisons = ratio
   out$ratio_estimate = if (is.null(ratio)) NA_real_ else ratio$estimate[[1L]]
   out$ratio_se = if (is.null(ratio)) NA_real_ else ratio$se[[1L]]
@@ -682,16 +686,22 @@ check_claim = function(cv, claim, variance = "bouckaert_frank") {
   # Top-k claim under the tie rule: the comparisons within a dependent pair take their ratio decision, the others keep
   # their own interval; content_ratio_* is the content under the rule, pair_ratio_* the decision of the first such
   # comparison.
-  if (topk) {
-    decide = function(k, i) ratio_decision(ratio[[paste0("status_", k)]][c(2L * i - 1L, 2L * i)])
-    for (k in c("1", "2", "2_precision")) {
+  for (k in names(decisions)) {
+    statuses = decisions[[k]]
+    if (compare_set) {
       statuses = comp[[paste0("status_", k)]]
-      for (i in seq_along(tie_rows)) statuses[[tie_rows[[i]]]] = decide(k, i)
-      out[[paste0("content_ratio_", k)]] = worst_status(statuses)
-      out[[paste0("pair_ratio_", k)]] = if (length(tie_rows)) decide(k, 1L) else NA_character_
+      if (length(tie_rows)) statuses[tie_rows] = decisions[[k]]
+      out[[paste0("pair_ratio_", k)]] = decisions[[k]][[1L]]
     }
-    out$tie_comparisons = length(tie_rows)
+    # Screen the individual comparisons before combining them. A flag on one member
+    # of a proposed set cannot invalidate a contradiction involving another member.
+    screened = if (compare_set || !is.null(ratio)) {
+      extrapolation_open(statuses, comp$predictor, comp$versus)
+    } else statuses
+    out[[paste0("content_ratio_", k)]] = if (compare_set) worst_status(statuses) else statuses
+    out[[paste0("content_ratio_default_", k)]] = if (compare_set) worst_status(screened) else screened
   }
+  if (compare_set) out$tie_comparisons = length(tie_rows)
   # Under scope "all" only the affected comparisons remain open. A separate comparison
   # outside the pair can still contradict the claim, including when the wording is broad.
   related = if (is.null(cv$cor)) rep(FALSE, nrow(comp)) else
@@ -822,6 +832,11 @@ point_claim_holds = function(avg, claim) {
 }
 
 stage_columns = function(check, stage) {
+  # A precise reversal of the simple difference can stop the simulation at 20 shuffles.
+  # In that case only the precision-checked contrasts can decide the order.
+  if (isTRUE(check$ratio_blocked) || !is.null(check$tie_comparisons)) {
+    check$content_ratio_2 = check$content_ratio_2_precision
+  }
   keep = c("content_1", "content_2", "minimum", "stability", "assessment_1", "assessment_2", "assessment_default_2",
     "content_broad_1", "content_broad_2", "content_default_2", "content_broad_default_2", "minimum_default",
     "flagged", "folds_holding", "folds_undecided", "fits", "need", "precise", "precision_ratio", "permutations",
@@ -829,6 +844,11 @@ stage_columns = function(check, stage) {
     "ratio_estimate", "ratio_se", "ratio_mirrored_estimate", "ratio_mirrored_se", "c_content", "c_zero", "c_met",
     "c_content_rule", "c_met_rule",
     "binding_estimate", "binding_se", "binding_mc_se", "binding_versus", "improvement")
+  # Only sets subject to mirrored contrasts need a separate screened status.
+  if (!is.null(check$tie_comparisons)) {
+    check$content_ratio_default_2 = check$content_ratio_default_2_precision
+    keep = c(keep, "content_ratio_default_2")
+  }
   setNames(check[keep], paste0(stage, "_", keep))
 }
 
@@ -965,7 +985,7 @@ run_replication = function(cell, replication) {
       stage_columns(checks[[2L]]$bouckaert_frank[[name]], "confirm"),
       if (design$repetitions > 1L) c(stage_columns(checks[[1L]]$rcv_k[[name]], "explore_rcvk"),
         stage_columns(checks[[2L]]$rcv_k[[name]], "confirm_rcvk")))
-  }))
+  }), fill = TRUE)
   comparisons = rbindlist(comparison_rows)
   comparisons[, `:=`(cell = cell$cell, scenario = sc$scenario, n = sc$n, design = design$design,
     replication = replication)]
@@ -1023,7 +1043,7 @@ cell_key = function(cell) {
   key$factor = factor_settings
   key$dependence_r2 = dependence_settings$r2
   key$store_comparisons = store_comparisons
-  key$version = "0.4.0"
+  key$version = "0.4.1"
   key$pairwise_scope = TRUE
   key
 }
@@ -1229,7 +1249,8 @@ add_dependence = function(claims) {
       comparison_dependent(keys$r2[[index[[i]]]][[stage]], claims$kind[[i]], claims$first[[i]], claims$second[[i]])
     }, logical(1L))
     set(claims, j = paste0(stage, "_dependent_broad"), value = broad)
-    set(claims, j = paste0(stage, "_dependent_narrow"), value = broad & claims$kind == "O")
+    set(claims, j = paste0(stage, "_dependent_narrow"),
+      value = broad & (claims$kind == "O" | settings$factor < 2 - 1e-12))
   }
   claims
 }
@@ -1261,6 +1282,8 @@ apply_dependence_rule = function(claims, variant) {
         flagged = out[[column("flagged")]]
         content_default = if (identical(variant, "broad")) out[[column("content_broad_default_2")]] else {
           screened_ratio = fifelse(flagged & ratio == "contradicted", "open", ratio)
+          set_status = out[[column("content_ratio_default_2")]]
+          if (!is.null(set_status)) screened_ratio = fifelse(is.na(set_status), screened_ratio, set_status)
           tie_open(out[[column("content_default_2")]], dependent, screened_ratio)
         }
         g2_default = worst_of(content_default, out[[column("minimum_default")]])
@@ -1653,7 +1676,7 @@ time_replications = function(count = 3L) {
   invisible(timing)
 }
 
-# ---- Verification against mlr3autoiml 0.4.0 ----
+# ---- Verification against mlr3autoiml 0.4.1 ----
 
 # (1) End to end with the script's folds: for replication 1 of S1 and S2 at each n (10-fold) and of S1 at n = 1,000
 # (5-fold), the same samples are analyzed with csdg_fit(), csdg_importance() (20 permutations), claim_relies_mainly(),
@@ -1672,7 +1695,7 @@ verify_against_package = function() {
     library(mlr3autoiml)
   })
   version = as.character(packageVersion("mlr3autoiml"))
-  if (version != "0.4.0") stop("The verification needs mlr3autoiml 0.4.0 on the library path; found ", version, ".")
+  if (version != "0.4.1") stop("The verification needs mlr3autoiml 0.4.1 on the library path; found ", version, ".")
   # The scope and the decision of the tie rule are passed explicitly: the narrow variant ("no_ratio") at --dependence-r2
   # and the decision of --tie-precedence ("ratio" or "open").
   stopifnot(dependence_settings$precedence %in% c("ratio", "open"), "tie_decision" %in% names(formals(csdg_check)))
@@ -1785,8 +1808,9 @@ verify_against_package = function() {
             check = if (stage == 1L) chk else confirmation$check
             package_assessment = if (stage == 1L) explore_assessment else confirmation$assessment
             mine = check_claim(cv[[stage]], stated[[claim_type]])
-            dependent = claim_type == "O" &&
+            dependent = if (claim_type == "O") {
               cv[[stage]]$cor[stated$O$first, stated$O$second]^2 >= dependence_settings$r2 - 1e-12
+            } else isTRUE(mine$tie_comparisons > 0L)
             end_to_end[[length(end_to_end) + 1L]] = data.table(cell = cell$cell, replication = 1L,
               precision_rule = precision, wording = wording, claim = claim_type,
               stage = c("explore", "confirm")[[stage]], named = paste(named, collapse = ", "), dependent = dependent,
@@ -1920,7 +1944,7 @@ verify_against_package = function() {
   invisible(list(end_to_end = end_to_end, pfi = pfi_agreement, repeated = repeated, rules = rule_summary))
 }
 
-# ---- Verification of the tie rule for dependent predictors against mlr3autoiml 0.4.0 ----
+# ---- Verification of the tie rule for dependent predictors against mlr3autoiml 0.4.1 ----
 
 # For the listed cells and replications, the same samples and folds are analyzed with csdg_fit(), csdg_importance()
 # (20 permutations), the stated claims (claim_relies_mainly(), claim_order()) and the fixed claims of the scenario,
@@ -1936,7 +1960,7 @@ verify_dependence = function() {
     library(mlr3autoiml)
   })
   version = as.character(packageVersion("mlr3autoiml"))
-  if (version != "0.4.0") stop("The verification needs mlr3autoiml 0.4.0 on the library path; found ", version, ".")
+  if (version != "0.4.1") stop("The verification needs mlr3autoiml 0.4.1 on the library path; found ", version, ".")
   stopifnot("dependence_scope" %in% names(formals(csdg_check)), "tie_decision" %in% names(formals(csdg_check)),
     dependence_settings$precedence %in% c("ratio", "open"))
   tie_decision = dependence_settings$precedence
@@ -1979,7 +2003,8 @@ verify_dependence = function() {
     kind = if (identical(claim$kind, "order")) "O" else "R"
     first = if (kind == "O") claim$first else claim$predictors[[1L]]
     second = if (kind == "O") claim$second else claim$predictors[[2L]]
-    dependent = switch(variant, none = FALSE, narrow = kind == "O" && comparison_dependent(r2, kind, first, second),
+    dependent = switch(variant, none = FALSE,
+      narrow = (kind == "O" || uses_mirrored_set(claim)) && comparison_dependent(r2, kind, first, second),
       broad = comparison_dependent(r2, kind, first, second))
     # dependence_scope "all" (the broad variant) leaves a dependent comparison open; the ratio decision is for "no_ratio".
     st = script_property_statuses(mine, precision, wording, dependent, use_ratio = variant != "broad")

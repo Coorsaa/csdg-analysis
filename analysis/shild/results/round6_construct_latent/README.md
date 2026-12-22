@@ -12,7 +12,7 @@ models; no respondent-level values, factor scores, fitted models, or row identif
 Rscript analysis/shild/construct_claim.R --part=latent
 ```
 
-Run the script from the repository root on one core with `mlr3autoiml` 0.4.0.
+Run the script from the repository root on one core with `mlr3autoiml` 0.4.1.
 The original estimates used `lavaan` 0.7-3 and `semTools` 0.5-10. The script
 reads the folds of `paper_artifacts/current/shild/private/tables/shild_fold_assignment.csv` (if present) and, from
 `analysis/shild/results/round6_construct/`, the held-out log loss of the item model (`pfi_context.csv`, reproduced by a

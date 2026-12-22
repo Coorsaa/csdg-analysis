@@ -9,7 +9,7 @@ suppressPackageStartupMessages({
   library(mlr3autoiml)
   library(data.table)
 })
-stopifnot(packageVersion("mlr3autoiml") == "0.4.0", packageVersion("xplainfi") == "1.2.0")
+stopifnot(packageVersion("mlr3autoiml") == "0.4.1", packageVersion("xplainfi") == "1.2.0")
 lgr::get_logger("mlr3")$set_threshold("warn")
 setDTthreads(1L)
 root = "."

@@ -1,6 +1,6 @@
 # Reproducing the SHILD and PISA analyses
 
-Run commands from the compendium root in a working copy. The application scripts use `mlr3autoiml` 0.4.0.
+Run commands from the compendium root in a working copy. The application scripts use `mlr3autoiml` 0.4.1.
 The scripts write session reports alongside the results when you run them. The distribution includes
 the aggregate tables and figures. Rebuilding summaries replaces the corresponding files in your working copy.
 

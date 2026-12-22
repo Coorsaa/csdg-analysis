@@ -1,5 +1,26 @@
 # PISA labels, audit summaries, setting diagnostics, and complete-case bookkeeping.
 
+.analysis_pisa_inputs = function(project_root) {
+  data_dir = file.path(project_root, "data", "PISA")
+  analysis_dir = file.path(project_root, "analysis")
+  required = c(
+    pisa_compact_data = file.path(data_dir, "pisa2018_reading_compactv2.csv"),
+    pisa_compact_manifest = file.path(data_dir, "pisa2018_reading_compactv2_manifest.csv"),
+    pisa_preprocess_source = file.path(analysis_dir, "pisa", "preprocess_PISA_v2.R"),
+    preprocessing_review = file.path(analysis_dir, "preprocessing_review.md"),
+    analysis_protocol = file.path(analysis_dir, "protocol.yml")
+  )
+  .require_files(required)
+
+  # Record any local reference documents in the same signature and checksum tables.
+  documents = c(
+    pisa_codebook = file.path(data_dir, "PISA2018_CODEBOOK.xlsx"),
+    pisa_student_questionnaire = file.path(data_dir, "STUDENTS questionnaire PISA 2018 main.pdf"),
+    pisa_scale_manual = file.path(data_dir, "Skalenhandbuch_PISA2018_openaccess.pdf")
+  )
+  c(required, documents[file_test("-f", documents)])
+}
+
 .analysis_pisa_feature_labels = function(manifest = NULL) {
   result = c(
     DIRINS = "Teacher-directed instruction (WLE)\n(DIRINS)",

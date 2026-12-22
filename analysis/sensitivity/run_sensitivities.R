@@ -3,7 +3,7 @@
 args = commandArgs(trailingOnly = TRUE)
 portable = length(args) > 0L && args[1L] == "--portable"
 library(mlr3autoiml)
-stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
+stopifnot(packageVersion("mlr3autoiml") == "0.4.1")
 if (portable) {
   stopifnot(length(args) == 3L)
   root = normalizePath(args[2L], mustWork = TRUE)

@@ -18,7 +18,7 @@ Rscript analysis/pisa/evaluate_confirmatory.R --results-dir=analysis/pisa/result
 Rscript analysis/pisa/compare_without_spain.R
 ```
 
-Run from the repository root with `mlr3autoiml` 0.4.0; the first command needs the PISA extract in `data/PISA/`, the
+Run from the repository root with `mlr3autoiml` 0.4.1; the first command needs the PISA extract in `data/PISA/`, the
 last two need only the stored aggregates and `data.table`. The refits take about 1.5 hours per stage with 5 workers.
 `--checkpoint-dir=<private directory>` (outside the repository) saves each finished job, including its held-out
 predictions, so that an interrupted run resumes with the same outputs.

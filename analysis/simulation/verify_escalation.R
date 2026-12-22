@@ -1,4 +1,4 @@
-# Verification of the escalation step of out_of_design_simulation.R against mlr3autoiml 0.4.0 (after the correction of
+# Verification of the escalation step of out_of_design_simulation.R against mlr3autoiml 0.4.1 (after the correction of
 # the trigger: 500 permutations also when the Monte Carlo rule alone keeps a ratio comparison of the tie rule from
 # being supported, the package's flag ratio_mc). For the given cells and replications, the samples and folds are analyzed with csdg_fit() and
 # csdg_importance() with 20 and with 500 permutations, and the script's rules are applied to the package's fold PFI:
@@ -31,7 +31,7 @@ ood = new.env()
 ood$commandArgs = function(trailingOnly = FALSE) c("--mode=none", paste0("--root=", root),
   paste0("--cells=", paste(cells_wanted, collapse = ",")), paste0("--output-dir=", output_dir))
 sys.source(file.path(root, "analysis/simulation/out_of_design_simulation.R"), envir = ood)
-stopifnot(as.character(packageVersion("mlr3autoiml")) == "0.4.0")
+stopifnot(as.character(packageVersion("mlr3autoiml")) == "0.4.1")
 pkg = asNamespace("mlr3autoiml")
 s = ood$settings
 learners = list(

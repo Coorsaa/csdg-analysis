@@ -2,7 +2,7 @@
 
 targeted_load_helpers = function(project_root = getwd()) {
   library(mlr3autoiml)
-  stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
+  stopifnot(packageVersion("mlr3autoiml") == "0.4.1")
   suppressPackageStartupMessages(library(data.table))
   helper = new.env(parent = globalenv())
   sys.source(file.path(project_root, "analysis/shared/evidence_helpers.R"), envir = helper)

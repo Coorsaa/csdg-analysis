@@ -211,8 +211,11 @@ stopifnot(all(an$supported_20 == (an$closeness >= 1 & an$fwd_estimate > q_mc * a
 
 # ---- The script's step, recomputed and checked against the stored flag; the package's call ----
 
-an[, ratio_blocked := tie_rows > 0L & ((fwd_status == "supported" & fwd_imprecise) |
-  (mir_status == "supported" & mir_imprecise))]
+an[, pair_20 := rules$.order_from_contrasts(fwd_status_precision == "supported",
+  mir_status_precision == "supported", fwd_estimate, mir_estimate)]
+an[, ratio_blocked := tie_rows > 0L & pair_20 == "open" &
+  rules$.order_from_contrasts(fwd_status == "supported", mir_status == "supported",
+    fwd_estimate, mir_estimate) != "open"]
 an[, escalate_script := (!precise | ratio_blocked) & own_worst != "contradicted"]
 stopifnot(identical(an$escalate_script, an$escalated))
 an[, escalated_package := outside_imprecise | ratio_blocked]
@@ -221,8 +224,6 @@ an[, case := fifelse(escalated & escalated_package, "both", fifelse(escalated, "
 
 # Ratio decision within the pair and content under the tie rule with 20 permutations (Monte Carlo rule applied),
 # checked against the stored results of the analyses that the script did not escalate.
-an[, pair_20 := fifelse(fwd_status_precision == "supported", "supported",
-  fifelse(mir_status_precision == "supported", "contradicted", "open"))]
 an[, content_20 := ood$worst2(pair_20, outside_worst)]
 stopifnot(an[escalated == FALSE, all(pair_20 == pair_decision & content_20 == content_ratio)])
 # Minimum importance with 20 permutations (bound; mean PFI from the stored mean over the folds) and stability (bound),

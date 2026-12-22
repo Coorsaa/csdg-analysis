@@ -13,7 +13,7 @@ the package estimates in `../package_check/`. The validation table records the n
 Rscript analysis/shild/round6_checks.R --part=all --workers=3 --forest-loco=full --cache=<private directory>
 ```
 
-Run from the repository root with `mlr3autoiml` 0.4.0. The script reads the SHILD data in `data/SHILD/archive/`, the
+Run from the repository root with `mlr3autoiml` 0.4.1. The script reads the SHILD data in `data/SHILD/archive/`, the
 fold assignment of the primary run in `paper_artifacts/current/shild/private/tables/` (checked against the folds), the
 per-fold configurations in `analysis/shild/results/tuning_check/tuning_check_folds.csv`, the stored PFI of the primary
 run (`analysis/shild/results/claim_extensions/importance_fold_pfi.csv`), and the stored 500-permutation run

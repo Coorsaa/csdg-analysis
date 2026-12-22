@@ -66,7 +66,7 @@
 #
 # Only aggregates are written, to analysis/shild/results/round6_construct/ (no respondent-level values, fitted models,
 # or row identifiers).
-# Usage (from the repository root, with mlr3autoiml 0.4.0, lavaan, and semTools):
+# Usage (from the repository root, with mlr3autoiml 0.4.1, lavaan, and semTools):
 #   Rscript analysis/shild/construct_claim.R --part=all --workers=2
 #   Rscript analysis/shild/construct_claim.R --part=comparisons && Rscript analysis/shild/construct_claim.R --part=record
 #   Rscript analysis/shild/construct_claim.R --part=latent
@@ -85,7 +85,7 @@ suppressPackageStartupMessages({
   library(semTools)
 })
 lgr::get_logger("mlr3")$set_threshold("warn")
-stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
+stopifnot(packageVersion("mlr3autoiml") == "0.4.1")
 
 args = commandArgs(trailingOnly = TRUE)
 arg_value = function(name, default = NULL) {

@@ -24,8 +24,8 @@
 # Use in the analyses: analysis/pisa/analysis.R, analysis/pisa/ses_reanalysis.R,
 # and analysis/pisa/tuning_check.R read the extract and the manifest from
 # data/PISA/ and draw the equal-country sample (1,500 students per country)
-# themselves. analysis/pisa/analysis.R also expects a copy of this script at
-# data/PISA/preprocess_PISA_v2.R and records the checksums of all its inputs.
+# themselves. The primary analysis records checksums for this script in
+# analysis/pisa/, the extract, the manifest and any local reference documents.
 #
 # SHA-256 of the files used for the article (recorded by the primary PISA run):
 #   pisa2018_reading_compactv2.csv           01ac4fe51d3c80ae7c8f86ecb537d2c6e4ddcbe5dab9874627a36cf440e12867

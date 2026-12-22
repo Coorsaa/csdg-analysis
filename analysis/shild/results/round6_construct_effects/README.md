@@ -1,7 +1,7 @@
 # SHILD construct claim: Holm adjustment, margin sensitivity, and ordinal d_MACS
 
 Written by `analysis/shild/construct_invariance_effects.R` for the construct claim "XGBoost relies mainly on
-self-rated health and neuroticism" (Table S10, criteria c3 and e). The results of `construct_margins.R` and
+self-rated health and neuroticism" (Supplement B, criteria c3 and e). The results of `construct_margins.R` and
 `construct_group_shifts.R` in `analysis/shild/results/round6_construct_margins/` are unchanged. All files are
 aggregates (parameter estimates, effect sizes, observed item means and SDs per outcome class); no respondent-level
 values or row identifiers are written.
@@ -35,6 +35,8 @@ it reproduces the stored latent shifts of `D2` and `D16`; it takes under a minut
   value, averaged (signed) or root-mean-squared (unsigned) over the factor distribution of the dissatisfied in the
   fitted model, divided by the pooled within-class SD of the observed item. Intervals: delta method and 5,000 Monte
   Carlo draws from the estimated sampling distribution of the model parameters (the pooled SD treated as fixed).
+  The simulation uses the symmetric square root of the covariance matrix so that the signs assigned to
+  eigenvectors do not affect the draws.
 
 ## Files
 

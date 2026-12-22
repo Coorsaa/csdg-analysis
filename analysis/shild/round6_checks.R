@@ -47,7 +47,7 @@
 # --interval-factor=uniform doubles the standard error of every comparison (the rule before the graded factor); the
 # default, graded, triples it for two items with pairwise R^2 >= .16 (the R^2 of the tie rule of mlr3autoiml,
 # stored with the factor in each comparison).
-# Usage (from the repository root, with mlr3autoiml 0.4.0):
+# Usage (from the repository root, with mlr3autoiml 0.4.1):
 #   Rscript analysis/shild/round6_checks.R --part=all --workers=3 --forest-loco=full --cache=/path/to/private/directory
 # Runtime: about 1.7 hours with 3 workers (one thread each) on a shared 14-core machine, about 5 core-hours; the summary
 # alone (--part=summary, from the checkpoints) takes a few minutes.
@@ -60,7 +60,7 @@ suppressPackageStartupMessages({
   library(mlr3autoiml)
 })
 lgr::get_logger("mlr3")$set_threshold("warn")
-stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
+stopifnot(packageVersion("mlr3autoiml") == "0.4.1")
 
 args = commandArgs(trailingOnly = TRUE)
 arg_value = function(name, default = NULL) {

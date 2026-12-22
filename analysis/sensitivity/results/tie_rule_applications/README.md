@@ -8,7 +8,7 @@ analyses (no data, no refitting); the stored results of those analyses are uncha
 
 ```sh
 Rscript analysis/sensitivity/tie_rule_applications.R                    # final rule (default, --tie-rule=ratio)
-Rscript analysis/sensitivity/tie_rule_applications.R --tie-rule=open    # earlier rule, to tie_rule_applications_open/
+Rscript analysis/sensitivity/tie_rule_applications.R --tie-rule=open    # leave covered orders open, to tie_rule_applications_open/
 ```
 
 Run from the repository root; about 20 seconds on one core. Every output reports all three rules side by side; the
@@ -25,10 +25,11 @@ sensitivity analysis has its own output directory with the suffix `_k1_exact`.
   applications contain no smaller stated ratio) between two single predictors
   with pairwise R^2 of at least .16 (the R^2 of `analysis/shared/interval_rule.R`). Comparisons with a group and LOCO
   comparisons are not covered (factor 3); cross-fitted intervals are outside both rules.
-- `ratio` (final rule): supported if the ratio comparison "the first predictor's PFI exceeds twice the second's"
-  (PFI(a) - 2 PFI(b), tripled standard error, smallest relevant difference) is supported; contradicted if the reverse
-  ratio comparison (PFI(b) - 2 PFI(a)) is supported; otherwise open (tie rule). `open` (earlier rule): every covered
-  comparison open. `none`: no tie rule (the comparison's own interval with the factor 3).
+- `ratio` evaluates PFI(a) − 2 PFI(b) and PFI(b) − 2 PFI(a) with tripled standard errors. Exactly one
+  lower limit must clear the margin, and the leading mean PFI must be positive and exceed the other mean.
+  A qualifying forward comparison supports the order and a qualifying reverse comparison contradicts it.
+  All other cases remain open. The `open` comparison leaves every covered order open, while `none` uses
+  the order's own interval with the factor of three.
 - Intervals: SHILD and K1, corrected resampled t interval of the fold values with the status of `csdg_check()`; PISA,
   Rubin's rules across the 10 plausible values with the within-imputation standard error multiplied by the factor of
   the interval rule and Barnard-Rubin degrees of freedom (complete-data df 4), with the fold-level interval alongside.

@@ -16,7 +16,7 @@ suppressPackageStartupMessages({
   library(mlr3autoiml)
 })
 lgr::get_logger("mlr3")$set_threshold("warn")
-stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
+stopifnot(packageVersion("mlr3autoiml") == "0.4.1")
 
 args = commandArgs(trailingOnly = TRUE)
 arg_value = function(name, default = NULL) {

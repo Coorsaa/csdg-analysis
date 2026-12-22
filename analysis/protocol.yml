@@ -1,7 +1,7 @@
 protocol_version: 3.0
 package:
   name: mlr3autoiml
-  required_version: "0.4.0"
+  required_version: "0.4.1"
   framework: "Claim-Scoped Diagnostic Gates"
 execution:
   default_seed: 20260714

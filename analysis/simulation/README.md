@@ -12,7 +12,7 @@ To check the reported counts and redraw Figure 4 from the archived tables, insta
 Rscript analysis/simulation/run_simulations.R --mode=summary --work-dir=../simulation-runs
 ```
 
-For fresh simulations and package checks, install **mlr3autoiml 0.4.0** and the study dependencies.
+For fresh simulations and package checks, install **mlr3autoiml 0.4.1** and the study dependencies.
 The reference environment uses R 4.5.1, data.table 1.18.2.1, mlr3 1.6.0, mlr3learners 0.12.0,
 xgboost 1.7.11.1, ranger 0.17.0 and glmnet 4.1-10. Keep mlr3learners and xgboost compatible.
 
@@ -96,7 +96,10 @@ holding factor calculated with the margin. These empirical quantities depend on 
 
 [The least-squares study](criteria_simulation_round6.R) uses eight normal predictors with pairwise
 correlation .30, 10 shuffles per fold and 2,000 replications at each of 1,000 and 5,000 cases.
-Its results and the initial XGBoost designs informed the multiplier of two.
+We varied the coefficients around population PFI boundaries. Under independent replacement, the finite-sample
+least-squares increment of about 0.00065 at 900 training cases cancels for the order contrast and enters the
+twofold contrast with a minus sign (Supplement C). These results and the initial XGBoost designs informed the
+multiplier of two.
 [The workflow study](workflow_simulation_round6.R) fits boosted trees to a binary outcome with ten predictors.
 The initial ranking uses 20 shuffles per predictor and fold. The selected pair and order stay fixed when
 the precision check requests 500 shuffles. Reference values come from 100 independent training samples,

@@ -1,6 +1,6 @@
 # SHILD construct claim ("XGBoost relies mainly on self-rated health and neuroticism"): the Holm adjustment across the
 # invariance effects that can contradict measurement and data (G0b), the margin sensitivity of criteria (c3) and (e)
-# under it, and the ordinal d_MACS of the two items whose intercepts shift between the outcome classes (Table S10).
+# under it, and the ordinal d_MACS of the two items whose intercepts shift between the outcome classes (Supplement B).
 # Complements analysis/shild/construct_margins.R and analysis/shild/construct_group_shifts.R, whose results stay
 # unchanged.
 #
@@ -236,6 +236,13 @@ if (part %in% c("all", "dmacs")) {
     free = pt$free
     V = lavaan::vcov(fit)
     stopifnot(nrow(V) == max(free))
+    # A symmetric square root makes the common draws invariant to eigenvector signs.
+    ev = eigen((V + t(V)) / 2, symmetric = TRUE)
+    root_v = tcrossprod(sweep(ev$vectors, 2L, sqrt(pmax(ev$values, 0)), "*"), ev$vectors)
+    stopifnot(max(abs(tcrossprod(root_v) - V)) < 1e-7)
+    set.seed(seed + 51L)
+    draws = matrix(stats::rnorm(5000L * ncol(V)), nrow = 5000L) %*% t(root_v)
+    base = est[free > 0][order(free[free > 0])]
     rbindlist(lapply(items, function(v) {
       point = dmacs_of(pt, est, v)
       grad = vapply(seq_len(max(free)), function(k) {
@@ -246,11 +253,6 @@ if (part %in% c("all", "dmacs")) {
         (dmacs_of(pt, up, v) - dmacs_of(pt, dn, v)) / (2 * h)
       }, numeric(3L))
       se = sqrt(pmax(0, diag(grad %*% V %*% t(grad))))
-      ev = eigen((V + t(V)) / 2, symmetric = TRUE)
-      root_v = ev$vectors %*% diag(sqrt(pmax(ev$values, 0)))
-      set.seed(seed + 51L)
-      draws = matrix(stats::rnorm(5000L * ncol(V)), nrow = 5000L) %*% t(root_v)
-      base = est[free > 0][order(free[free > 0])]
       mc = t(vapply(seq_len(nrow(draws)), function(r) {
         e = est; e[free > 0] = (base + draws[r, ])[free[free > 0]]
         if (!all(e[pt$op == "~~" & pt$lhs == pt$rhs & pt$free > 0] > 0)) return(rep(NA_real_, 3L))

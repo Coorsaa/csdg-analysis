@@ -2,14 +2,14 @@ Ordinal d_MACS, keying model, outcome classes (reference satisfied, focal dissat
 focal latent distribution: kappa 1.4795, psi 1.3303; df of the final model 36
                                                 model   item latent_shift_sd                                      signed                               unsigned   diff sd_pooled
                                                <char> <char>           <num>                                      <char>                                 <char>  <num>     <num>
-1:   keying, partial scalar (D2, D16 intercepts free)     D2           0.510      0.608 [0.524, 0.692] mc [0.526, 0.693] 0.615 [0.530, 0.699] mc [0.532, 0.700]  0.456     0.750
-2:   keying, partial scalar (D2, D16 intercepts free)    D16          -0.319 -0.330 [-0.398, -0.262] mc [-0.399, -0.261] 0.335 [0.266, 0.404] mc [0.265, 0.405] -0.294     0.890
-3:   keying, partial scalar (D2, D16 intercepts free)     D4           0.000      0.012 [0.007, 0.017] mc [0.007, 0.017] 0.027 [0.016, 0.039] mc [0.016, 0.039]  0.010     0.863
+1:   keying, partial scalar (D2, D16 intercepts free)     D2           0.510      0.608 [0.524, 0.692] mc [0.524, 0.691] 0.615 [0.530, 0.699] mc [0.530, 0.698]  0.456     0.750
+2:   keying, partial scalar (D2, D16 intercepts free)    D16          -0.319 -0.330 [-0.398, -0.262] mc [-0.398, -0.262] 0.335 [0.266, 0.404] mc [0.267, 0.404] -0.294     0.890
+3:   keying, partial scalar (D2, D16 intercepts free)     D4           0.000      0.012 [0.007, 0.017] mc [0.007, 0.017] 0.027 [0.016, 0.039] mc [0.015, 0.039]  0.010     0.863
 4:   keying, partial scalar (D2, D16 intercepts free)     D6           0.000    0.001 [-0.000, 0.001] mc [-0.000, 0.001] 0.008 [0.003, 0.013] mc [0.003, 0.013]  0.000     0.803
 5:   keying, partial scalar (D2, D16 intercepts free)     D8           0.000 -0.005 [-0.010, -0.001] mc [-0.010, -0.001] 0.012 [0.002, 0.022] mc [0.002, 0.022] -0.005     0.951
 6:   keying, partial scalar (D2, D16 intercepts free)    D10           0.000 -0.016 [-0.023, -0.009] mc [-0.024, -0.009] 0.021 [0.012, 0.030] mc [0.012, 0.030] -0.016     0.993
-7: keying, D2 thresholds and loading free (D16 interc     D2           0.000      0.593 [0.509, 0.676] mc [0.509, 0.677] 0.621 [0.544, 0.698] mc [0.546, 0.701]  0.444     0.750
-8: keying, D16 thresholds and loading free (D2 interc    D16           0.000 -0.316 [-0.386, -0.246] mc [-0.387, -0.246] 0.318 [0.248, 0.388] mc [0.251, 0.390] -0.282     0.890
+7: keying, D2 thresholds and loading free (D16 interc     D2           0.000      0.593 [0.509, 0.676] mc [0.509, 0.671] 0.621 [0.544, 0.698] mc [0.546, 0.697]  0.444     0.750
+8: keying, D16 thresholds and loading free (D2 interc    D16           0.000 -0.316 [-0.386, -0.246] mc [-0.387, -0.248] 0.318 [0.248, 0.388] mc [0.252, 0.392] -0.282     0.890
 
 Margin translation (latent shift of exactly 0.20 SD):
      item latent_shift_sd dmacs_signed dmacs_unsigned
@@ -40,4 +40,4 @@ Margin translation (latent shift of exactly 0.20 SD):
 4:     D8       2.643688          3.678082    0.9465248       1.0194432 0.9510800
 5:    D10       2.165148          2.730920    0.9905915       1.0280126 0.9928878
 6:    D16       2.333627          2.995108    0.8738915       1.1113234 0.8900041
-runtime 0.4 min
+runtime 0.6 min

@@ -27,7 +27,10 @@
 # Data: y = X b + e with eight standard normal predictors (A, B, C, and five noise predictors with small effects),
 # pairwise correlation 0.3, and standard normal errors. The learner is ordinary least squares (chosen for speed).
 # PFI is the held-out increase in mean squared error after marginal permutation, averaged over 10 permutations per
-# fold. The true learner-level value of predictor j is the population PFI, 2 b_j^2.
+# fold. We set the boundaries using population PFI, 2 b_j^2. For OLS with an intercept, the slope covariance
+# is V = solve(Sigma) / (m - p - 2) at unit error variance, averaged over normal training samples of size m.
+# Under independent replacement the increment to expected PFI is -2 sum_{k != j} Sigma[j,k] V[j,k].
+# It is common to all eight predictors, so the order boundary is exact and the twofold boundary approximate.
 #
 # Only aggregate tables and session details are written. The full run (2,000 replications per n) takes about 9 minutes with
 # 4 workers. Usage (from the repository root):
@@ -143,7 +146,7 @@ check_shortcut = function() {
 }
 check_shortcut()
 
-# ---- True learner-level values ----
+# ---- Population reference values and large-sample check ----
 
 set.seed(settings$seed)
 population_n = settings$population_n

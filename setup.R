@@ -5,7 +5,7 @@ if (!all(args %in% c("--survey", "--check"))) stop("Use --survey and/or --check.
 if (getRversion() < "4.5.0") stop("The analyses require R 4.5 or newer.")
 check = "--check" %in% args
 options(repos = c(CRAN = "https://cloud.r-project.org"))
-src = "../mlr3autoiml_0.4.0.tar.gz"
+src = "../mlr3autoiml_0.4.1.tar.gz"
 # Pin the interoperating learner libraries together. The survey extract requires extra readers.
 versions = c(mlr3 = "1.6.0", mlr3learners = "0.12.0", mlr3pipelines = "0.11.0",
   mlr3tuning = "1.6.0", mlr3fselect = "1.5.0", mlr3measures = "1.3.0",
@@ -28,7 +28,7 @@ if (!check) {
   status = system2(file.path(R.home("bin"), "R"), c("CMD", "INSTALL", shQuote(src)))
   if (status != 0L) stop("Could not install the supplied mlr3autoiml package.")
 }
-versions = c(mlr3autoiml = "0.4.0", versions)
+versions = c(mlr3autoiml = "0.4.1", versions)
 bad = names(versions)[!mapply(present, names(versions), versions)]
 missing = deps[!vapply(deps, present, logical(1L))]
 if (length(bad) || length(missing)) {

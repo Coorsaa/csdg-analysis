@@ -1,4 +1,4 @@
-# SHILD importance checks with mlr3autoiml 0.4.0
+# SHILD importance checks with mlr3autoiml 0.4.1
 
 The two claims ask whether XGBoost relies mainly on self-rated health (A2) and depressed mood (D2),
 and whether its importance for A2 exceeds that for D2. Run the check from the compendium root after

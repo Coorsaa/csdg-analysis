@@ -28,8 +28,8 @@ suppressPackageStartupMessages({
   library(mlr3learners)
 })
 
-if (!identical(as.character(packageVersion("mlr3autoiml")), "0.4.0")) {
-  stop("The study scripts require mlr3autoiml 0.4.0. ",
+if (!identical(as.character(packageVersion("mlr3autoiml")), "0.4.1")) {
+  stop("The study scripts require mlr3autoiml 0.4.1. ",
     "Run Rscript setup.R from the compendium root.", call. = FALSE)
 }
 

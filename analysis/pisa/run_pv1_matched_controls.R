@@ -61,7 +61,7 @@ computation_source_sha256 = .analysis_computation_source_sha256(
 )
 
 library(mlr3autoiml)
-stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
+stopifnot(packageVersion("mlr3autoiml") == "0.4.1")
 all_pv_oof = readRDS(input_path)
 if (!is.list(all_pv_oof) || !"PV1READ" %in% names(all_pv_oof)) {
   stop("The frozen OOF object must contain a named PV1READ element.", call. = FALSE)

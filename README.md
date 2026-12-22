@@ -28,7 +28,7 @@ The [claim register](supplement/article_claim_records.csv) gives all 19 decision
 
 ## Reproduce the results
 
-The code archive includes a single R source package, `mlr3autoiml_0.4.0.tar.gz`. Keep it beside this directory.
+The code archive includes a single R source package, `mlr3autoiml_0.4.1.tar.gz`. Keep it beside this directory.
 Run the commands below from this directory in a fresh copy of the archive. A new run can replace the aggregate
 tables and figures in that copy.
 
@@ -38,9 +38,10 @@ tables and figures in that copy.
 Rscript verify.R
 ```
 
-This checks the evidence paths for all 19 claims, the 50 SHILD contrasts and direct comparison, the independent
-permutation check, the five planned PISA assessments, the exploratory PISA ranks and all 320 country comparisons,
-the counts behind Figure 4, and the two summaries of the 65 calibration comparisons. It requires no survey files.
+This checks the evidence paths for all 19 claims and the direction of 555 dependence comparisons. It verifies
+the SHILD contrasts, measurement results and independent permutation check, the five planned PISA assessments,
+exploratory ranks and all 320 country comparisons. It also checks the counts behind Figure 4, the least-squares
+reference, the D14 tie and both summaries of the 65 calibration comparisons. It requires no survey files.
 
 ### Redraw the figures
 
@@ -112,12 +113,12 @@ so agreement checks the procedure without providing independent confirmation of 
   Rscript analysis/pisa/preprocess_PISA_v2.R
   ```
 
-  The PISA analyses read `data/PISA/pisa2018_reading_compactv2.csv` and
-  `data/PISA/pisa2018_reading_compactv2_manifest.csv` and draw the equal-country sample (1,500 students per country)
-  themselves. The SHA-256 checksums of the extract used in the article are listed in the header of the extraction
-  script. `analysis/pisa/analysis.R` additionally expects a copy of the extraction script and the OECD codebook,
-  student questionnaire, and scale manual in `data/PISA/` (see the file names in the script) and records their
-  checksums.
+  The PISA analyses need only the two CSV files in `data/PISA/` to draw the samples of 1,500 students per country.
+  The header of `analysis/pisa/preprocess_PISA_v2.R` lists the SHA-256 checksums for the extract
+  (`pisa2018_reading_compactv2.csv`) and its variable table (`pisa2018_reading_compactv2_manifest.csv`).
+  The primary analysis records checksums for both files and the extraction script supplied in `analysis/pisa/`.
+  It also records checksums for any of these optional reference documents present in `data/PISA/` —
+  `PISA2018_CODEBOOK.xlsx`, `STUDENTS questionnaire PISA 2018 main.pdf` and `Skalenhandbuch_PISA2018_openaccess.pdf`.
 - **SHILD**: the analyses use the public release of the SHILD 2012 survey data on Dryad (CC0;
   <https://doi.org/10.5061/dryad.qd2nj>), which Khan et al. (2024) also used. Download `SHILD2012_cens_eng_16-64.dta`
   from Dryad (the site may ask you to sign in; MD5 of the file: `78fa4126cdfaf49616856c1e74b94a06`) and convert it into
@@ -176,7 +177,7 @@ If you use this code, please cite the article and the repository (see `CITATION.
 - Coors, S., Vetter, C. S., Hauck, J., Bischl, B., & Hilbert, S. (2026). *Which conclusions does an explanation
   support? Claim-Scoped Diagnostic Gates for interpretable machine learning in psychology* [Unpublished manuscript].
 - Coors, S., Vetter, C. S., Hauck, J., Bischl, B., & Hilbert, S. (2026). *Analyses for "Which Conclusions Does an
-  Explanation Support?" (CSDG)* (Version 1.1.0) [Computer software]. Supplemental material accompanying the article.
+  Explanation Support?" (CSDG)* (Version 1.1.1) [Computer software]. Supplemental material accompanying the article.
 
 ## License
 

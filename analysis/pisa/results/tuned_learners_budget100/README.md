@@ -12,7 +12,7 @@ and `analysis/pisa/results/ses_reanalysis/tuned_learners/`.
 
 ## Running
 
-From the repository root, with `mlr3autoiml` 0.4.0, `mlr3tuning`, `xgboost` 1.7, and `ranger`. `<dir>` is a directory outside the repository.
+From the repository root, with `mlr3autoiml` 0.4.1, `mlr3tuning`, `xgboost` 1.7, and `ranger`. `<dir>` is a directory outside the repository.
 
 ```sh
 # 1. Nested tuning, 100 evaluations per learner and outer fold

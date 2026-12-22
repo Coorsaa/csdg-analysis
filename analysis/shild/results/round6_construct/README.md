@@ -11,7 +11,7 @@ folds, subsamples, or models; no respondent-level values, fitted models, or row 
 Rscript analysis/shild/construct_claim.R --part=all --workers=2
 ```
 
-Run the script from the repository root with `mlr3autoiml` 0.4.0. The original estimates used
+Run the script from the repository root with `mlr3autoiml` 0.4.1. The original estimates used
 `lavaan` 0.7-3 and `semTools` 0.5-10. The parts are
 `--part=psychometrics` (the personality battery, factor models, omega, measurement invariance, intercept shifts),
 `--part=pfi` (held-out PFI of XGBoost and the properties of the claim), `--part=comparisons` (the 40 margins

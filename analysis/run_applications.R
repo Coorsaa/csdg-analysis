@@ -18,8 +18,8 @@ plan = "--plan" %in% args
 stopifnot(is.finite(workers), workers > 0L, file.exists("analysis/run_applications.R"))
 if (workers > 1L && .Platform$OS.type == "windows") stop("Use --workers=1 on Windows.")
 if (!plan) {
-  if (!requireNamespace("mlr3autoiml", quietly = TRUE) || packageVersion("mlr3autoiml") != "0.4.0") {
-    stop("These analyses require mlr3autoiml 0.4.0. Run Rscript setup.R from the compendium root.")
+  if (!requireNamespace("mlr3autoiml", quietly = TRUE) || packageVersion("mlr3autoiml") != "0.4.1") {
+    stop("These analyses require mlr3autoiml 0.4.1. Run Rscript setup.R from the compendium root.")
   }
   if (Sys.getenv("CSDG_QUICK", "0") != "0" || Sys.getenv("CSDG_ANALYSIS_SEED", "20260714") != "20260714") {
     stop("Application extensions require the publication settings, CSDG_QUICK=0 and CSDG_ANALYSIS_SEED=20260714.")

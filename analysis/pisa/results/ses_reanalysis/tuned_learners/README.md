@@ -12,7 +12,7 @@ Rscript analysis/pisa/tuned_learners.R --reuse-exploratory --interval-factor=uni
   --checkpoint-dir=/path/to/directory/outside/the/repository
 ```
 
-Run from the repository root with `mlr3autoiml` 0.4.0, after the exploratory stage of `analysis/pisa/ses_reanalysis.R`.
+Run from the repository root with `mlr3autoiml` 0.4.1, after the exploratory stage of `analysis/pisa/ses_reanalysis.R`.
 The script reads the PISA extract in `data/PISA/`, the configurations chosen by nested tuning in
 `analysis/pisa/results/ses_reanalysis/tuning_check/tuning_check_folds.csv`, and, with `--reuse-exploratory`, the stored
 tables in `analysis/pisa/results/ses_reanalysis/exploratory/`. A job is one learner, plausible value, design, and fold;

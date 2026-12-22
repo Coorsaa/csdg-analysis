@@ -28,7 +28,7 @@
 # --from-stored recomputes the intervals, statuses, content, and assessment from the stored comparisons and summary
 # (estimate, standard error, Monte Carlo threshold, and precision ratio of each comparison), without refitting
 # (seconds).
-# Usage (from the repository root, with mlr3autoiml 0.4.0):
+# Usage (from the repository root, with mlr3autoiml 0.4.1):
 #   Rscript analysis/sensitivity/khan_k1_brier.R --workers=2 [--out=<dir>]
 #   Rscript analysis/sensitivity/khan_k1_brier.R --from-stored [--out=<dir>]
 # Runtime: about 55 minutes with 2 workers (one per loss; the 500-permutation step of the log-loss version dominates).
@@ -41,7 +41,7 @@ suppressPackageStartupMessages({
   library(mlr3autoiml)
 })
 lgr::get_logger("mlr3")$set_threshold("warn")
-stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
+stopifnot(packageVersion("mlr3autoiml") == "0.4.1")
 args = commandArgs(trailingOnly = TRUE)
 arg_value = function(name, default = NULL) {
   hit = grep(paste0("^--", name, "="), args, value = TRUE)

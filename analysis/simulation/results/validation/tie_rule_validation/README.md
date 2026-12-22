@@ -216,7 +216,7 @@ Two deviations concern the escalation step:
 ## Reproducing this study
 
 The [simulation driver](../../../run_simulations.R)
-uses mlr3autoiml 0.4.0. From the analysis repository root, run the following commands in separate modes.
+uses mlr3autoiml 0.4.1. From the analysis repository root, run the following commands in separate modes.
 
 ```sh
 Rscript analysis/simulation/run_simulations.R --mode=summary --work-dir=../simulation-runs

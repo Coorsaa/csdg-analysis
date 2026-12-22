@@ -61,7 +61,7 @@ suppressPackageStartupMessages({
   library(mlr3learners)
   library(mlr3pipelines)
   library(mlr3autoiml)
-  stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
+  stopifnot(packageVersion("mlr3autoiml") == "0.4.1")
 })
 lgr::get_logger("mlr3")$set_threshold("warn")
 

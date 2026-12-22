@@ -1,4 +1,4 @@
-SHILD claim assessments with mlr3autoiml 0.4.0 (analysis/shild/package_check.R)
+SHILD claim assessments with mlr3autoiml 0.4.1 (analysis/shild/package_check.R)
 
 == Fits ==
 <CSDGFits> shild_life_satisfaction: binary classification, 16,971 rows, 27 predictors, outcome life_satisfaction (positive class discontent)
@@ -394,7 +394,7 @@ SD of the fold differences (500 permutations): 0.008591.
 
 == Monte Carlo precision rule (default of csdg_check(), mc_precision = 0.1) ==
 Statement (a) and the stronger claim with the 20 permutations of csdg_importance(), then the next step: 500 permutations per fold
-of the items of the comparisons above the bound (csdg_fold_pfi(), seed 250260714, 5.3 minutes; for the stronger claim, the 500 permutations of A2
+of the items of the comparisons above the bound (csdg_fold_pfi(), seed 250260714, 6.4 minutes; for the stronger claim, the 500 permutations of A2
 and D2 above); mc_ratio: Monte Carlo SE of a comparison over its doubled SE:
             claim                                                step comparisons comparisons_above_precision largest_mc_ratio   content
            <char>                                              <char>       <int>                       <int>            <num>    <char>

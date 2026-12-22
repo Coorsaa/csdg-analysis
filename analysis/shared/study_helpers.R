@@ -2198,8 +2198,8 @@
   # This project installs mlr3autoiml as a package. Fingerprint its loaded code separately from the
   # analysis sources. The manifest contains portable names and checksums only, never a binary copy.
   if (file.exists(file.path(project_root, "analysis/shared/study_helpers.R"))) {
-    if (!requireNamespace("mlr3autoiml", quietly = TRUE) || packageVersion("mlr3autoiml") != "0.4.0") {
-      stop("These analyses require mlr3autoiml 0.4.0. Run Rscript setup.R from the compendium root.")
+    if (!requireNamespace("mlr3autoiml", quietly = TRUE) || packageVersion("mlr3autoiml") != "0.4.1") {
+      stop("These analyses require mlr3autoiml 0.4.1. Run Rscript setup.R from the compendium root.")
     }
     installed = find.package("mlr3autoiml")
     code = c("DESCRIPTION", "NAMESPACE", "R/mlr3autoiml.rdb", "R/mlr3autoiml.rdx")

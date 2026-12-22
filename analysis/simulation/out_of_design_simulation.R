@@ -42,7 +42,7 @@
 # The decision functions come from workflow_simulation_round6.R. The current rule evaluates a related pair
 # by mirrored twofold comparisons for an order or top-k claim. The lasso leaves each affected comparison open.
 # The frozen validation rule (threshold .50) is tabulated separately. Verification compares the fixed-permutation
-# statuses with csdg_check() in mlr3autoiml 0.4.0. See escalation_sensitivity.R for the separate escalation check.
+# statuses with csdg_check() in mlr3autoiml 0.4.1. See escalation_sensitivity.R for the separate escalation check.
 # Held-out PFI uses the exact loss matrix of each test fold: for a test fold of m cases and predictor j, the learner
 # predicts the m x m cases (i, l) with x_ij replaced by x_lj; the loss of any permutation is an average over this
 # matrix, and the 20 and 500 permutations are drawn from it (the script checks this against direct prediction). At
@@ -101,7 +101,7 @@ stopifnot(mode %in% c("run", "tune", "truth", "timing", "verify", "none"), worke
 dependence_r2 = as.numeric(arg_value("dependence-r2", "0.16"))
 stopifnot(dependence_r2 > 0, dependence_r2 <= 1)
 
-# ---- Rules of mlr3autoiml 0.4.0 (functions of workflow_simulation_round6.R) ----
+# ---- Rules of mlr3autoiml 0.4.1 (functions of workflow_simulation_round6.R) ----
 
 rules = new.env()
 rules$commandArgs = function(trailingOnly = FALSE) c("--mode=none", paste0("--root=", root),
@@ -798,10 +798,10 @@ run_replication = function(cell, replication) {
     # A top-k claim is dependent if a named predictor forms a pair with R^2 >= .16 with another predictor; its
     # content_ratio is the content under the tie rule (check_claim()), and pair_decision the ratio decision within
     # the pair (for an order claim, the same as content_ratio).
-    top_k = identical(claim$kind, "top_k")
+    compare_set = rules$uses_mirrored_set(claim)
     dependent = if (identical(claim$kind, "order")) r2[claim$first, claim$second] >= dependence_r2 - 1e-12 else
-      top_k && any(r2[named, setdiff(predictors, named)] >= dependence_r2 - 1e-12)
-    pair_decision = if (top_k) {
+      compare_set && any(r2[named, setdiff(predictors, named)] >= dependence_r2 - 1e-12)
+    pair_decision = if (compare_set) {
       if (isTRUE(first$escalate)) final$pair_ratio_2 else first$pair_ratio_2_precision
     } else content_ratio
     dependent_broad = if (identical(claim$kind, "order")) dependent else {
@@ -819,7 +819,7 @@ run_replication = function(cell, replication) {
     c_zero_rule = min(fifelse(fc$se > 0, fc$estimate / (q * fc$se), fifelse(fc$estimate > 0, Inf, -Inf)) /
       fc$rule_factor)
     list(cell = cell$cell, scenario = cell$scenario, learner = cell$learner, replication = replication, claim = name,
-      kind = claim$kind, pair_r2 = if (identical(claim$kind, "order")) r2[claim$first, claim$second] else if (top_k)
+      kind = claim$kind, pair_r2 = if (identical(claim$kind, "order")) r2[claim$first, claim$second] else if (compare_set)
         max(r2[named, setdiff(predictors, named)]) else NA_real_,
       dependent = dependent, escalated = isTRUE(first$escalate), content_undoubled = first$content_1,
       content = content, content_ratio = content_ratio, pair_decision = pair_decision,
@@ -868,7 +868,7 @@ run_cell = function(cell, replications) {
   key$factor = rules$factor_settings
   key$dependence_r2 = dependence_r2
   key$store_comparisons = store_comparisons
-  key$version = "0.4.0"
+  key$version = "0.4.1"
   key$pairwise_scope = TRUE
   if (identical(cell$learner, "xgboost_tuned")) key$search = tuned_search
   cached = if (file.exists(file)) readRDS(file) else list(key = key, done = list(), minutes = 0)
@@ -1116,7 +1116,7 @@ time_replications = function() {
   fwrite(rows, file.path(output_dir, "ood_timing.csv"))
 }
 
-# ---- Verification against mlr3autoiml 0.4.0 ----
+# ---- Verification against mlr3autoiml 0.4.1 ----
 
 # For replications 1 and 2 of every cell, the same samples and folds are analyzed with csdg_fit() (the learners
 # regr.ranger, regr.cv_glmnet, and regr.xgboost of mlr3learners with the settings above, s = "lambda.min"),
@@ -1132,7 +1132,7 @@ verify_against_package = function() {
     library(mlr3autoiml)
   })
   version = as.character(packageVersion("mlr3autoiml"))
-  if (version != "0.4.0") stop("The verification needs mlr3autoiml 0.4.0 on the library path; found ", version, ".")
+  if (version != "0.4.1") stop("The verification needs mlr3autoiml 0.4.1 on the library path; found ", version, ".")
   if (length(missing_tuning())) stop("Run --mode=tune first for ", paste(missing_tuning(), collapse = ", "), ".")
   dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
   pkg = asNamespace("mlr3autoiml")
@@ -1202,13 +1202,13 @@ verify_against_package = function() {
         dependent = if (identical(claim$kind, "order")) {
           r2[claim$first, claim$second] >= dependence_r2 - 1e-12
         } else {
-          (scope == "all" || identical(claim$kind, "top_k")) &&
+          (scope == "all" || rules$uses_mirrored_set(claim)) &&
             any(r2[named, setdiff(predictors, named)] >= dependence_r2 - 1e-12)
         }
         content = if (scope == "all") {
           if (precision) mine$content_broad_2_precision else mine$content_broad_2
         } else dependence_open(if (precision) mine$content_2_precision else mine$content_2, dependent,
-          if (claim$kind %in% c("order", "top_k") && scope != "all") {
+          if (identical(claim$kind, "order") || rules$uses_mirrored_set(claim)) {
             if (precision) mine$content_ratio_2_precision else mine$content_ratio_2
           })
         mine_assessment = assessment_from(worst2(worst2(content, mine$minimum), mine$stability))

@@ -11,9 +11,8 @@
 #
 # Tie rule (main-text Step 4; .tie_rule() below): a comparison without a ratio margin (order; top-k, including top-1)
 # between two single predictors with pairwise R^2 of at least .16 is decided by the corresponding ratio comparison
-# with the tripled standard error, exactly as a relies-mainly comparison: supported if the first predictor's importance
-# exceeds twice the second's, contradicted if the second's exceeds twice the first's, and otherwise open (tie rule, an
-# unresolved threat). The option --tie-rule=open gives the earlier rule, under which every such comparison is open
+# with the tripled standard error. Exactly one direction must clear its margin, and the winning mean PFI must
+# be positive and exceed the other mean. The option --tie-rule=open leaves every such comparison open
 # whatever its interval shows; --tie-rule=none applies no tie rule (the comparison is judged by its own interval with
 # the factor 3). The equivalence revision of such a comparison is open under the tie rule. Comparisons that involve a
 # group and LOCO comparisons are outside the tie rule (factor 3), and cross-fitted intervals are outside both rules.
@@ -57,16 +56,30 @@
   if (identical(tie$mode, "none")) covered & FALSE else covered
 }
 
+# Both A - 2B and B - 2A can be positive for negative PFI. To infer an order from their two support
+# flags, require a unique direction and check it against the original means. Directly stated contrasts
+# of at least twofold importance are evaluated separately.
+.mirrored_order = function(forward, reverse, first, second, open = "open") {
+  decisive = is.finite(first) & is.finite(second) & !is.na(forward) & !is.na(reverse) & xor(forward, reverse)
+  ifelse(decisive & forward & first > 0 & first > second, "supported",
+    ifelse(decisive & reverse & second > 0 & second > first, "contradicted", open))
+}
+
+# Recover the means when only the two contrasts f = A - 2B and r = B - 2A were retained.
+.order_from_contrasts = function(forward, reverse, f, r, open = "open") {
+  .mirrored_order(forward, reverse, -(f + 2 * r) / 3, -(r + 2 * f) / 3, open)
+}
+
 # Status of a comparison covered by the tie rule. `forward`: status of the ratio comparison "the first predictor's
 # importance exceeds `tie$ratio` times the second's" (its values a - 2 b, judged with the factor 3 and the smallest
 # relevant difference as a relies-mainly comparison); `reverse`: the same with the predictors exchanged (b - 2 a);
 # `own`: the status of the comparison judged by its own interval (used by the mode "none"). Statuses may carry a
 # parenthetical note, such as "open (negligible difference)", which is ignored here.
-.tie_rule_status = function(forward, reverse, own, tie) {
+.tie_rule_status = function(forward, reverse, own, tie, f, r) {
   base = function(s) sub(" \\(.*$", "", s)
   switch(tie$mode,
-    ratio = ifelse(base(forward) == "supported", "supported",
-      ifelse(base(reverse) == "supported", "contradicted", "open (tie rule)")),
+    ratio = .order_from_contrasts(base(forward) == "supported", base(reverse) == "supported",
+      f, r, open = "open (tie rule)"),
     open = rep("open (tie rule)", length(own)),
     none = own)
 }

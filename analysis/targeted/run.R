@@ -15,7 +15,7 @@ targeted_main = function(arguments = commandArgs(trailingOnly = TRUE)) {
   if (!file.exists("analysis/targeted/run.R")) stop("Run from the analysis repository root.")
   suppressPackageStartupMessages(library(data.table))
   library(mlr3autoiml)
-  stopifnot(packageVersion("mlr3autoiml") == "0.4.0")
+  stopifnot(packageVersion("mlr3autoiml") == "0.4.1")
   load_module = function(name) source(file.path(root, "analysis/targeted", paste0(name, ".R")))
   run_script = function(script, args = character()) {
     status = system2(file.path(R.home("bin"), "Rscript"), c(shQuote(script), shQuote(args)))

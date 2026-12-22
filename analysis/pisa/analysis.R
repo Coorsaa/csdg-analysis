@@ -38,18 +38,8 @@ suppressPackageStartupMessages({
 # ---- Study inputs and run contract ----
 
 settings = .analysis_settings("PISA")
-data_path = file.path(project_root, "data", "PISA", "pisa2018_reading_compactv2.csv")
-source_manifest_path = file.path(project_root, "data", "PISA", "pisa2018_reading_compactv2_manifest.csv")
-preprocess_path = file.path(project_root, "data", "PISA", "preprocess_PISA_v2.R")
-codebook_path = file.path(project_root, "data", "PISA", "PISA2018_CODEBOOK.xlsx")
-questionnaire_path = file.path(project_root, "data", "PISA", "STUDENTS questionnaire PISA 2018 main.pdf")
-scale_manual_path = file.path(project_root, "data", "PISA", "Skalenhandbuch_PISA2018_openaccess.pdf")
-review_path = file.path(project_root, "analysis", "preprocessing_review.md")
-protocol_path = file.path(project_root, "analysis", "protocol.yml")
-.require_files(c(
-  data_path, source_manifest_path, preprocess_path, codebook_path, questionnaire_path,
-  scale_manual_path, review_path, protocol_path
-))
+analysis_inputs = .analysis_pisa_inputs(project_root)
+data_path = analysis_inputs[["pisa_compact_data"]]
 
 upload_expected = c(
   "tables/pisa_run_mode.csv",
@@ -163,16 +153,6 @@ analysis_sources = c(
   output = file.path(analysis_dir, "shared", "output.R"),
   output_audit = file.path(analysis_dir, "shared", "output_audit.R")
 )
-analysis_inputs = c(
-  pisa_compact_data = data_path,
-  pisa_compact_manifest = source_manifest_path,
-  pisa_preprocess_source = preprocess_path,
-  pisa_codebook = codebook_path,
-  pisa_student_questionnaire = questionnaire_path,
-  pisa_scale_manual = scale_manual_path,
-  preprocessing_review = review_path,
-  analysis_protocol = protocol_path
-)
 run_signature = .analysis_run_signature(
   package_source,
   analysis_sources,
@@ -198,7 +178,7 @@ if (uniqueN(source_data$CNT) != 32L) {
   stop("Expected exactly 32 countries in the frozen compact PISA input.", call. = FALSE)
 }
 
-manifest = fread(source_manifest_path)
+manifest = fread(analysis_inputs[["pisa_compact_manifest"]])
 manifest_langn = manifest[variable_out == "LANGN"]
 if (nrow(manifest_langn) != 1L) {
   stop("The compact-data manifest does not contain exactly one LANGN record.", call. = FALSE)
@@ -219,7 +199,7 @@ langn_audit = data.table(
   manifest_discrepancy = as.numeric(manifest_langn$missing_rate) == 0 && langn_999_source > 0L,
   action = "Runtime recode to NA before sampling, missingness calculation, task creation, and resampling",
   verification = "codebook-verified",
-  basis = "The supplied PISA codebook labels LANGN 999 as missing; the compact manifest encoded it as observed"
+  basis = "The PISA codebook labels LANGN 999 as missing. The compact manifest encoded it as observed."
 )
 if (!langn_audit$manifest_discrepancy) {
   stop("Expected the prespecified LANGN=999 manifest discrepancy, but it was not observed.", call. = FALSE)
@@ -2635,7 +2615,7 @@ input_records = rbindlist(lapply(seq_along(analysis_inputs), function(index) {
   file.path(run$dirs$provenance, "package_source_tree_hash.csv")
 )
 review_copied = file.copy(
-  review_path,
+  analysis_inputs[["preprocessing_review"]],
   file.path(run$dirs$provenance, "preprocessing_review.md"),
   overwrite = TRUE
 )

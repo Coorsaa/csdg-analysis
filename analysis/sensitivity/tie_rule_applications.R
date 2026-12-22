@@ -1,10 +1,9 @@
 # The tie rule of the article (main-text Step 4) applied to every comparison of the applications that it covers: a
 # comparison without a ratio margin (order; top-k, including top-1) between two single predictors that predict each
 # other with a pairwise R^2 of at least .16. The final rule (default, --tie-rule=ratio) decides such a comparison by the
-# corresponding ratio comparison with the tripled standard error, exactly as a relies-mainly comparison: supported if
-# the first predictor's importance exceeds twice the second's (the interval of PFI(a) - 2 PFI(b) above the smallest
-# relevant difference), contradicted if the second's exceeds twice the first's (the interval of PFI(b) - 2 PFI(a) above
-# it), and otherwise open (tie rule, an unresolved threat). The earlier rule (every such comparison open) and no tie
+# two mirrored contrasts with the tripled standard error. Exactly one interval must clear the smallest relevant
+# difference, and the corresponding predictor must have a positive and strictly larger mean PFI. Otherwise the
+# order remains open. The earlier rule (every such comparison open) and no tie
 # rule (the comparison's own interval with the factor 3) are reported alongside. Comparisons that involve a group and
 # LOCO comparisons are outside the tie rule; cross-fitted intervals are outside both rules.
 #
@@ -80,8 +79,8 @@ claim_rows = list()
 add_claim = function(...) claim_rows[[length(claim_rows) + 1L]] <<- data.table(...)
 # Statuses of a covered comparison under the three rules (`forward`, `reverse`, `own`: statuses of the ratio
 # comparisons and of its own interval).
-statuses = function(forward, reverse, own) {
-  as.data.table(lapply(tie_of, function(t) .tie_rule_status(forward, reverse, own, t)))[,
+statuses = function(forward, reverse, own, f, r) {
+  as.data.table(lapply(tie_of, function(t) .tie_rule_status(forward, reverse, own, t, f, r)))[,
     stats::setNames(.SD, paste0("status_", modes))]
 }
 say("Tie rule (selected mode: %s); ratio comparisons with the factor %d and the standard error tripled.", tie$mode,
@@ -155,7 +154,7 @@ for (i in which(stronger$covered)) {
 }
 stronger[, status_own := status]
 stronger = cbind(stronger, stronger[, statuses(fifelse(covered, f_status, NA_character_),
-  fifelse(covered, r_status, NA_character_), status_own)])
+  fifelse(covered, r_status, NA_character_), status_own, f_estimate, r_estimate)])
 for (m in modes) stronger[covered == FALSE, (paste0("status_", m)) := status_own]
 say("Covered comparisons (factor 1, pairwise R^2 >= .16); own interval with the factor 3; ratio A2 - 2X and X - 2 A2:")
 print(stronger[covered == TRUE, .(source = substr(source, 1, 40), versus, r2 = round(pair_r2, 3),
@@ -255,7 +254,7 @@ say("K1 ratio comparisons: %s", if (k1_exact) "exact, from the fold-level PFI of
   else "bounds only (the fold values of the other items are not stored)")
 k1[, status_own := status]
 k1 = cbind(k1, k1[, statuses(fifelse(covered, f_status, NA_character_), fifelse(covered, r_status, NA_character_),
-  status_own)])
+  status_own, f_estimate, r_estimate)])
 for (m in modes) k1[covered == FALSE, (paste0("status_", m)) := status_own]
 print(k1[covered == TRUE, .(loss, other, r2 = round(pair_r2, 3), own = interval_text(estimate, lower, upper),
   ratio = if (k1_exact) interval_text(f_estimate, f_lower, f_upper) else NA_character_,
@@ -337,9 +336,9 @@ for (i in which(pc$covered)) {
     rr$reverse$status_fold))
 }
 pc = cbind(pc, pc[, statuses(fifelse(covered, f_status_rubin, NA_character_), fifelse(covered, r_status_rubin,
-  NA_character_), status_rubin)])
+  NA_character_), status_rubin, f_estimate, r_estimate)])
 fold_statuses = pc[, statuses(fifelse(covered, f_status_fold, NA_character_), fifelse(covered, r_status_fold,
-  NA_character_), status)]
+  NA_character_), status, f_estimate, r_estimate)]
 setnames(fold_statuses, paste0(names(fold_statuses), "_fold"))
 pc = cbind(pc, fold_statuses)
 for (m in modes) {
@@ -405,8 +404,11 @@ pv_share = rbindlist(lapply(names(folder_of), function(v) {
     ci = function(d) list(lower = mean(d) - f * q4 * sqrt((1 / K + 1 / (K - 1)) * stats::var(d)))
     x[, {
       own = ci(va - vb)$lower > srd
-      fwd = ci(va - 2 * vb)$lower > srd
-      .(own = own, ratio = if (rows$covered[[i]]) fwd else own, open = if (rows$covered[[i]]) FALSE else own)
+      ratio = if (rows$covered[[i]]) {
+        .mirrored_order(ci(va - 2 * vb)$lower > srd, ci(vb - 2 * va)$lower > srd,
+          mean(va), mean(vb)) == "supported"
+      } else own
+      .(own = own, ratio = ratio, open = if (rows$covered[[i]]) FALSE else own)
     }, by = outcome_id]
   }))
   per[, .(all_none = all(own), all_open = all(open), all_ratio = all(ratio)), by = outcome_id][,
@@ -457,7 +459,7 @@ unit_comparisons = function(pfi, learners, units, srd_of, threat = character()) 
   res[, st_own := pisa_status(lo, hi, srd)]
   res[, `:=`(f_st = fifelse(covered, pisa_status(f_lo, f_hi, srd), NA_character_),
     r_st = fifelse(covered, pisa_status(r_lo, r_hi, srd), NA_character_))]
-  res = cbind(res, res[, statuses(f_st, r_st, st_own)])
+  res = cbind(res, res[, statuses(f_st, r_st, st_own, f_est, r_est)])
   for (m in modes) {
     res[covered == FALSE, (paste0("status_", m)) := st_own]
     res[(a %in% threat) | (b %in% threat), (paste0("status_", m)) := "open (overlapping index)"]
@@ -550,7 +552,7 @@ for (i in which(tc$covered)) {
     rr$reverse$status_fold))
 }
 tc = cbind(tc, tc[, statuses(fifelse(covered, f_status_rubin, NA_character_), fifelse(covered, r_status_rubin,
-  NA_character_), status_rubin)])
+  NA_character_), status_rubin, f_estimate, r_estimate)])
 for (m in modes) tc[covered == FALSE, (paste0("status_", m)) := status_rubin]
 # Single overlapping indices (E3): a claim naming one leaves procedure open; reported, not applied to the statuses.
 tc[, overlapping_index := a %in% ses_family | b %in% ses_family]
@@ -566,7 +568,8 @@ comparison_rows$tuned = tc[covered == TRUE, .(application = "PISA tuned learners
   ratio_upper = f_rubin_upper, ratio_status = f_status_rubin, reverse_estimate = r_estimate,
   reverse_lower = r_rubin_lower, reverse_upper = r_rubin_upper, reverse_status = r_status_rubin, srd, status_none,
   status_open, status_ratio, ratio_fold_lower = f_fold_lower, ratio_fold_upper = f_fold_upper,
-  status_ratio_fold = f_status_fold)]
+  status_ratio_fold = .order_from_contrasts(f_status_fold == "supported", r_status_fold == "supported",
+    f_estimate, r_estimate))]
 ta = tc[grepl("^C1 analog|^C2 analog", claim), c(list(n = .N, n_covered = sum(covered)),
   lapply(stats::setNames(paste0("status_", modes), modes), function(v) claim_of(get(v))),
   list(not_supported_ratio = paste(label[base_status(status_ratio) != "supported"], collapse = "; "))),
